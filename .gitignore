@@ -62,6 +62,6 @@ pnpm-lock.yaml
 
 # local env & uploads
 .env
-uploads/
+/uploads/
 .cache/
 *.log

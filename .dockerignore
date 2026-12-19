@@ -6,4 +6,4 @@ dist
 .spark
 *.log
 .env
-uploads
+/uploads
