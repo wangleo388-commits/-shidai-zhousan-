@@ -1,0 +1,85 @@
+import React, { lazy, Suspense, type ReactNode } from 'react';
+import { Route, Routes } from 'react-router-dom';
+import { Skeleton } from '@client/src/components/ui/skeleton';
+import Layout from './components/Layout';
+import NotFound from './pages/NotFound/NotFound';
+import HomePage from '@client/src/pages/Home';
+import { AuthProvider } from '@client/src/lib/auth';
+import { SiteSettingsProvider } from '@client/src/lib/site-settings';
+import { ThemeProvider } from '@client/src/lib/theme';
+import { EntryNoticeModal } from '@client/src/components/EntryNoticeModal';
+import { SnowLayer } from '@client/src/components/SnowLayer';
+
+const ArticlesPage = lazy(() => import('@client/src/pages/Articles'));
+const ArticleDetailPage = lazy(
+  () => import('@client/src/pages/ArticleDetail'),
+);
+const SubjournalsPage = lazy(() => import('@client/src/pages/Subjournals'));
+const SubjournalDetailPage = lazy(
+  () => import('@client/src/pages/SubjournalDetail'),
+);
+const LeaderboardPage = lazy(() => import('@client/src/pages/Leaderboard'));
+const ActivitiesPage = lazy(() => import('@client/src/pages/Activities'));
+const AboutPage = lazy(() => import('@client/src/pages/About'));
+const UserProfilePage = lazy(() => import('@client/src/pages/UserProfile'));
+const LoginPage = lazy(() => import('@client/src/pages/Login'));
+const RegisterPage = lazy(() => import('@client/src/pages/Register'));
+const WritePage = lazy(() => import('@client/src/pages/Write'));
+const MinePage = lazy(() => import('@client/src/pages/Mine'));
+const PenNamesPage = lazy(() => import('@client/src/pages/PenNames'));
+const AccountPage = lazy(() => import('@client/src/pages/Account'));
+const AdminPage = lazy(() => import('@client/src/pages/Admin'));
+
+const PageFallback = () => (
+  <div className="mx-auto max-w-7xl space-y-4 px-6 py-12 sm:px-8">
+    <Skeleton className="h-10 w-1/3" />
+    <Skeleton className="h-4 w-2/3" />
+    <Skeleton className="h-24 w-full" />
+    <Skeleton className="h-24 w-full" />
+    <Skeleton className="h-24 w-full" />
+  </div>
+);
+
+const page = (node: ReactNode) => (
+  <Suspense fallback={<PageFallback />}>{node}</Suspense>
+);
+
+const RoutesComponent = () => {
+  return (
+    <AuthProvider>
+      <ThemeProvider>
+        <SiteSettingsProvider>
+          <SnowLayer />
+          <EntryNoticeModal />
+          <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<HomePage />} />
+            <Route path="articles" element={page(<ArticlesPage />)} />
+            <Route path="articles/:id" element={page(<ArticleDetailPage />)} />
+            <Route path="subjournals" element={page(<SubjournalsPage />)} />
+            <Route
+              path="subjournals/:id"
+              element={page(<SubjournalDetailPage />)}
+            />
+            <Route path="leaderboard" element={page(<LeaderboardPage />)} />
+            <Route path="activities" element={page(<ActivitiesPage />)} />
+            <Route path="about" element={page(<AboutPage />)} />
+            <Route path="users/:id" element={page(<UserProfilePage />)} />
+            <Route path="login" element={page(<LoginPage />)} />
+            <Route path="register" element={page(<RegisterPage />)} />
+            <Route path="write" element={page(<WritePage />)} />
+            <Route path="write/:id" element={page(<WritePage />)} />
+            <Route path="mine" element={page(<MinePage />)} />
+            <Route path="pen-names" element={page(<PenNamesPage />)} />
+            <Route path="account" element={page(<AccountPage />)} />
+            <Route path="admin" element={page(<AdminPage />)} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+        </SiteSettingsProvider>
+      </ThemeProvider>
+    </AuthProvider>
+  );
+};
+
+export default RoutesComponent;

@@ -1,0 +1,166 @@
+@import '@lark-apaas/client-toolkit/lib/index.css';
+@import "tw-animate-css";
+@import "./tailwind-theme.css";
+@import "./typography.css";
+@import "./styles/xingkai-font.css";
+@import "./styles/theme.css";
+
+@config "../../tailwind.config.ts";
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+  font-synthesis-weight: none;
+  font-synthesis-style: none;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1.6;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-synthesis: none;
+}
+
+.font-serif,
+.font-display,
+em,
+i {
+  font-family: var(--font-serif);
+}
+
+::selection {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.lucide {
+  stroke-width: 1.5;
+}
+
+.article-prose {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 2;
+  letter-spacing: 0.01em;
+  color: var(--foreground);
+}
+
+.article-prose p {
+  margin: 1.4em 0;
+}
+
+.article-prose h1,
+.article-prose h2,
+.article-prose h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin: 1.6em 0 0.6em;
+  line-height: 1.2;
+}
+
+.article-prose h1 {
+  font-size: 1.9em;
+}
+
+.article-prose h2 {
+  font-size: 1.5em;
+}
+
+.article-prose h3 {
+  font-size: 1.2em;
+}
+
+.article-prose blockquote {
+  border-left: 1px solid var(--border);
+  padding-left: 1.1em;
+  margin: 1.3em 0;
+  color: var(--muted-foreground);
+  font-family: var(--font-serif);
+  font-size: 1.12em;
+  font-style: italic;
+  line-height: 1.95;
+}
+
+.article-prose a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.article-prose code {
+  font-size: 0.9em;
+  background: var(--muted);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+.article-prose pre {
+  background: var(--muted);
+  padding: 1em 1.2em;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.article-prose ul,
+.article-prose ol {
+  padding-left: 1.4em;
+  margin: 1em 0;
+}
+
+.article-prose ul {
+  list-style: disc;
+}
+
+.article-prose ol {
+  list-style: decimal;
+}
+
+.article-prose hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2em 0;
+}
+
+/* 后台密集列表/表格在行楷下保持可读的最小字号 */
+.admin-shell .text-xs {
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.admin-shell .text-\[11px\] {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.admin-shell .text-\[10px\] {
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.en-label,
+.en-label-inline {
+  vertical-align: baseline;
+}

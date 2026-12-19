@@ -1,0 +1,682 @@
+/*
+ * 字体说明：
+ * - Instrument Serif（英文标题、刊头）与 Inter（英文正文、导航）的 Latin 子集以 WOFF2 自托管在
+ *   client/src/assets/fonts/ 下，不依赖外部 CDN。
+ * - 中文主字体为马善政毛笔楷书（Ma Shan Zheng），按 unicode-range 拆成 92 个 WOFF2 分片
+ *   自托管在 client/src/assets/fonts/ma-shan-zheng/，由 styles/xingkai-font.css 引入；
+ *   仅 400 单字重，配合 font-synthesis: none 避免字重合成或系统字体替换。
+ * - 两款西文字体与 Ma Shan Zheng 均以 SIL Open Font License 1.1 发布，授权全文见
+ *   client/src/assets/fonts/OFL-*.txt。
+ */
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/instrument-serif-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/instrument-serif-latin-400-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('../assets/fonts/inter-latin-variable.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.en-label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.en-label-inline {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.68;
+}
+
+.animate-fade-rise {
+  animation: fade-rise 0.8s ease-out both;
+}
+
+.animate-fade-rise-delay {
+  animation: fade-rise 0.8s ease-out 0.2s both;
+}
+
+.animate-fade-rise-delay-2 {
+  animation: fade-rise 0.8s ease-out 0.4s both;
+}
+
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-rise,
+  .animate-fade-rise-delay,
+  .animate-fade-rise-delay-2 {
+    animation: none;
+  }
+}
+
+/* ===== 主题系统：默认主题保持原样，冬季飘雪主题仅在 data-theme="winter" 下生效 ===== */
+[data-theme='winter'] {
+  --background: hsl(210 38% 96%);
+  --foreground: hsl(215 38% 15%);
+  --card: hsl(210 40% 99%);
+  --card-foreground: hsl(215 38% 15%);
+  --popover: hsl(210 40% 99%);
+  --popover-foreground: hsl(215 38% 15%);
+  --primary: hsl(215 45% 24%);
+  --primary-foreground: hsl(210 40% 98%);
+  --secondary: hsl(210 30% 92%);
+  --secondary-foreground: hsl(215 35% 18%);
+  --muted: hsl(210 28% 91%);
+  --muted-foreground: hsl(215 20% 37%);
+  --accent: hsl(210 32% 90%);
+  --accent-foreground: hsl(215 35% 18%);
+  --info: hsl(210 45% 32%);
+  --info-foreground: hsl(210 40% 98%);
+  --destructive: hsl(350 45% 38%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --success: hsl(200 40% 32%);
+  --success-foreground: hsl(210 40% 98%);
+  --warning: hsl(35 55% 38%);
+  --warning-foreground: hsl(210 40% 98%);
+  --border: hsl(214 25% 82%);
+  --input: hsl(214 22% 72%);
+  --ring: hsl(215 45% 28%);
+  --elevate-1: rgba(30, 55, 80, 0.04);
+  --elevate-2: rgba(30, 55, 80, 0.09);
+  --button-outline: rgba(30, 55, 80, 0.12);
+  --badge-outline: rgba(30, 55, 80, 0.06);
+  --primary-border: hsl(from hsl(215 45% 24%) h s calc(l + var(--opaque-button-border-intensity)));
+  --secondary-border: hsl(from hsl(210 30% 92%) h s calc(l + var(--opaque-button-border-intensity)));
+  --destructive-border: hsl(from hsl(350 45% 38%) h s calc(l + var(--opaque-button-border-intensity)));
+  --accent-border: hsl(from hsl(210 32% 90%) h s calc(l + var(--opaque-button-border-intensity)));
+  --muted-border: hsl(from hsl(210 28% 91%) h s calc(l + var(--opaque-button-border-intensity)));
+  --shadow-color: #1e3a55;
+  --sidebar: hsl(210 30% 94%);
+  --sidebar-foreground: hsl(215 35% 18%);
+  --sidebar-primary: hsl(215 45% 24%);
+  --sidebar-primary-foreground: hsl(210 40% 98%);
+  --sidebar-accent: hsl(210 35% 90%);
+  --sidebar-accent-foreground: hsl(215 38% 18%);
+  --sidebar-border: hsl(214 25% 82%);
+  --sidebar-ring: hsl(215 45% 28%);
+}
+
+[data-theme='winter'] body {
+  background-color: var(--background);
+}
+
+/* 页面中沿用的黑白灰色值类，在冬季主题下映射到冷调变量，保证全站一致跟随 */
+[data-theme='winter'] .text-black {
+  color: var(--foreground);
+}
+[data-theme='winter'] .text-black\/60 {
+  color: hsl(215 25% 20% / 0.78);
+}
+[data-theme='winter'] .text-white {
+  color: var(--primary-foreground);
+}
+[data-theme='winter'] .text-white\/70 {
+  color: hsl(210 40% 98% / 0.72);
+}
+[data-theme='winter'] .text-\[\#6F6F6F\] {
+  color: var(--muted-foreground);
+}
+[data-theme='winter'] .bg-white {
+  background-color: var(--card);
+}
+[data-theme='winter'] .bg-black {
+  background-color: var(--primary);
+}
+[data-theme='winter'] .bg-black\/5 {
+  background-color: hsl(215 40% 15% / 0.05);
+}
+[data-theme='winter'] .bg-black\/40 {
+  background-color: hsl(215 35% 15% / 0.42);
+}
+[data-theme='winter'] .bg-black\/50 {
+  background-color: hsl(215 35% 15% / 0.5);
+}
+[data-theme='winter'] .bg-black\/\[0\.03\] {
+  background-color: hsl(215 40% 15% / 0.035);
+}
+[data-theme='winter'] .border-black {
+  border-color: var(--foreground);
+}
+[data-theme='winter'] .border-white {
+  border-color: var(--primary-foreground);
+}
+[data-theme='winter'] .border-black\/10 {
+  border-color: var(--border);
+}
+[data-theme='winter'] .border-black\/15 {
+  border-color: var(--border);
+}
+[data-theme='winter'] .border-black\/20 {
+  border-color: var(--input);
+}
+[data-theme='winter'] .hover\:text-black:hover {
+  color: var(--foreground);
+}
+[data-theme='winter'] .hover\:text-\[\#6F6F6F\]:hover {
+  color: var(--muted-foreground);
+}
+[data-theme='winter'] .hover\:bg-black\/\[0\.02\]:hover {
+  background-color: hsl(215 40% 15% / 0.035);
+}
+[data-theme='winter'] .hover\:bg-black\/5:hover {
+  background-color: hsl(215 40% 15% / 0.05);
+}
+[data-theme='winter'] .hover\:border-black\/40:hover {
+  border-color: var(--ring);
+}
+[data-theme='winter'] .disabled\:text-black\/25:disabled {
+  color: hsl(215 20% 35% / 0.45);
+}
+
+/* ===== 首屏校园图轮播与环境氛围 ===== */
+.campus-hero {
+  background-color: var(--background);
+}
+
+.campus-fallback {
+  background: linear-gradient(135deg, hsl(32 26% 91%), hsl(205 24% 89%));
+}
+
+[data-theme='winter'] .campus-fallback {
+  background: linear-gradient(135deg, hsl(210 34% 94%), hsl(215 30% 88%));
+}
+
+.campus-slide {
+  opacity: 0;
+  transition: opacity 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.campus-slide.is-active {
+  opacity: 1;
+}
+
+.campus-slide-fallback-1 {
+  background: linear-gradient(135deg, hsl(28 28% 90%), hsl(200 22% 84%));
+}
+
+.campus-slide-fallback-2 {
+  background: linear-gradient(135deg, hsl(20 24% 90%), hsl(215 24% 82%));
+}
+
+.campus-slide-fallback-3 {
+  background: linear-gradient(135deg, hsl(35 22% 91%), hsl(205 20% 85%));
+}
+
+[data-theme='winter'] .campus-slide-fallback-1,
+[data-theme='winter'] .campus-slide-fallback-2,
+[data-theme='winter'] .campus-slide-fallback-3 {
+  background: linear-gradient(135deg, hsl(210 32% 94%), hsl(215 28% 86%));
+}
+
+.campus-kenburns {
+  transform-origin: center;
+  will-change: transform;
+}
+
+.campus-kenburns-1 {
+  animation: campus-kenburns-a 26s ease-in-out infinite alternate;
+}
+
+.campus-kenburns-2 {
+  animation: campus-kenburns-b 28s ease-in-out infinite alternate;
+}
+
+.campus-kenburns-3 {
+  animation: campus-kenburns-c 27s ease-in-out infinite alternate;
+}
+
+@keyframes campus-kenburns-a {
+  from {
+    transform: scale(1.04) translate3d(-1.2%, 0.5%, 0);
+  }
+  to {
+    transform: scale(1.11) translate3d(1.2%, -1%, 0);
+  }
+}
+
+@keyframes campus-kenburns-b {
+  from {
+    transform: scale(1.1) translate3d(1%, 1%, 0);
+  }
+  to {
+    transform: scale(1.03) translate3d(-1%, -0.5%, 0);
+  }
+}
+
+@keyframes campus-kenburns-c {
+  from {
+    transform: scale(1.03) translate3d(0.8%, -0.8%, 0);
+  }
+  to {
+    transform: scale(1.12) translate3d(-0.8%, 0.8%, 0);
+  }
+}
+
+.campus-image {
+  opacity: 0;
+  filter: saturate(0.48) contrast(0.84) brightness(1.07);
+  transition: opacity 1.2s ease;
+}
+
+.campus-image.is-loaded {
+  opacity: 1;
+}
+
+[data-theme='winter'] .campus-image {
+  filter: saturate(0.45) contrast(0.88) brightness(1.02) hue-rotate(8deg);
+}
+
+.campus-hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    hsl(0 0% 100% / 0.96) 0%,
+    hsl(0 0% 100% / 0.76) 14%,
+    hsl(0 0% 100% / 0.54) 36%,
+    hsl(0 0% 100% / 0.5) 62%,
+    hsl(0 0% 100% / 0.84) 88%,
+    hsl(0 0% 100% / 1) 100%
+  );
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--background) 96%, transparent) 0%,
+    color-mix(in srgb, var(--background) 76%, transparent) 14%,
+    color-mix(in srgb, var(--background) 54%, transparent) 36%,
+    color-mix(in srgb, var(--background) 50%, transparent) 62%,
+    color-mix(in srgb, var(--background) 84%, transparent) 88%,
+    var(--background) 100%
+  );
+}
+
+[data-theme='winter'] .campus-hero-overlay {
+  background:
+    linear-gradient(
+      to bottom,
+      hsl(210 45% 55% / 0.08) 0%,
+      transparent 48%,
+      hsl(215 45% 45% / 0.06) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--background) 96%, transparent) 0%,
+      color-mix(in srgb, var(--background) 76%, transparent) 14%,
+      color-mix(in srgb, var(--background) 54%, transparent) 36%,
+      color-mix(in srgb, var(--background) 50%, transparent) 62%,
+      color-mix(in srgb, var(--background) 84%, transparent) 88%,
+      var(--background) 100%
+    );
+}
+
+.campus-hero-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 36%,
+    color-mix(in srgb, var(--background) 50%, transparent) 100%
+  );
+}
+
+.hero-stage-scrim {
+  background: radial-gradient(
+    ellipse 64% 60% at 50% 47%,
+    color-mix(in srgb, var(--background) 74%, transparent) 0%,
+    color-mix(in srgb, var(--background) 42%, transparent) 50%,
+    transparent 80%
+  );
+}
+
+.campus-ambient {
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 42%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 0%, black 42%, transparent 100%);
+}
+
+.campus-ambient-fallback {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--background) 82%, hsl(30 25% 78%)),
+    var(--background)
+  );
+}
+
+.campus-ambient-image {
+  opacity: 0.24;
+  filter: saturate(0.4) contrast(0.85) brightness(1.06);
+}
+
+[data-theme='winter'] .campus-ambient-image {
+  opacity: 0.22;
+  filter: saturate(0.35) contrast(0.85) brightness(1.02) hue-rotate(8deg);
+}
+
+.campus-ambient-overlay {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--background) 30%, transparent),
+    var(--background) 100%
+  );
+}
+
+/* ===== 导航吸顶与菜单下划线 ===== */
+.site-header {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    -webkit-backdrop-filter 0.35s ease,
+    backdrop-filter 0.35s ease;
+}
+
+.site-header-page:not(.is-scrolled) {
+  background-color: var(--background);
+}
+
+.site-header.is-scrolled {
+  background-color: color-mix(in srgb, var(--background) 94%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  border-bottom-color: color-mix(in srgb, var(--border) 78%, transparent);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--foreground) 6%, transparent);
+}
+
+.mobile-nav-panel {
+  background-color: color-mix(in srgb, var(--background) 94%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-color: var(--border);
+}
+
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.nav-underline:hover::after,
+.nav-underline:focus-visible::after,
+.nav-underline.is-active::after {
+  transform: scaleX(1);
+}
+
+/* ===== 首屏标题词级错峰 ===== */
+.hero-quote {
+  font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: clamp(32px, 8.6vw, 44px);
+  line-height: 1.04;
+  letter-spacing: -0.018em;
+  color: #000000;
+}
+
+@media (min-width: 640px) {
+  .hero-quote {
+    font-size: clamp(48px, 7.4vw, 72px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-quote {
+    font-size: clamp(72px, 6.4vw, 96px);
+  }
+}
+
+.hero-quote-line,
+.hero-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero-word {
+  display: inline-block;
+  margin-right: 0.2em;
+  animation: hero-word-rise 0.8s ease-out both;
+  animation-delay: var(--word-delay, 0ms);
+}
+
+.hero-word.is-muted {
+  color: #6F6F6F;
+}
+
+.hero-word:last-child {
+  margin-right: 0;
+}
+
+@keyframes hero-word-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== 滚动进场与卡片微交互 ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.lift-card {
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.lift-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--foreground) 22%, transparent);
+}
+
+/* ===== 点赞与主题切换微互动 ===== */
+.heart-pop {
+  animation: heart-pop 0.38s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  38% {
+    transform: scale(1.34);
+  }
+  68% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='winter'] body {
+    background-image: none;
+  }
+
+  .campus-slide,
+  .campus-image {
+    transition: none;
+  }
+
+  .campus-kenburns {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .campus-slide:not(.is-active) {
+    display: none;
+  }
+
+  .hero-word,
+  .reveal,
+  .heart-pop {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .nav-underline::after,
+  .site-header,
+  .lift-card {
+    transition: none !important;
+  }
+
+  .lift-card:hover {
+    transform: none;
+  }
+}
+
+/* ===== 纸感微纹理、主按钮质感与入站公告弹窗 ===== */
+body {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(circle at 18% 0%, color-mix(in srgb, var(--foreground) 2.2%, transparent) 0%, transparent 45%),
+    radial-gradient(circle at 86% 12%, color-mix(in srgb, var(--foreground) 1.8%, transparent) 0%, transparent 42%);
+  background-attachment: fixed;
+}
+
+[data-theme='winter'] body {
+  background-image:
+    radial-gradient(circle at 20% 0%, hsl(210 55% 65% / 0.08) 0%, transparent 46%),
+    radial-gradient(circle at 82% 14%, hsl(215 48% 58% / 0.06) 0%, transparent 44%);
+}
+
+.hero-quote {
+  text-shadow: 0 1px 24px color-mix(in srgb, var(--background) 65%, transparent);
+}
+
+.editorial-cta {
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.14),
+    0 10px 26px -12px color-mix(in srgb, var(--foreground) 45%, transparent);
+  transition:
+    transform 0.24s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.24s ease,
+    background-color 0.24s ease;
+}
+
+.editorial-cta:hover {
+  box-shadow:
+    inset 0 1px 0 hsl(0 0% 100% / 0.2),
+    0 14px 32px -12px color-mix(in srgb, var(--foreground) 55%, transparent);
+}
+
+.editorial-notice-backdrop {
+  background: color-mix(in srgb, var(--foreground) 28%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(118%);
+  backdrop-filter: blur(12px) saturate(118%);
+  animation: notice-backdrop-in 0.28s ease-out both;
+}
+
+.editorial-notice-panel {
+  background: color-mix(in srgb, var(--card) 96%, transparent);
+  border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+  box-shadow:
+    0 28px 80px -24px color-mix(in srgb, var(--foreground) 32%, transparent),
+    0 8px 24px -12px color-mix(in srgb, var(--foreground) 14%, transparent);
+  animation: notice-panel-in 0.34s cubic-bezier(0.18, 0.85, 0.24, 1) both;
+}
+
+@keyframes notice-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes notice-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-notice-backdrop,
+  .editorial-notice-panel {
+    animation: none !important;
+  }
+}
