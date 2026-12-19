@@ -32,7 +32,8 @@ async function bootstrap() {
 
   const logger = new Logger('Bootstrap');
   const host = process.env.SERVER_HOST || '0.0.0.0';
-  const port = Number(process.env.SERVER_PORT || '3000');
+  // 云平台（Render / Koyeb / Railway）会注入 PORT，优先级高于本地默认端口
+  const port = Number(process.env.PORT || process.env.SERVER_PORT || '3000');
 
   await app.listen(port, host);
   logger.log(`Server running on http://${host}:${port}`);

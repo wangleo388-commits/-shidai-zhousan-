@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: shidai-zhousan
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm ci && npm run build:deploy
+    startCommand: node dist/server/main.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22.18.0
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_SSL
+        value: "true"
+      - key: DATABASE_POOL_MAX
+        value: "5"
+      # 部署时在 Render 控制台填入，不写进仓库
+      - key: DATABASE_URL
+        sync: false
+      - key: AUTH_SECRET
+        sync: false
