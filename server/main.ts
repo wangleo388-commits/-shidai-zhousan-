@@ -6,6 +6,7 @@ import { __express as hbsExpressEngine } from 'hbs';
 
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
+import { runAutoMigrate } from './database/auto-migrate';
 import { UPLOAD_DIR } from './modules/uploads/uploads.controller';
 
 async function bootstrap() {
@@ -34,6 +35,17 @@ async function bootstrap() {
   const host = process.env.SERVER_HOST || '0.0.0.0';
   // 云平台（Render / Koyeb / Railway）会注入 PORT，优先级高于本地默认端口
   const port = Number(process.env.PORT || process.env.SERVER_PORT || '3000');
+
+  // 首次启动自动建表、创建超管与邀请码；失败不阻断启动，错误进日志
+  if (process.env.DATABASE_URL) {
+    try {
+      await runAutoMigrate(process.env.DATABASE_URL, logger);
+    } catch (error: unknown) {
+      logger.error(
+        `自动初始化数据库失败：${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
+  }
 
   await app.listen(port, host);
   logger.log(`Server running on http://${host}:${port}`);

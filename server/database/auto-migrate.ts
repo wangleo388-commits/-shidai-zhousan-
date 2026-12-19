@@ -1,0 +1,99 @@
+import { randomBytes, scryptSync } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import postgres from 'postgres';
+
+import type { LoggerService } from '@nestjs/common';
+
+const SCHEMA_FILE = 'drizzle/0000_init.sql';
+
+function hashPassword(password: string): string {
+  const salt = randomBytes(16).toString('hex');
+  const hash = scryptSync(password, salt, 64).toString('hex');
+  return `${salt}:${hash}`;
+}
+
+/**
+ * 容器首次启动时自动建表 + 创建超管。
+ * 这样部署时不需要从外部连数据库跑脚本，Sealos / Render 这类平台的内网库也能直接用。
+ * 想关掉：AUTO_MIGRATE=false
+ */
+export async function runAutoMigrate(
+  connectionString: string,
+  logger: LoggerService,
+): Promise<void> {
+  if (process.env.AUTO_MIGRATE === 'false') {
+    logger.log('AUTO_MIGRATE=false，跳过自动建表');
+    return;
+  }
+
+  const sql = postgres(connectionString, {
+    max: 1,
+    prepare: false,
+    onnotice: () => {},
+    ssl: process.env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : undefined,
+  });
+
+  try {
+    const existing = await sql`
+      select to_regclass('public.app_user') as exists
+    `;
+    const hasTable = Boolean(existing[0]?.exists);
+
+    if (!hasTable) {
+      const file = join(process.cwd(), SCHEMA_FILE);
+      if (!existsSync(file)) {
+        logger.warn(`未找到建表脚本 ${SCHEMA_FILE}，跳过建表`);
+        return;
+      }
+      const statements = readFileSync(file, 'utf8')
+        .split('--> statement-breakpoint')
+        .map((part) => part.trim())
+        .filter(Boolean);
+
+      for (const statement of statements) {
+        await sql.unsafe(statement);
+      }
+      logger.log(`✓ 数据库建表完成（${statements.length} 条语句）`);
+    }
+
+    const [{ count }] = await sql`
+      select count(*)::int as count from app_user
+    `;
+
+    if (count === 0) {
+      const username = process.env.ADMIN_USERNAME || 'admin';
+      const nickname = process.env.ADMIN_NICKNAME || '站长';
+      const password =
+        process.env.ADMIN_PASSWORD || randomBytes(9).toString('base64url');
+
+      await sql`
+        insert into app_user (
+          username, password_hash, nickname, role, email,
+          account_type, status, reject_reason, theme,
+          reviewed_by_name, contact_info, show_email, show_contact
+        ) values (
+          ${username}, ${hashPassword(password)}, ${nickname}, 'admin', '',
+          'creator', 'approved', '', 'default',
+          '', '', true, true
+        )
+      `;
+
+      const inviteCode = process.env.INVITE_CODE || 'SHIDAI2026';
+      await sql`
+        insert into invite_code (code, max_uses, used_count, active, note)
+        values (${inviteCode}, 100, 0, true, '初始邀请码')
+        on conflict (code) do nothing
+      `;
+
+      logger.log('==============================================');
+      logger.log(`  初始化完成，请立刻记录并修改密码`);
+      logger.log(`  管理员账号：${username}`);
+      logger.log(`  管理员密码：${password}`);
+      logger.log(`  初始邀请码：${inviteCode}`);
+      logger.log('==============================================');
+    }
+  } finally {
+    await sql.end({ timeout: 5 });
+  }
+}
