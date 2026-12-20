@@ -20,6 +20,7 @@ const SubjournalDetailPage = lazy(
 );
 const LeaderboardPage = lazy(() => import('@client/src/pages/Leaderboard'));
 const ActivitiesPage = lazy(() => import('@client/src/pages/Activities'));
+const PollsPage = lazy(() => import('@client/src/pages/Polls'));
 const AboutPage = lazy(() => import('@client/src/pages/About'));
 const UserProfilePage = lazy(() => import('@client/src/pages/UserProfile'));
 const LoginPage = lazy(() => import('@client/src/pages/Login'));
@@ -63,6 +64,7 @@ const RoutesComponent = () => {
             />
             <Route path="leaderboard" element={page(<LeaderboardPage />)} />
             <Route path="activities" element={page(<ActivitiesPage />)} />
+            <Route path="polls" element={page(<PollsPage />)} />
             <Route path="about" element={page(<AboutPage />)} />
             <Route path="users/:id" element={page(<UserProfilePage />)} />
             <Route path="login" element={page(<LoginPage />)} />

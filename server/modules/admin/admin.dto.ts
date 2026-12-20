@@ -341,6 +341,11 @@ export class UpdateSettingsDto implements UpdateSettingsRequest {
   aboutContent?: string;
 
   @IsOptional()
+  @IsString({ message: '联系文本格式不正确' })
+  @MaxLength(2000, { message: '联系文本最多 2000 个字符' })
+  contactContent?: string;
+
+  @IsOptional()
   @IsObject({ message: '积分规则格式不正确' })
   pointRules?: { article: number; like: number; comment: number; view: number };
 }

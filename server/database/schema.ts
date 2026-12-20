@@ -519,6 +519,53 @@ export const appUser = pgTable("app_user", {
   uniqueIndex("app_user_username_key").on(table.username),
 ]);
 
+// ===== 投票模块（本地新增，非平台导出） =====
+export const poll = pgTable("poll", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  title: varchar("title", { length: 120 }).notNull(),
+  description: text("description").notNull().default(''),
+  status: varchar("status", { length: 20 }).notNull().default('ongoing'),
+  multiple: boolean("multiple").notNull().default(false),
+  maxChoices: integer("max_choices").notNull().default(1),
+  closesAt: customTimestamptz("closes_at", { precision: 3 }),
+  createdByName: varchar("created_by_name", { length: 60 }).notNull().default(''),
+  sourceRequestId: uuid("source_request_id"),
+  createdAt: customTimestamptz("_created_at", { precision: 3 }).notNull().default(sql`CURRENT_TIMESTAMP`),
+  updatedAt: customTimestamptz("_updated_at", { precision: 3 }).notNull().default(sql`CURRENT_TIMESTAMP`),
+});
+
+export const pollOption = pgTable("poll_option", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  pollId: uuid("poll_id").notNull(),
+  label: varchar("label", { length: 120 }).notNull(),
+  sortOrder: integer("sort_order").notNull().default(0),
+  createdAt: customTimestamptz("_created_at", { precision: 3 }).notNull().default(sql`CURRENT_TIMESTAMP`),
+});
+
+export const pollVote = pgTable("poll_vote", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  pollId: uuid("poll_id").notNull(),
+  optionId: uuid("option_id").notNull(),
+  userId: uuid("user_id").notNull(),
+  createdAt: customTimestamptz("_created_at", { precision: 3 }).notNull().default(sql`CURRENT_TIMESTAMP`),
+});
+
+export const pollRequest = pgTable("poll_request", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("user_id").notNull(),
+  applicantName: varchar("applicant_name", { length: 60 }).notNull().default(''),
+  title: varchar("title", { length: 120 }).notNull(),
+  description: text("description").notNull().default(''),
+  options: text("options").notNull().default('[]'),
+  multiple: boolean("multiple").notNull().default(false),
+  status: varchar("status", { length: 20 }).notNull().default('pending'),
+  reviewNote: varchar("review_note", { length: 200 }).notNull().default(''),
+  reviewedByName: varchar("reviewed_by_name", { length: 60 }).notNull().default(''),
+  pollId: uuid("poll_id"),
+  createdAt: customTimestamptz("_created_at", { precision: 3 }).notNull().default(sql`CURRENT_TIMESTAMP`),
+  updatedAt: customTimestamptz("_updated_at", { precision: 3 }).notNull().default(sql`CURRENT_TIMESTAMP`),
+});
+
 // table aliases
 export const activityTable = activity;
 export const activityAwardTable = activityAward;

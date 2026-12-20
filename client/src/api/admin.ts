@@ -437,3 +437,56 @@ export function resetBackgroundImages(): Promise<ResetBackgroundImagesResponse> 
     method: 'POST',
   });
 }
+
+/* ===== 投票管理 ===== */
+import type {
+  CreatePollRequest,
+  PollItem,
+  PollListResponse,
+  PollRequestItem,
+  UpdatePollRequest,
+} from '@shared/api.interface';
+
+export function listPolls(): Promise<PollListResponse> {
+  return request<PollListResponse>({ url: '/api/admin/polls', method: 'GET' });
+}
+
+export function createPoll(data: CreatePollRequest): Promise<PollItem> {
+  return request<PollItem>({ url: '/api/admin/polls', method: 'POST', data });
+}
+
+export function updatePoll(
+  id: string,
+  data: UpdatePollRequest,
+): Promise<PollItem> {
+  return request<PollItem>({
+    url: `/api/admin/polls/${id}`,
+    method: 'PATCH',
+    data,
+  });
+}
+
+export function deletePoll(id: string): Promise<{ id: string }> {
+  return request<{ id: string }>({
+    url: `/api/admin/polls/${id}`,
+    method: 'DELETE',
+  });
+}
+
+export function listPollRequests(): Promise<{ items: PollRequestItem[] }> {
+  return request<{ items: PollRequestItem[] }>({
+    url: '/api/admin/polls/requests',
+    method: 'GET',
+  });
+}
+
+export function reviewPollRequest(
+  id: string,
+  data: { approve: boolean; note?: string },
+): Promise<{ request: PollRequestItem; pollId: string | null }> {
+  return request<{ request: PollRequestItem; pollId: string | null }>({
+    url: `/api/admin/polls/requests/${id}/review`,
+    method: 'POST',
+    data,
+  });
+}

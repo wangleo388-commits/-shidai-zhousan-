@@ -11,6 +11,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { HealthController } from './modules/health/health.controller';
 import { LeaderboardModule } from './modules/leaderboard/leaderboard.module';
 import { PenNamesModule } from './modules/pen-names/pen-names.module';
+import { PollsModule } from './modules/polls/polls.module';
 import { SettingsModule } from './modules/settings/settings.module';
 import { SubjournalsModule } from './modules/subjournals/subjournals.module';
 import { UploadsModule } from './modules/uploads/uploads.module';
@@ -32,6 +33,7 @@ import { ViewModule } from './modules/view/view.module';
     LeaderboardModule,
     ActivitiesModule,
     SettingsModule,
+    PollsModule,
     UploadsModule,
     // ⚠️ ViewModule 是兜底路由模块，必须最后注册
     ViewModule,

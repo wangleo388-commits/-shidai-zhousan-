@@ -48,6 +48,7 @@ const settingsSchema = z.object({
     .min(1, '请输入网站介绍')
     .max(500, '网站介绍最多 500 字'),
   aboutContent: z.string().max(20000, '关于页面内容最多 20000 字'),
+  contactContent: z.string().max(2000, '联系文本最多 2000 字'),
   article: weightField,
   like: weightField,
   comment: weightField,
@@ -72,6 +73,7 @@ const toFormValues = (settings: AdminSettingsResponse): SettingsValues => ({
   siteName: settings.siteName,
   siteIntro: settings.siteIntro,
   aboutContent: settings.aboutContent,
+  contactContent: settings.contactContent,
   article: String(settings.pointRules.article),
   like: String(settings.pointRules.like),
   comment: String(settings.pointRules.comment),
@@ -120,6 +122,7 @@ const SettingsForm = ({ settings }: { settings: AdminSettingsResponse }) => {
       siteName: values.siteName.trim(),
       siteIntro: values.siteIntro.trim(),
       aboutContent: values.aboutContent,
+      contactContent: values.contactContent,
       pointRules: {
         article: Number(values.article),
         like: Number(values.like),
@@ -226,6 +229,32 @@ const SettingsForm = ({ settings }: { settings: AdminSettingsResponse }) => {
                   </FormControl>
                   <p className="text-xs text-[#6F6F6F]">
                     显示在 /about 页面，支持 Markdown
+                  </p>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="contactContent"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>
+                    联系文本
+                    <span className="en-label ml-2 hidden sm:inline">
+                      Contact text
+                    </span>
+                  </FormLabel>
+                  <FormControl>
+                    <Textarea
+                      rows={6}
+                      placeholder="填写联系方式、留言方式等，空行分段"
+                      className="min-h-36 rounded-lg border-black/15 bg-white"
+                      {...field}
+                    />
+                  </FormControl>
+                  <p className="text-xs text-[#6F6F6F]">
+                    显示在页头「联系」弹窗里，空行分段
                   </p>
                   <FormMessage />
                 </FormItem>

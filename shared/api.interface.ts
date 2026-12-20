@@ -136,6 +136,8 @@ export const MAX_PEN_NAMES = 3;
 export const DEFAULT_SITE_NAME = '时代周三';
 export const DEFAULT_SITE_INTRO =
   '时代周三是班级同学共同书写的刊物，每周三更新。在这里，你可以写下自己的观察与故事。';
+export const DEFAULT_CONTACT_CONTENT =
+  '这里是「时代周三」编辑部的联系入口。\n\n如需投稿、反馈或合作，请留意首页公告里的联系方式；也可以在站内给管理员留言。';
 
 export interface PointRules {
   article: number;
@@ -581,6 +583,7 @@ export interface PublicSettingsResponse {
   siteName: string;
   siteIntro: string;
   aboutContent: string;
+  contactContent: string;
   pointRules: PointRules;
   entryNotice: EntryNotice;
   announcements: PublicAnnouncementItem[];
@@ -591,6 +594,7 @@ export interface UpdateSettingsRequest {
   siteName?: string;
   siteIntro?: string;
   aboutContent?: string;
+  contactContent?: string;
   pointRules?: PointRules;
 }
 
@@ -804,6 +808,101 @@ export interface AdminSettingsResponse {
   siteName: string;
   siteIntro: string;
   aboutContent: string;
+  contactContent: string;
   pointRules: PointRules;
   entryNotice: EntryNotice;
 }
+
+/* ===== 投票模块 ===== */
+
+export const POLL_STATUSES = ['ongoing', 'closed'] as const;
+export type PollStatus = (typeof POLL_STATUSES)[number];
+export const isPollStatus = (value: string): value is PollStatus =>
+  (POLL_STATUSES as readonly string[]).includes(value);
+export const POLL_STATUS_LABELS: Record<PollStatus, string> = {
+  ongoing: '进行中',
+  closed: '已结束',
+};
+
+export const POLL_REQUEST_STATUSES = ['pending', 'approved', 'rejected'] as const;
+export type PollRequestStatus = (typeof POLL_REQUEST_STATUSES)[number];
+export const isPollRequestStatus = (
+  value: string,
+): value is PollRequestStatus =>
+  (POLL_REQUEST_STATUSES as readonly string[]).includes(value);
+export const POLL_REQUEST_STATUS_LABELS: Record<PollRequestStatus, string> = {
+  pending: '待审核',
+  approved: '已通过',
+  rejected: '已驳回',
+};
+
+export interface PollOptionItem {
+  id: string;
+  label: string;
+  votes: number;
+}
+
+export interface PollItem {
+  id: string;
+  title: string;
+  description: string;
+  status: PollStatus;
+  multiple: boolean;
+  maxChoices: number;
+  closesAt: string | null;
+  createdByName: string;
+  createdAt: string;
+  options: PollOptionItem[];
+  totalVotes: number;
+  voterCount: number;
+  myVotes: string[];
+}
+
+export interface PollListResponse {
+  items: PollItem[];
+}
+
+export interface VotePollRequest {
+  optionIds: string[];
+}
+
+export interface CreatePollRequest {
+  title: string;
+  description?: string;
+  options: string[];
+  multiple?: boolean;
+  maxChoices?: number;
+  closesAt?: string | null;
+}
+
+export interface UpdatePollRequest {
+  status?: PollStatus;
+  title?: string;
+  description?: string;
+  closesAt?: string | null;
+}
+
+export interface PollRequestItem {
+  id: string;
+  userId: string;
+  applicantName: string;
+  title: string;
+  description: string;
+  options: string[];
+  multiple: boolean;
+  status: PollRequestStatus;
+  reviewNote: string;
+  reviewedByName: string;
+  pollId: string | null;
+  createdAt: string;
+}
+
+export interface PollRequestListResponse {
+  items: PollRequestItem[];
+}
+
+export interface ReviewPollRequestRequest {
+  approve: boolean;
+  note?: string;
+}
+

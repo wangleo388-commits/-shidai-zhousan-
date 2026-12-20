@@ -7,3 +7,4 @@ export * as penNamesApi from './pen-names';
 export * as settingsApi from './settings';
 export * as subjournalsApi from './subjournals';
 export * as usersApi from './users';
+export * as pollsApi from './polls';

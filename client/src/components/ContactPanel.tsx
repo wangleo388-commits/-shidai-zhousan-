@@ -6,6 +6,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@client/src/components/ui/dialog';
+import { useSiteSettings } from '@client/src/lib/site-settings';
 import { X } from 'lucide-react';
 
 interface ContactPanelProps {
@@ -14,6 +15,12 @@ interface ContactPanelProps {
 }
 
 export const ContactPanel = ({ open, onOpenChange }: ContactPanelProps) => {
+  const { settings } = useSiteSettings();
+  const paragraphs = settings.contactContent
+    .split(/\n{2,}/)
+    .map((block) => block.trim())
+    .filter(Boolean);
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md rounded-lg border-black/10 bg-white p-8 shadow-none">
@@ -27,20 +34,19 @@ export const ContactPanel = ({ open, onOpenChange }: ContactPanelProps) => {
             这里是「时代周三」的联系入口。
           </DialogDescription>
         </DialogHeader>
-        <div className="mt-2 space-y-4 text-sm leading-relaxed text-[#6F6F6F]">
-          <p>
-            本面板为示例性质：初版暂未接入真实的咨询提交或留言表单，在这里填写的内容不会被发送或保存。
-          </p>
-          <p>
-            如需联系编辑部，请留意首页管理员发布的公告；你也可以先注册账号，在站内给文章点赞、评论。
-          </p>
+        <div className="mt-2 max-h-[50vh] space-y-4 overflow-y-auto whitespace-pre-wrap text-sm leading-relaxed text-[#4A3B38]">
+          {paragraphs.length > 0 ? (
+            paragraphs.map((block, index) => <p key={index}>{block}</p>)
+          ) : (
+            <p>编辑部暂未填写联系方式。</p>
+          )}
         </div>
         <div className="mt-4 flex justify-end">
           <DialogClose asChild>
             <button
               type="button"
               aria-label="关闭联系面板"
-              className="inline-flex items-center gap-2 rounded-full bg-black px-5 py-2.5 text-sm text-white transition-transform hover:scale-[1.03]"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-5 py-2.5 text-sm text-[var(--primary-foreground)] transition-transform hover:scale-[1.03]"
             >
               关闭
               <span className="en-label ml-1.5">Close</span>

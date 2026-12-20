@@ -2,6 +2,7 @@ import { BadRequestException, Inject, Injectable, NotFoundException } from '@nes
 import { PG_DATABASE, type PostgresJsDatabase } from '../../database/drizzle';
 import { asc, desc, eq, sql } from 'drizzle-orm';
 import {
+  DEFAULT_CONTACT_CONTENT,
   DEFAULT_ENTRY_NOTICE,
   DEFAULT_POINT_RULES,
   DEFAULT_SITE_INTRO,
@@ -57,6 +58,7 @@ function toPublicBackgroundImage(
 const KEY_SITE_NAME = 'site_name';
 const KEY_SITE_INTRO = 'site_intro';
 const KEY_ABOUT_CONTENT = 'about_content';
+const KEY_CONTACT_CONTENT = 'contact_content';
 const KEY_POINT_RULES = 'point_rules';
 const KEY_ENTRY_NOTICE = 'entry_notice';
 
@@ -127,6 +129,7 @@ export class SettingsService {
       siteName: map.get(KEY_SITE_NAME) || DEFAULT_SITE_NAME,
       siteIntro: map.get(KEY_SITE_INTRO) || DEFAULT_SITE_INTRO,
       aboutContent: map.get(KEY_ABOUT_CONTENT) || '',
+      contactContent: map.get(KEY_CONTACT_CONTENT) || DEFAULT_CONTACT_CONTENT,
       pointRules: parsePointRules(map.get(KEY_POINT_RULES)),
       entryNotice: parseEntryNotice(map.get(KEY_ENTRY_NOTICE)),
     };
@@ -360,6 +363,13 @@ export class SettingsService {
         throw new BadRequestException('关于内容最多 20000 个字符');
       }
       updates.push({ key: KEY_ABOUT_CONTENT, value: about });
+    }
+    if (dto.contactContent !== undefined) {
+      const contact = dto.contactContent.trim();
+      if (contact.length > 2000) {
+        throw new BadRequestException('联系文本最多 2000 个字符');
+      }
+      updates.push({ key: KEY_CONTACT_CONTENT, value: contact });
     }
     if (dto.pointRules !== undefined) {
       const rules = dto.pointRules;

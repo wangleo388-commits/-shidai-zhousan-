@@ -7,6 +7,7 @@ import {
 } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import {
+  DEFAULT_CONTACT_CONTENT,
   DEFAULT_ENTRY_NOTICE,
   DEFAULT_POINT_RULES,
   DEFAULT_SITE_INTRO,
@@ -19,6 +20,7 @@ const FALLBACK_SETTINGS: PublicSettingsResponse = {
   siteName: DEFAULT_SITE_NAME,
   siteIntro: DEFAULT_SITE_INTRO,
   aboutContent: '',
+  contactContent: DEFAULT_CONTACT_CONTENT,
   pointRules: DEFAULT_POINT_RULES,
   entryNotice: DEFAULT_ENTRY_NOTICE,
   announcements: [],

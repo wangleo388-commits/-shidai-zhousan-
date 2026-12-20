@@ -116,6 +116,13 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
               <span className="en-label ml-1.5 hidden xl:inline">Rankings</span>
             </NavLink>
             <NavLink
+              to="/polls"
+              className={({ isActive }) => navLinkClass(isActive)}
+            >
+              投票
+              <span className="en-label ml-1.5 hidden xl:inline">Polls</span>
+            </NavLink>
+            <NavLink
               to="/about"
               className={({ isActive }) => navLinkClass(isActive)}
             >
@@ -203,6 +210,13 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
               >
                 榜单
                 <span className="en-label ml-2">Rankings</span>
+              </Link>
+              <Link
+                to="/polls"
+                className="rounded-md px-2 py-2 text-[#6F6F6F] hover:bg-black/5 hover:text-black"
+              >
+                投票
+                <span className="en-label ml-2">Polls</span>
               </Link>
               <Link
                 to="/about"
