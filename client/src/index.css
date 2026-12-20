@@ -53,6 +53,7 @@ i {
   font-family: var(--font-serif);
   font-weight: 400;
   letter-spacing: -0.02em;
+  color: var(--primary);
 }
 
 .lucide {
