@@ -1,5 +1,4 @@
 import { useSiteSettings } from '@client/src/lib/site-settings';
-import { UniversalLink } from '@lark-apaas/client-toolkit/components/UniversalLink';
 
 export const SiteFooter = () => {
   const { settings } = useSiteSettings();
@@ -8,16 +7,7 @@ export const SiteFooter = () => {
       {settings.siteName} · 学生文学刊物
       <span className="en-label ml-2">Student Journal</span>
       <span className="mx-2 text-black/30">·</span>
-      模板致谢
-      <span className="en-label ml-1.5">Template by</span>{' '}
-      <UniversalLink
-        to="https://motionsites.co"
-        target="_blank"
-        rel="noopener"
-        className="underline decoration-1 underline-offset-2 hover:decoration-2 focus:decoration-2"
-      >
-        motionsites.co
-      </UniversalLink>
+      致谢 2027 届全体三班同学
     </footer>
   );
 };
