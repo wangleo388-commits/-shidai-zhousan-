@@ -5,6 +5,7 @@ import {
   activitiesApi,
   articlesApi,
   leaderboardApi,
+  pollsApi,
   subjournalsApi,
 } from '@client/src/api';
 import { SiteFooter } from '@client/src/components/SiteFooter';
@@ -116,12 +117,19 @@ const HomePage = () => {
     queryKey: ['activities'],
     queryFn: () => activitiesApi.listActivities(),
   });
+  const pollsQuery = useQuery({
+    queryKey: ['polls'],
+    queryFn: () => pollsApi.listPolls(),
+  });
 
   const writeHref = user ? '/write' : '/login?redirect=%2Fwrite';
   const latestArticles = articlesQuery.data?.items ?? [];
   const subjournals = subjournalsQuery.data?.items ?? [];
   const topRanking = (leaderboardQuery.data?.items ?? []).slice(0, 5);
   const ongoingActivities = (activitiesQuery.data?.items ?? []).filter(
+    (item) => item.status === 'ongoing',
+  );
+  const ongoingPolls = (pollsQuery.data?.items ?? []).filter(
     (item) => item.status === 'ongoing',
   );
 
@@ -403,6 +411,63 @@ const HomePage = () => {
               </div>
             </section>
           </div>
+
+          <section className="py-12" aria-label="投票入口">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow">Polls</p>
+                <h2 className="font-display mt-3 text-3xl font-normal tracking-tight">
+                  投票
+                </h2>
+              </div>
+              <Link
+                to="/polls"
+                className="text-sm text-[#6F6F6F] underline decoration-1 underline-offset-4 transition-colors hover:text-black hover:decoration-2"
+              >
+                全部投票
+                <span className="en-label ml-1.5 hidden sm:inline">All polls</span>
+              </Link>
+            </div>
+            <div className="mt-4">
+              {pollsQuery.isLoading ? (
+                <div className="space-y-4 py-4">
+                  <Skeleton className="h-6 w-40" />
+                  <Skeleton className="h-4 w-64" />
+                </div>
+              ) : ongoingPolls.length === 0 ? (
+                <p className="py-4 text-sm text-[#6F6F6F]">
+                  暂时没有进行中的投票，登录后可以申请发起。
+                </p>
+              ) : (
+                ongoingPolls.slice(0, 3).map((item, index) => (
+                  <Reveal key={item.id} delay={Math.min(index, 6) * 55}>
+                    <Link
+                      to="/polls"
+                      className="lift-card block border-b border-black/10 py-5 hover:bg-black/[0.02]"
+                    >
+                      <div className="flex flex-wrap items-center gap-3">
+                        <h3 className="font-display text-xl font-normal">
+                          {item.title}
+                        </h3>
+                        <span className="text-xs text-[var(--primary)]">
+                          进行中
+                        </span>
+                      </div>
+                      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#6F6F6F]">
+                        {item.description || '点进去看选项并投票。'}
+                      </p>
+                      <p className="mt-2 text-xs text-[#6F6F6F]">
+                        {item.multiple
+                          ? `多选 · 最多 ${item.maxChoices} 项`
+                          : '单选'}{' '}
+                        · {item.voterCount} 人参与 · {item.totalVotes} 票
+                      </p>
+                    </Link>
+                  </Reveal>
+                ))
+              )}
+            </div>
+          </section>
 
           <section className="py-12" aria-label="活动入口">
             <div className="flex flex-wrap items-end justify-between gap-4">
