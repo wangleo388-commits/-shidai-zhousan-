@@ -167,7 +167,7 @@ export class AuthService {
     const nickname = dto.nickname.trim();
     const accountType = dto.accountType;
     const email = validateRegistrationFields(accountType, dto.email);
-    const code = dto.inviteCode.trim().toUpperCase();
+    const code = dto.inviteCode.trim();
     if (!nickname) {
       throw new BadRequestException('显示名不能为空');
     }
@@ -194,7 +194,7 @@ export class AuthService {
         const codeRows = await tx
           .select()
           .from(inviteCode)
-          .where(eq(inviteCode.code, code))
+          .where(sql`upper(${inviteCode.code}) = ${code.toUpperCase()}`)
           .limit(1);
         const found = codeRows[0];
         if (!found) {
