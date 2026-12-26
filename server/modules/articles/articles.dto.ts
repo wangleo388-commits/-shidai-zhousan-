@@ -104,4 +104,9 @@ export class CreateCommentDto implements CreateCommentRequest {
   @IsString({ message: '评论格式不正确' })
   @Length(1, 500, { message: '评论需为 1-500 个字符' })
   content!: string;
+
+  @IsOptional()
+  @Transform(({ obj, key, value }) => (obj[key] === '' ? undefined : value))
+  @IsUUID('all', { message: '回复的评论不存在' })
+  parentId?: string | null;
 }

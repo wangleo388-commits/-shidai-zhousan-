@@ -684,6 +684,10 @@ export const UsersPanel = () => {
                         <span className="tnum">{item.articleCount} 篇文章</span>
                         <span aria-hidden="true">·</span>
                         <span className="tnum">
+                          邀请码 {item.inviteCode || '未记录'}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span className="tnum">
                           {formatDateTime(item.createdAt)} 注册
                         </span>
                       </div>

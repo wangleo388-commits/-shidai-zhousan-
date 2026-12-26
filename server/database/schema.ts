@@ -341,12 +341,15 @@ export const articleComment = pgTable("article_comment", {
   userId: uuid("user_id").notNull(),
   authorName: varchar("author_name", { length: 50 }).notNull(),
   content: varchar("content", { length: 1000 }).notNull(),
+  // 子评论：指向所属的一级评论，NULL 表示一级评论
+  parentId: uuid("parent_id"),
   // System field: Creation time (auto-filled, do not modify)
   createdAt: customTimestamptz("_created_at", { precision: 3 }).notNull().default(sql`CURRENT_TIMESTAMP`),
   // System field: Update time (auto-filled, do not modify)
   updatedAt: customTimestamptz("_updated_at", { precision: 3 }).notNull().default(sql`CURRENT_TIMESTAMP`),
 }, (table) => [
   index("idx_article_comment_article_created").on(table.articleId, table.createdAt),
+  index("idx_article_comment_parent").on(table.parentId),
   foreignKey({
     columns: [table.userId],
     foreignColumns: [appUser.id],
@@ -509,6 +512,8 @@ export const appUser = pgTable("app_user", {
   showContact: boolean("show_contact").notNull().default(true),
   // 虚拟用户标记（仅后台可见，用于模拟浏览与点赞）
   isVirtual: boolean("is_virtual").notNull().default(false),
+  // 注册时使用的邀请码（后台用户管理可见）
+  inviteCode: varchar("invite_code", { length: 50 }).notNull().default(''),
   // System field: Creation time (auto-filled, do not modify)
   createdAt: customTimestamptz("_created_at", { precision: 3 }).notNull().default(sql`CURRENT_TIMESTAMP`),
   // System field: Creator (auto-filled, do not modify)

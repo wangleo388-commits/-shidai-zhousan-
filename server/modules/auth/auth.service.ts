@@ -242,6 +242,7 @@ export class AuthService {
           status: 'pending',
           rejectReason: '',
           reviewedByName: '',
+          inviteCode: found.code,
         });
       });
 

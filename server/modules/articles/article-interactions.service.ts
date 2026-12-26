@@ -105,6 +105,7 @@ export class ArticleInteractionsService {
         userId: articleComment.userId,
         authorName: articleComment.authorName,
         content: articleComment.content,
+        parentId: articleComment.parentId,
         createdAt: articleComment.createdAt,
       })
       .from(articleComment)
@@ -116,6 +117,7 @@ export class ArticleInteractionsService {
       userId: row.userId,
       authorName: row.authorName,
       content: row.content,
+      parentId: row.parentId,
       createdAt: row.createdAt.toISOString(),
     }));
     return { items, total: items.length };
@@ -125,10 +127,35 @@ export class ArticleInteractionsService {
     user: AppUserContext,
     articleId: string,
     content: string,
+    parentId?: string | null,
   ): Promise<ArticleComment> {
     const text = content.trim();
     if (!text) throw new BadRequestException('评论内容不能为空');
     await this.assertArticlePublic(articleId);
+
+    // 子评论：只保留两级，回复子评论时归到同一个一级评论下
+    let rootId: string | null = null;
+    const rawParent = parentId?.trim();
+    if (rawParent) {
+      if (!UUID_RE.test(rawParent)) {
+        throw new BadRequestException('回复的评论不存在');
+      }
+      const parentRows = await this.db
+        .select({
+          id: articleComment.id,
+          articleId: articleComment.articleId,
+          parentId: articleComment.parentId,
+        })
+        .from(articleComment)
+        .where(eq(articleComment.id, rawParent))
+        .limit(1);
+      const parent = parentRows[0];
+      if (!parent || parent.articleId !== articleId) {
+        throw new BadRequestException('回复的评论不存在或已被删除');
+      }
+      rootId = parent.parentId ?? parent.id;
+    }
+
     const rows = await this.db
       .insert(articleComment)
       .values({
@@ -136,6 +163,7 @@ export class ArticleInteractionsService {
         userId: user.id,
         authorName: user.nickname,
         content: text,
+        parentId: rootId,
       })
       .returning({
         id: articleComment.id,
@@ -143,6 +171,7 @@ export class ArticleInteractionsService {
         userId: articleComment.userId,
         authorName: articleComment.authorName,
         content: articleComment.content,
+        parentId: articleComment.parentId,
         createdAt: articleComment.createdAt,
       });
     const created = rows[0];
@@ -153,6 +182,7 @@ export class ArticleInteractionsService {
       userId: created.userId,
       authorName: created.authorName,
       content: created.content,
+      parentId: created.parentId,
       createdAt: created.createdAt.toISOString(),
     };
   }
@@ -180,6 +210,10 @@ export class ArticleInteractionsService {
     if (found.userId !== user.id && user.role !== 'admin') {
       throw new ForbiddenException('只能删除自己的评论');
     }
+    // 删除一级评论时连带删除其下的回复
+    await this.db
+      .delete(articleComment)
+      .where(eq(articleComment.parentId, commentId));
     const deleted = await this.db
       .delete(articleComment)
       .where(eq(articleComment.id, commentId))

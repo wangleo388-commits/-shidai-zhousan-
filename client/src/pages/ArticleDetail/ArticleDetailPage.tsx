@@ -4,6 +4,7 @@ import {
   useRef,
   useState,
   type FormEvent,
+  type ReactNode,
 } from 'react';
 import {
   Link,
@@ -80,6 +81,11 @@ const ArticleDetailPage = () => {
   const queryClient = useQueryClient();
   const { user, loading: authLoading, logout } = useAuth();
   const [commentContent, setCommentContent] = useState<string>('');
+  const [replyTarget, setReplyTarget] = useState<{
+    id: string;
+    authorName: string;
+  } | null>(null);
+  const [replyContent, setReplyContent] = useState<string>('');
   const [likePulse, setLikePulse] = useState<number>(0);
   const recordedViewIdRef = useRef<string | null>(null);
 
@@ -181,10 +187,16 @@ const ArticleDetailPage = () => {
   });
 
   const addCommentMutation = useMutation({
-    mutationFn: (content: string) => articlesApi.addComment(id, { content }),
+    mutationFn: (input: { content: string; parentId: string | null }) =>
+      articlesApi.addComment(id, {
+        content: input.content,
+        parentId: input.parentId ?? undefined,
+      }),
     retry: false,
     onSuccess: () => {
       setCommentContent('');
+      setReplyContent('');
+      setReplyTarget(null);
       toast.success('评论已发布');
       queryClient.invalidateQueries({ queryKey: ['article-comments', id] });
       queryClient.invalidateQueries({ queryKey: ['article', id] });
@@ -217,6 +229,27 @@ const ArticleDetailPage = () => {
         new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
     );
   }, [commentsData]);
+
+  const rootComments = useMemo<ArticleComment[]>(
+    () => comments.filter((comment) => !comment.parentId),
+    [comments],
+  );
+
+  const repliesByRoot = useMemo<Map<string, ArticleComment[]>>(() => {
+    const map = new Map<string, ArticleComment[]>();
+    for (const comment of comments) {
+      if (!comment.parentId) continue;
+      const list = map.get(comment.parentId);
+      if (list) list.push(comment);
+      else map.set(comment.parentId, [comment]);
+    }
+    return map;
+  }, [comments]);
+
+  const startReply = (comment: ArticleComment): void => {
+    setReplyTarget({ id: comment.id, authorName: comment.authorName });
+    setReplyContent('');
+  };
 
   if (isLoading) {
     return <ArticleDetailSkeleton />;
@@ -278,8 +311,59 @@ const ArticleDetailPage = () => {
     event.preventDefault();
     const trimmed = commentContent.trim();
     if (!trimmed || addCommentMutation.isPending) return;
-    addCommentMutation.mutate(trimmed);
+    addCommentMutation.mutate({ content: trimmed, parentId: null });
   };
+
+  const handleSubmitReply = (
+    event: FormEvent<HTMLFormElement>,
+    parentId: string,
+  ): void => {
+    event.preventDefault();
+    const trimmed = replyContent.trim();
+    if (!trimmed || addCommentMutation.isPending) return;
+    addCommentMutation.mutate({ content: trimmed, parentId });
+  };
+
+  const renderReplyForm = (target: ArticleComment): ReactNode => (
+    <form
+      onSubmit={(event) => handleSubmitReply(event, target.id)}
+      className="mt-3 rounded-lg border border-black/10 p-3"
+    >
+      <Textarea
+        value={replyContent}
+        onChange={(event) => setReplyContent(event.target.value)}
+        maxLength={COMMENT_MAX_LENGTH}
+        rows={3}
+        placeholder={`回复 ${target.authorName}…`}
+        aria-label={`回复 ${target.authorName}`}
+        className="min-h-20 rounded-md border-black/15 bg-transparent text-sm leading-relaxed shadow-none"
+      />
+      <div className="mt-2 flex items-center justify-between gap-3">
+        <span className="tnum text-xs text-[#6F6F6F]">
+          {replyContent.length} / {COMMENT_MAX_LENGTH}
+        </span>
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            onClick={() => {
+              setReplyTarget(null);
+              setReplyContent('');
+            }}
+            className="text-xs text-[#6F6F6F] transition-colors hover:text-black"
+          >
+            取消
+          </button>
+          <button
+            type="submit"
+            disabled={!replyContent.trim() || addCommentMutation.isPending}
+            className="inline-flex items-center justify-center rounded-full bg-black px-4 py-1.5 text-xs text-white transition-transform hover:scale-[1.03] disabled:pointer-events-none disabled:opacity-40"
+          >
+            {addCommentMutation.isPending ? '发送中…' : '回复'}
+          </button>
+        </div>
+      </div>
+    </form>
+  );
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-12 sm:px-8 sm:py-16">
@@ -529,7 +613,7 @@ const ArticleDetailPage = () => {
               </p>
             ) : (
               <div className="mt-4 border-t border-black/10">
-                {comments.map((comment) => {
+                {rootComments.map((comment) => {
                   const canDelete = Boolean(
                     user &&
                       (comment.userId === user.id || user.role === 'admin'),
@@ -537,35 +621,115 @@ const ArticleDetailPage = () => {
                   const isDeleting =
                     deleteCommentMutation.isPending &&
                     deleteCommentMutation.variables === comment.id;
+                  const replies = repliesByRoot.get(comment.id) ?? [];
                   return (
                     <div
                       key={comment.id}
-                      className="flex items-start justify-between gap-4 border-b border-black/10 py-4"
+                      className="border-b border-black/10 py-4"
                     >
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                          <span className="text-sm text-black">
-                            {comment.authorName}
-                          </span>
-                          <span className="tnum text-xs text-[#6F6F6F]">
-                            {formatDateTime(comment.createdAt)}
-                          </span>
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                            <span className="text-sm text-black">
+                              {comment.authorName}
+                            </span>
+                            <span className="tnum text-xs text-[#6F6F6F]">
+                              {formatDateTime(comment.createdAt)}
+                            </span>
+                          </div>
+                          <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-black">
+                            {comment.content}
+                          </p>
                         </div>
-                        <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-black">
-                          {comment.content}
-                        </p>
+                        <div className="flex shrink-0 items-center gap-3">
+                          {user ? (
+                            <button
+                              type="button"
+                              onClick={() => startReply(comment)}
+                              className="text-xs text-[#6F6F6F] transition-colors hover:text-black"
+                            >
+                              回复
+                            </button>
+                          ) : null}
+                          {canDelete ? (
+                            <button
+                              type="button"
+                              disabled={isDeleting}
+                              onClick={() =>
+                                deleteCommentMutation.mutate(comment.id)
+                              }
+                              className="text-xs text-[#6F6F6F] transition-colors hover:text-black disabled:pointer-events-none disabled:opacity-50"
+                            >
+                              {isDeleting ? '删除中…' : '删除'}
+                            </button>
+                          ) : null}
+                        </div>
                       </div>
-                      {canDelete ? (
-                        <button
-                          type="button"
-                          disabled={isDeleting}
-                          onClick={() =>
-                            deleteCommentMutation.mutate(comment.id)
-                          }
-                          className="shrink-0 text-xs text-[#6F6F6F] transition-colors hover:text-black disabled:pointer-events-none disabled:opacity-50"
-                        >
-                          {isDeleting ? '删除中…' : '删除'}
-                        </button>
+
+                      {replyTarget?.id === comment.id
+                        ? renderReplyForm(comment)
+                        : null}
+
+                      {replies.length > 0 ? (
+                        <div className="mt-3 space-y-3 border-l border-black/10 pl-4">
+                          {replies.map((reply) => {
+                            const canDeleteReply = Boolean(
+                              user &&
+                                (reply.userId === user.id ||
+                                  user.role === 'admin'),
+                            );
+                            const isDeletingReply =
+                              deleteCommentMutation.isPending &&
+                              deleteCommentMutation.variables === reply.id;
+                            return (
+                              <div key={reply.id}>
+                                <div className="flex items-start justify-between gap-3">
+                                  <div className="min-w-0">
+                                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                                      <span className="text-sm text-black">
+                                        {reply.authorName}
+                                      </span>
+                                      <span className="tnum text-xs text-[#6F6F6F]">
+                                        {formatDateTime(reply.createdAt)}
+                                      </span>
+                                    </div>
+                                    <p className="mt-1.5 whitespace-pre-wrap break-words text-sm leading-relaxed text-black">
+                                      {reply.content}
+                                    </p>
+                                  </div>
+                                  <div className="flex shrink-0 items-center gap-3">
+                                    {user ? (
+                                      <button
+                                        type="button"
+                                        onClick={() => startReply(reply)}
+                                        className="text-xs text-[#6F6F6F] transition-colors hover:text-black"
+                                      >
+                                        回复
+                                      </button>
+                                    ) : null}
+                                    {canDeleteReply ? (
+                                      <button
+                                        type="button"
+                                        disabled={isDeletingReply}
+                                        onClick={() =>
+                                          deleteCommentMutation.mutate(
+                                            reply.id,
+                                          )
+                                        }
+                                        className="text-xs text-[#6F6F6F] transition-colors hover:text-black disabled:pointer-events-none disabled:opacity-50"
+                                      >
+                                        {isDeletingReply ? '删除中…' : '删除'}
+                                      </button>
+                                    ) : null}
+                                  </div>
+                                </div>
+                                {replyTarget?.id === reply.id
+                                  ? renderReplyForm(reply)
+                                  : null}
+                              </div>
+                            );
+                          })}
+                        </div>
                       ) : null}
                     </div>
                   );

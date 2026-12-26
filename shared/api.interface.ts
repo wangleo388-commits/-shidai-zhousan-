@@ -420,6 +420,8 @@ export interface ArticleComment {
   userId: string;
   authorName: string;
   content: string;
+  /** 子评论指向所属的一级评论；一级评论为 null */
+  parentId: string | null;
   createdAt: string;
 }
 
@@ -430,6 +432,8 @@ export interface CommentListResponse {
 
 export interface CreateCommentRequest {
   content: string;
+  /** 回复某条评论时传入该评论 id */
+  parentId?: string | null;
 }
 
 export interface DeleteCommentResponse {
@@ -684,6 +688,8 @@ export interface AdminUserItem {
   articleCount: number;
   reviewedByName: string;
   reviewedAt: string | null;
+  /** 注册时使用的邀请码，历史账号可能为空 */
+  inviteCode: string;
   createdAt: string;
 }
 

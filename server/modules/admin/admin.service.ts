@@ -160,6 +160,7 @@ export class AdminService {
           rejectReason: appUser.rejectReason,
           reviewedByName: appUser.reviewedByName,
           reviewedAt: appUser.reviewedAt,
+          inviteCode: appUser.inviteCode,
           createdAt: appUser.createdAt,
           articleCount: sql<number>`(select count(*)::int from article a where a.author_id = app_user.id)`,
         })
@@ -182,6 +183,7 @@ export class AdminService {
       articleCount: row.articleCount,
       reviewedByName: row.reviewedByName,
       reviewedAt: row.reviewedAt ? row.reviewedAt.toISOString() : null,
+      inviteCode: row.inviteCode,
       createdAt: row.createdAt.toISOString(),
     }));
     return { items, total: totalRows[0]?.total ?? 0 };

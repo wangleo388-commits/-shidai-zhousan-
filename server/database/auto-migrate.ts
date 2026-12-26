@@ -129,6 +129,22 @@ export async function runAutoMigrate(
       create index if not exists idx_app_user_virtual
       on app_user(is_virtual)
     `;
+
+    // 记录注册时使用的邀请码，便于后台核对
+    await sql`
+      alter table app_user
+      add column if not exists invite_code varchar(50) not null default ''
+    `;
+
+    // 评论支持子评论（回复）
+    await sql`
+      alter table article_comment
+      add column if not exists parent_id uuid
+    `;
+    await sql`
+      create index if not exists idx_article_comment_parent
+      on article_comment(parent_id)
+    `;
     await sql`
       create table if not exists virtual_article_plan (
         article_id uuid primary key references article(id) on delete cascade,

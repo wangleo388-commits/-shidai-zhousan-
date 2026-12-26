@@ -149,7 +149,12 @@ export class ArticlesController {
     @Param('id') id: string,
     @Body() dto: CreateCommentDto,
   ): Promise<ArticleComment> {
-    return this.interactionsService.addComment(user, id, dto.content);
+    return this.interactionsService.addComment(
+      user,
+      id,
+      dto.content,
+      dto.parentId,
+    );
   }
 
   @Delete(':id/comments/:commentId')
