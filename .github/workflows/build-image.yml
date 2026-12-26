@@ -22,9 +22,14 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: 生成短提交号
+        run: echo "SHORT_SHA=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+
       - name: 构建并推送镜像
         uses: docker/build-push-action@v6
         with:
           context: .
           push: true
-          tags: ghcr.io/wangleo388-commits/shidai-zhousan:latest
+          tags: |
+            ghcr.io/wangleo388-commits/shidai-zhousan:latest
+            ghcr.io/wangleo388-commits/shidai-zhousan:sha-${{ env.SHORT_SHA }}
