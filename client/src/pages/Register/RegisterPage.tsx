@@ -12,6 +12,7 @@ import {
   type RegisterRequest,
   type RegisterResponse,
   type ResubmitRequest,
+  type UserStatus,
 } from '@shared/api.interface';
 import { Button } from '@client/src/components/ui/button';
 import {
@@ -102,6 +103,7 @@ const RegisterPage = () => {
   const resubmitUsername = (searchParams.get('resubmit') ?? '').trim();
   const resubmitMode = resubmitUsername.length > 0;
   const [submittedMessage, setSubmittedMessage] = useState<string | null>(null);
+  const [submittedStatus, setSubmittedStatus] = useState<UserStatus | null>(null);
 
   const schema = useMemo(
     () => buildRegisterSchema(resubmitMode),
@@ -131,6 +133,7 @@ const RegisterPage = () => {
         : register(input.request),
     retry: false,
     onSuccess: (response: RegisterResponse) => {
+      setSubmittedStatus(response.status);
       setSubmittedMessage(
         response.message || '申请已提交，等待管理员审核通过后即可登录。',
       );
@@ -190,17 +193,20 @@ const RegisterPage = () => {
   }
 
   if (submittedMessage !== null) {
+    const autoApproved = submittedStatus === 'approved';
     return (
       <div className="mx-auto max-w-md px-6 py-16 sm:py-24">
-        <p className="eyebrow">Pending review</p>
+        <p className="eyebrow">{autoApproved ? 'Ready' : 'Pending review'}</p>
         <h1 className="font-display mt-3 text-4xl font-normal tracking-tight sm:text-5xl">
-          申请已提交
+          {autoApproved ? '注册成功' : '申请已提交'}
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-[#6F6F6F]">
           {submittedMessage}
         </p>
         <p className="mt-3 text-sm leading-relaxed text-[#6F6F6F]">
-          等待管理员审核通过后即可登录。
+          {autoApproved
+            ? '用刚才填的用户名和密码登录就能发文了。'
+            : '等待管理员审核通过后即可登录。'}
         </p>
         <Button
           asChild
@@ -230,7 +236,7 @@ const RegisterPage = () => {
       <p className="mt-4 text-sm leading-relaxed text-[#6F6F6F]">
         {resubmitMode
           ? '账号曾被驳回，可修改资料后重新提交审核；需填写原密码验证身份。'
-          : '创建你的账号，开始为时代周三写稿。注册需要填写管理员发放的邀请码。'}
+          : '创建你的账号，开始为时代周三写稿。填班级发的邀请码（XMYZ03xx），提交即刻通过，不用等审核。'}
       </p>
 
       <Form {...form}>

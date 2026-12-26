@@ -68,6 +68,16 @@ function verifyPassword(password: string, stored: string): boolean {
   return timingSafeEqual(expected, actual);
 }
 
+/**
+ * 班级邀请码形如 XMYZ03xx（XMYZ + 年份两位 + 号数两位）。
+ * 用这类码注册的同学是班里的人，免人工审核，注册即通过。
+ */
+const CLASS_INVITE_CODE_PATTERN = /^XMYZ\d{4}$/i;
+
+function isClassInviteCode(code: string): boolean {
+  return CLASS_INVITE_CODE_PATTERN.test(code.trim());
+}
+
 function toRole(value: string): UserRole {
   return isUserRole(value) ? value : 'user';
 }
@@ -189,6 +199,7 @@ export class AuthService {
 
     const passwordHash = hashPassword(dto.password);
     const now = new Date();
+    let autoApprove = false;
     try {
       await this.db.transaction(async (tx) => {
         const codeRows = await tx
@@ -229,6 +240,8 @@ export class AuthService {
           throw new ConflictException('邀请码刚刚被用完，请重新获取');
         }
 
+        autoApprove = isClassInviteCode(found.code);
+
         await tx.insert(appUser).values({
           username,
           nickname,
@@ -239,12 +252,20 @@ export class AuthService {
           passwordHash,
           role: 'user',
           accountType,
-          status: 'pending',
+          status: autoApprove ? 'approved' : 'pending',
           rejectReason: '',
-          reviewedByName: '',
+          reviewedAt: autoApprove ? now : null,
+          reviewedByName: autoApprove ? '班级邀请码自动通过' : '',
           inviteCode: found.code,
         });
       });
+
+      if (autoApprove) {
+        return {
+          status: 'approved',
+          message: '注册成功，班级邀请码无需审核，可以直接登录了',
+        };
+      }
 
       return {
         status: 'pending',
