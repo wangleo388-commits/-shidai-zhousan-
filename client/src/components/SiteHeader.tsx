@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react';
 import { THEME_LABELS, hasAdminAccess } from '@shared/api.interface';
 import { ContactPanel } from '@client/src/components/ContactPanel';
 import { ThemeToggle } from '@client/src/components/ThemeToggle';
+import { ChristmasArt } from '@client/src/components/christmas/ChristmasArt';
 import { useAuth } from '@client/src/lib/auth';
 import { useSiteSettings } from '@client/src/lib/site-settings';
 import { useTheme } from '@client/src/lib/theme';
@@ -54,13 +55,13 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
 
   const writeHref = user ? '/write' : '/login?redirect=%2Fwrite';
   const isHomeCover = variant === 'home';
+  const isChristmas = theme === 'christmas';
 
   const navLinkClass = (active: boolean) =>
     cn(
       'nav-underline inline-block whitespace-nowrap text-sm',
-      active
-        ? 'is-active text-black'
-        : 'text-[#6F6F6F] hover:text-black',
+      active ? 'is-active text-black' : 'text-[#6F6F6F] hover:text-black',
+      isChristmas && 'christmas-nav-pill',
     );
 
   return (
@@ -72,90 +73,109 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
           scrolled && 'is-scrolled',
         )}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-6 sm:gap-4 sm:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-5 sm:gap-3 sm:px-6 lg:px-8">
           <Link
             to="/"
-            className="flex shrink-0 items-baseline gap-1.5 sm:gap-2"
+            className="flex shrink-0 items-center gap-2 sm:gap-2.5"
             aria-label={`${settings.siteName} 首页`}
           >
-            <span className="font-display whitespace-nowrap text-xl leading-none tracking-tight text-black sm:text-3xl">
-              {settings.siteName}
-            </span>
-            <span className="whitespace-nowrap text-[9px] font-medium uppercase tracking-[0.14em] text-[#6F6F6F] sm:text-[10px] sm:tracking-[0.2em]">
-              {isHomeCover ? (
-                <>
-                  <span className="hidden sm:inline">STUDENT JOURNAL</span>
-                  <span className="hidden min-[360px]:inline sm:hidden">JOURNAL</span>
-                </>
-              ) : (
-                'WEEKLY'
-              )}
+            <ChristmasArt art="tree" size={42} delay={0} className="christmas-art-logo" />
+            <span className="flex items-baseline gap-1.5 sm:gap-2">
+              <span className="font-display whitespace-nowrap text-xl leading-none tracking-tight text-black sm:text-2xl lg:text-3xl">
+                {settings.siteName}
+              </span>
+              <span className="whitespace-nowrap text-[9px] font-medium uppercase tracking-[0.14em] text-[#6F6F6F] sm:text-[10px] sm:tracking-[0.2em]">
+                {isHomeCover ? (
+                  <>
+                    <span className="hidden sm:inline">STUDENT JOURNAL</span>
+                    <span className="hidden min-[360px]:inline sm:hidden">JOURNAL</span>
+                  </>
+                ) : (
+                  'WEEKLY'
+                )}
+              </span>
             </span>
           </Link>
 
           <nav
-            className="hidden shrink-0 items-center gap-5 md:flex lg:gap-6 xl:gap-8"
+            className="hidden shrink-0 items-center gap-2 md:flex lg:gap-3 xl:gap-4"
             aria-label="主导航"
           >
             <NavLink to="/" end className={({ isActive }) => navLinkClass(isActive)}>
-              首页
-              <span className="en-label ml-1.5 hidden lg:inline">Home</span>
+              <ChristmasArt art="tree" size={30} delay={0} className="christmas-art-nav" />
+              <span>首页</span>
+              <span className="en-label ml-1.5 hidden xl:inline">Home</span>
             </NavLink>
             <NavLink
               to="/subjournals"
               className={({ isActive }) => navLinkClass(isActive)}
             >
-              子刊
+              <ChristmasArt art="wreath" size={30} delay={140} className="christmas-art-nav" />
+              <span>子刊</span>
               <span className="en-label ml-1.5 hidden xl:inline">Journals</span>
             </NavLink>
             <NavLink
               to="/leaderboard"
               className={({ isActive }) => navLinkClass(isActive)}
             >
-              榜单
+              <ChristmasArt art="star" size={28} delay={280} className="christmas-art-nav" />
+              <span>榜单</span>
               <span className="en-label ml-1.5 hidden xl:inline">Rankings</span>
             </NavLink>
             <NavLink
               to="/polls"
               className={({ isActive }) => navLinkClass(isActive)}
             >
-              投票
+              <ChristmasArt art="reindeer" size={32} delay={420} className="christmas-art-nav" />
+              <span>投票</span>
               <span className="en-label ml-1.5 hidden xl:inline">Polls</span>
             </NavLink>
             <NavLink
               to="/about"
               className={({ isActive }) => navLinkClass(isActive)}
             >
-              关于
+              <ChristmasArt art="snowman" size={31} delay={560} className="christmas-art-nav" />
+              <span>关于</span>
               <span className="en-label ml-1.5 hidden xl:inline">About</span>
             </NavLink>
             <button
               type="button"
               onClick={() => setContactOpen(true)}
-              className="nav-underline whitespace-nowrap text-sm text-[#6F6F6F] hover:text-black"
+              className={cn(
+                'nav-underline whitespace-nowrap text-sm text-[#6F6F6F] hover:text-black',
+                isChristmas && 'christmas-nav-pill',
+              )}
             >
-              联系
+              <ChristmasArt art="stocking" size={30} delay={700} className="christmas-art-nav" />
+              <span>联系</span>
               <span className="en-label ml-1.5 hidden xl:inline">Contact</span>
             </button>
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
             {!loading && user ? (
-              <div className="hidden items-center gap-4 sm:flex">
+              <div className="hidden items-center gap-3 2xl:flex">
                 {hasAdminAccess(user) ? (
                   <Link
                     to="/admin"
-                    className="nav-underline text-sm text-[#6F6F6F] hover:text-black"
+                    className={cn(
+                      'nav-underline inline-flex items-center text-sm text-[#6F6F6F] hover:text-black',
+                      isChristmas && 'christmas-nav-pill',
+                    )}
                   >
-                    后台
-                    <span className="en-label ml-1.5 hidden xl:inline">Admin</span>
+                    <ChristmasArt art="bell" size={28} delay={840} className="christmas-art-nav" />
+                    <span>后台</span>
                   </Link>
                 ) : null}
                 <Link
                   to="/account"
-                  className="nav-underline max-w-28 truncate text-sm text-[#6F6F6F] hover:text-black"
+                  className={cn(
+                    'nav-underline inline-flex max-w-36 items-center truncate text-sm text-[#6F6F6F] hover:text-black',
+                    isChristmas && 'christmas-nav-pill',
+                  )}
                 >
-                  {user.nickname}
+                  <ChristmasArt art="deer-gold" size={28} delay={980} className="christmas-art-nav" />
+                  <span className="truncate">{user.nickname}</span>
                 </Link>
               </div>
             ) : null}
@@ -165,10 +185,14 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
 
             <Link
               to={writeHref}
-              className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-black px-4 py-2.5 text-sm text-white transition-transform hover:scale-[1.03] focus-visible:scale-[1.03] sm:px-6"
+              className={cn(
+                'inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-black px-4 py-2 text-sm text-white transition-transform hover:scale-[1.03] focus-visible:scale-[1.03] sm:px-5',
+                isChristmas && 'christmas-cta-pill',
+              )}
             >
-              开始投稿
-              <span className="en-label ml-2 hidden lg:inline">
+              <ChristmasArt art="santa-sack" size={36} delay={200} className="christmas-art-cta" />
+              <span>开始投稿</span>
+              <span className="en-label ml-1.5 hidden xl:inline">
                 Start writing
               </span>
             </Link>
@@ -192,36 +216,44 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
             aria-label="移动端导航"
             className="mobile-nav-panel absolute inset-x-0 top-full z-20 border-y px-6 py-4 md:hidden"
           >
-            <div className="flex flex-col gap-1 text-sm">
-              <Link to="/" className="rounded-md px-2 py-2 text-black hover:bg-black/5">
+            <div className="flex flex-col gap-1.5 text-sm">
+              <Link
+                to="/"
+                className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-black hover:bg-black/5"
+              >
+                <ChristmasArt art="tree" size={28} delay={0} />
                 首页
                 <span className="en-label ml-2">Home</span>
               </Link>
               <Link
                 to="/subjournals"
-                className="rounded-md px-2 py-2 text-[#6F6F6F] hover:bg-black/5 hover:text-black"
+                className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-[#6F6F6F] hover:bg-black/5 hover:text-black"
               >
+                <ChristmasArt art="wreath" size={28} delay={80} />
                 子刊
                 <span className="en-label ml-2">Journals</span>
               </Link>
               <Link
                 to="/leaderboard"
-                className="rounded-md px-2 py-2 text-[#6F6F6F] hover:bg-black/5 hover:text-black"
+                className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-[#6F6F6F] hover:bg-black/5 hover:text-black"
               >
+                <ChristmasArt art="star" size={26} delay={160} />
                 榜单
                 <span className="en-label ml-2">Rankings</span>
               </Link>
               <Link
                 to="/polls"
-                className="rounded-md px-2 py-2 text-[#6F6F6F] hover:bg-black/5 hover:text-black"
+                className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-[#6F6F6F] hover:bg-black/5 hover:text-black"
               >
+                <ChristmasArt art="reindeer" size={30} delay={240} />
                 投票
                 <span className="en-label ml-2">Polls</span>
               </Link>
               <Link
                 to="/about"
-                className="rounded-md px-2 py-2 text-[#6F6F6F] hover:bg-black/5 hover:text-black"
+                className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-[#6F6F6F] hover:bg-black/5 hover:text-black"
               >
+                <ChristmasArt art="snowman" size={28} delay={320} />
                 关于
                 <span className="en-label ml-2">About</span>
               </Link>
@@ -231,51 +263,57 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
                   setMenuOpen(false);
                   setContactOpen(true);
                 }}
-                className="rounded-md px-2 py-2 text-left text-[#6F6F6F] hover:bg-black/5 hover:text-black"
+                className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-[#6F6F6F] hover:bg-black/5 hover:text-black"
               >
+                <ChristmasArt art="stocking" size={28} delay={400} />
                 联系
                 <span className="en-label ml-2">Contact</span>
               </button>
               <Link
                 to="/activities"
-                className="rounded-md px-2 py-2 text-[#6F6F6F] hover:bg-black/5 hover:text-black"
+                className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-[#6F6F6F] hover:bg-black/5 hover:text-black"
               >
+                <ChristmasArt art="bell" size={28} delay={480} />
                 活动
                 <span className="en-label ml-2">Activities</span>
               </Link>
               <button
                 type="button"
                 onClick={toggleTheme}
-                className="rounded-md px-2 py-2 text-left text-[#6F6F6F] hover:bg-black/5 hover:text-black"
+                className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-[#6F6F6F] hover:bg-black/5 hover:text-black"
               >
+                <ChristmasArt art="snowflake" size={28} delay={560} />
                 切换主题（当前：{THEME_LABELS[theme]}）
-                <span className="en-label ml-2">Switch theme</span>
               </button>
               {user ? (
                 <>
                   <Link
                     to="/mine"
-                    className="rounded-md px-2 py-2 text-[#6F6F6F] hover:bg-black/5 hover:text-black"
+                    className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-[#6F6F6F] hover:bg-black/5 hover:text-black"
                   >
+                    <ChristmasArt art="candy-cane" size={28} delay={640} />
                     我的文章
                   </Link>
                   <Link
                     to="/pen-names"
-                    className="rounded-md px-2 py-2 text-[#6F6F6F] hover:bg-black/5 hover:text-black"
+                    className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-[#6F6F6F] hover:bg-black/5 hover:text-black"
                   >
+                    <ChristmasArt art="cocoa" size={28} delay={720} />
                     我的笔名
                   </Link>
                   <Link
                     to="/account"
-                    className="rounded-md px-2 py-2 text-[#6F6F6F] hover:bg-black/5 hover:text-black"
+                    className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-[#6F6F6F] hover:bg-black/5 hover:text-black"
                   >
+                    <ChristmasArt art="gift" size={28} delay={800} />
                     账号设置（{user.nickname}）
                   </Link>
                   {hasAdminAccess(user) ? (
                     <Link
                       to="/admin"
-                      className="rounded-md px-2 py-2 text-[#6F6F6F] hover:bg-black/5 hover:text-black"
+                      className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-[#6F6F6F] hover:bg-black/5 hover:text-black"
                     >
+                      <ChristmasArt art="bell" size={28} delay={880} />
                       {user.role === 'admin' ? '管理员后台' : '审核后台'}
                     </Link>
                   ) : null}

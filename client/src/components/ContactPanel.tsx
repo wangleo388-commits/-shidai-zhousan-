@@ -7,6 +7,7 @@ import {
   DialogTitle,
 } from '@client/src/components/ui/dialog';
 import { useSiteSettings } from '@client/src/lib/site-settings';
+import { ChristmasArt } from '@client/src/components/christmas/ChristmasArt';
 import { X } from 'lucide-react';
 
 interface ContactPanelProps {
@@ -48,6 +49,7 @@ export const ContactPanel = ({ open, onOpenChange }: ContactPanelProps) => {
               aria-label="关闭联系面板"
               className="inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-5 py-2.5 text-sm text-[var(--primary-foreground)] transition-transform hover:scale-[1.03]"
             >
+              <ChristmasArt art="gift" size={30} delay={120} />
               关闭
               <span className="en-label ml-1.5">Close</span>
               <X className="size-4" />

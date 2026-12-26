@@ -123,5 +123,5 @@ export class ChangePasswordDto implements ChangePasswordRequest {
 export class UpdateThemeDto implements UpdateThemeRequest {
   @IsString({ message: '主题格式不正确' })
   @IsIn(THEMES, { message: '主题类型不正确' })
-  theme!: 'default' | 'winter';
+  theme!: 'default' | 'winter' | 'christmas';
 }

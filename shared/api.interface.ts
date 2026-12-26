@@ -60,13 +60,14 @@ export const LEADERBOARD_RANGE_LABELS: Record<LeaderboardRange, string> = {
   week: '周榜',
 };
 
-export const THEMES = ['default', 'winter'] as const;
+export const THEMES = ['default', 'winter', 'christmas'] as const;
 export type ThemeName = (typeof THEMES)[number];
 export const isThemeName = (value: string): value is ThemeName =>
   (THEMES as readonly string[]).includes(value);
 export const THEME_LABELS: Record<ThemeName, string> = {
   default: '默认主题',
   winter: '冬季飘雪',
+  christmas: '圣诞奇遇',
 };
 
 export const ADMIN_PERMISSIONS = [

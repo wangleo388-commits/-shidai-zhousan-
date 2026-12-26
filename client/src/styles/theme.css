@@ -681,3 +681,307 @@ body {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   圣诞主题：雪原米白纸底 + 圣诞红主色 + 松绿辅色 + 金色点缀
+   仅在 data-theme="christmas" 下生效，默认主题与冬季主题完全不受影响
+   ========================================================================== */
+
+[data-theme='christmas'] {
+  --background: #f6efe1;
+  --foreground: #16281f;
+  --card: #fffaf3;
+  --card-foreground: #16281f;
+  --popover: #fffaf3;
+  --popover-foreground: #16281f;
+  --primary: #b3121b;
+  --primary-foreground: #fff8ef;
+  --deep-red: #0c3d28;
+  --secondary: #dfe9dc;
+  --secondary-foreground: #1b3a2b;
+  --muted: #e8eee1;
+  --muted-foreground: #44584b;
+  --accent: #f4dfae;
+  --accent-foreground: #4a2c06;
+  --info: #0f5132;
+  --info-foreground: #f7fbf5;
+  --destructive: #b3121b;
+  --destructive-foreground: #fff8ef;
+  --success: #14663d;
+  --success-foreground: #f7fbf5;
+  --warning: #a8761b;
+  --warning-foreground: #fff8ef;
+  --border: #c8d9c3;
+  --input: #aec5a8;
+  --ring: #b3121b;
+  --chart-1: #b3121b;
+  --chart-2: #0f5132;
+  --chart-3: #e0a92c;
+  --chart-4: #7b1f24;
+  --chart-5: #35694f;
+  --elevate-1: rgba(15, 61, 40, 0.04);
+  --elevate-2: rgba(15, 61, 40, 0.09);
+  --button-outline: rgba(15, 61, 40, 0.14);
+  --badge-outline: rgba(15, 61, 40, 0.06);
+  --primary-border: hsl(from #b3121b h s calc(l + var(--opaque-button-border-intensity)));
+  --secondary-border: hsl(from #dfe9dc h s calc(l + var(--opaque-button-border-intensity)));
+  --destructive-border: hsl(from #b3121b h s calc(l + var(--opaque-button-border-intensity)));
+  --accent-border: hsl(from #f4dfae h s calc(l + var(--opaque-button-border-intensity)));
+  --muted-border: hsl(from #e8eee1 h s calc(l + var(--opaque-button-border-intensity)));
+  --shadow-color: #123a28;
+  --sidebar: #eef3e7;
+  --sidebar-foreground: #1b3a2b;
+  --sidebar-primary: #b3121b;
+  --sidebar-primary-foreground: #fff8ef;
+  --sidebar-accent: #dfe9dc;
+  --sidebar-accent-foreground: #16281f;
+  --sidebar-border: #c8d9c3;
+  --sidebar-ring: #b3121b;
+}
+
+[data-theme='christmas'] body {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(179, 18, 27, 0.07) 0%, transparent 42%),
+    radial-gradient(circle at 88% 4%, rgba(15, 81, 50, 0.09) 0%, transparent 40%),
+    radial-gradient(circle at 50% 110%, rgba(224, 169, 44, 0.12) 0%, transparent 55%);
+  background-attachment: fixed;
+}
+
+/* 站名与标题：圣诞红描金 */
+[data-theme='christmas'] .font-display {
+  color: var(--primary);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* 顶部导航的每个入口都挂一枚专属小图案 */
+[data-theme='christmas'] .nav-underline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+[data-theme='christmas'] .nav-underline.is-active::after {
+  background: linear-gradient(90deg, #b3121b, #e0a92c, #0f5132);
+}
+
+/* ===== 精致信纸胶囊按钮 + 水彩原画装饰 ===== */
+.christmas-art {
+  flex: 0 0 auto;
+  width: auto;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgba(18, 58, 40, 0.24));
+  transform-origin: 50% 85%;
+  transition: scale 0.25s ease, filter 0.25s ease;
+  animation: christmas-art-sway 4.6s ease-in-out infinite;
+}
+
+@keyframes christmas-art-sway {
+  0%, 100% { rotate: -2.5deg; }
+  50% { rotate: 2.5deg; }
+}
+
+a:hover > .christmas-art,
+button:hover > .christmas-art {
+  scale: 1.14;
+  filter: drop-shadow(0 5px 8px rgba(18, 58, 40, 0.3));
+}
+
+[data-theme='christmas'] .christmas-nav-pill {
+  padding: 0.28rem 0.72rem 0.28rem 0.42rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #fffdf8 0%, #f8f0df 100%);
+  border: 1px solid rgba(176, 134, 62, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 3px 10px -6px rgba(18, 58, 40, 0.4);
+  color: #244232;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease,
+    background-color 0.22s ease;
+}
+
+[data-theme='christmas'] .christmas-nav-pill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(179, 18, 27, 0.48);
+  background: linear-gradient(180deg, #ffffff 0%, #fbeed6 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 8px 18px -10px rgba(179, 18, 27, 0.45);
+}
+
+[data-theme='christmas'] .christmas-nav-pill.is-active {
+  color: var(--primary);
+  background: linear-gradient(180deg, #fff8f0 0%, #f6e2d2 100%);
+  border-color: rgba(179, 18, 27, 0.62);
+  box-shadow:
+    inset 0 0 0 1px rgba(224, 169, 44, 0.42),
+    0 6px 16px -10px rgba(179, 18, 27, 0.5);
+}
+
+[data-theme='christmas'] .christmas-nav-pill.is-active::after {
+  display: none;
+}
+
+.christmas-cta-pill {
+  padding-left: 0.45rem !important;
+  padding-right: 1.15rem !important;
+  padding-top: 0.25rem !important;
+  padding-bottom: 0.25rem !important;
+  background-image: linear-gradient(120deg, #8d0f16 0%, #b3121b 45%, #0f5132 100%) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(244, 209, 122, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 20px -10px rgba(141, 15, 22, 0.7) !important;
+  color: #fff6e3 !important;
+}
+
+.christmas-hero-cta {
+  box-shadow:
+    inset 0 0 0 2px rgba(244, 209, 122, 0.72),
+    inset 0 2px 0 rgba(255, 255, 255, 0.24),
+    0 18px 36px -16px rgba(179, 18, 27, 0.55) !important;
+}
+
+/* 主体按钮：金边流动 */
+[data-theme='christmas'] .bg-black {
+  background-image: linear-gradient(135deg, #b3121b 0%, #8d0f16 55%, #0f5132 100%);
+  box-shadow: 0 6px 18px -10px rgba(15, 81, 50, 0.6);
+}
+
+[data-theme='christmas'] .bg-black:hover {
+  filter: brightness(1.06);
+}
+
+/* 卡片：金边 + 雪花角标 */
+[data-theme='christmas'] .bg-white {
+  border-color: rgba(179, 18, 27, 0.14);
+  box-shadow: 0 10px 30px -22px rgba(18, 58, 40, 0.55);
+}
+
+/* 主题切换按钮：圣诞态用红金描边 */
+.christmas-theme-toggle {
+  border-color: rgba(179, 18, 27, 0.42) !important;
+  background: linear-gradient(135deg, rgba(179, 18, 27, 0.1), rgba(224, 169, 44, 0.16));
+  color: var(--primary);
+}
+
+/* 入站必读：圣诞老人版本 */
+.christmas-santa-panel {
+  border: 2px solid rgba(12, 61, 40, 0.55);
+  box-shadow:
+    0 30px 80px -28px rgba(12, 61, 40, 0.55),
+    0 0 0 6px rgba(179, 18, 27, 0.08);
+  background:
+    linear-gradient(180deg, #fffaf3 0%, #fff6e8 100%);
+}
+
+.christmas-santa-ribbon {
+  height: 10px;
+  width: 100%;
+  background-image: repeating-linear-gradient(
+    45deg,
+    #b3121b 0 14px,
+    #fffaf3 14px 28px,
+    #0f5132 28px 42px,
+    #fffaf3 42px 56px
+  );
+}
+
+.christmas-santa-portrait {
+  width: 8.25rem;
+  height: auto;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 12px 18px rgba(18, 58, 40, 0.24));
+  transform-origin: 50% 90%;
+  animation: christmas-santa-bob 3.8s ease-in-out infinite;
+}
+
+@media (max-width: 640px) {
+  .christmas-santa-portrait {
+    width: 5.5rem;
+  }
+}
+
+@keyframes christmas-santa-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-4px) rotate(2deg); }
+}
+
+.christmas-santa-bubble {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid rgba(12, 61, 40, 0.22);
+  border-radius: 1rem;
+  box-shadow: 0 12px 30px -24px rgba(18, 58, 40, 0.6);
+}
+
+.christmas-santa-bubble::before {
+  content: '';
+  position: absolute;
+  left: -9px;
+  top: 22px;
+  width: 16px;
+  height: 16px;
+  background: #ffffff;
+  border-left: 1px solid rgba(12, 61, 40, 0.22);
+  border-bottom: 1px solid rgba(12, 61, 40, 0.22);
+  transform: rotate(45deg);
+}
+
+.christmas-santa-cta {
+  background-image: linear-gradient(135deg, #b3121b, #8d0f16 60%, #0f5132);
+  box-shadow: 0 10px 26px -14px rgba(179, 18, 27, 0.85);
+}
+
+.christmas-santa-cta:hover {
+  filter: brightness(1.07);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-art,
+  .christmas-santa-portrait {
+    animation: none !important;
+  }
+}
+
+/* 头部自适应：先收起英文副标签，再在中等宽度缩小或收起插画，杜绝横向溢出 */
+[data-theme='christmas'] .christmas-art-nav {
+  height: 32px !important;
+}
+
+[data-theme='christmas'] .christmas-art-cta {
+  height: 33px !important;
+}
+
+@media (max-width: 1440px) {
+  [data-theme='christmas'] .site-header .en-label {
+    display: none;
+  }
+
+  [data-theme='christmas'] .christmas-art-nav {
+    height: 28px !important;
+  }
+
+  [data-theme='christmas'] .christmas-art-cta {
+    height: 31px !important;
+  }
+
+  [data-theme='christmas'] .christmas-nav-pill {
+    padding: 0.28rem 0.62rem 0.28rem 0.38rem;
+  }
+}
+
+@media (max-width: 1100px) {
+  [data-theme='christmas'] .christmas-art-nav {
+    display: none;
+  }
+
+  [data-theme='christmas'] .christmas-nav-pill {
+    padding: 0.35rem 0.7rem;
+  }
+}

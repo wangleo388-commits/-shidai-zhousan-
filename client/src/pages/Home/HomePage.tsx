@@ -10,6 +10,7 @@ import {
 } from '@client/src/api';
 import { SiteFooter } from '@client/src/components/SiteFooter';
 import { SiteHeader } from '@client/src/components/SiteHeader';
+import { ChristmasArt } from '@client/src/components/christmas/ChristmasArt';
 import { CampusHeroBackdrop } from '@client/src/components/home/CampusBackdrop';
 import { ArticleListSkeleton } from '@client/src/components/articles/ArticleListSkeleton';
 import { ArticleRow } from '@client/src/components/articles/ArticleRow';
@@ -158,8 +159,9 @@ const HomePage = () => {
 
           <Link
             to={writeHref}
-            className="editorial-cta animate-fade-rise-delay-2 mt-14 inline-flex items-center justify-center gap-2 rounded-full bg-black px-9 py-4 text-sm text-white transition-transform hover:scale-[1.03] focus-visible:scale-[1.03] sm:mt-16 sm:px-12 sm:py-5 sm:text-base md:mt-20"
+            className="editorial-cta christmas-hero-cta animate-fade-rise-delay-2 mt-14 inline-flex items-center justify-center gap-3 rounded-full bg-black px-8 py-3 text-sm text-white transition-transform hover:scale-[1.03] focus-visible:scale-[1.03] sm:mt-16 sm:px-12 sm:py-5 sm:text-base md:mt-20"
           >
+            <ChristmasArt art="santa" size={56} delay={600} />
             开始投稿
             <span className="en-label">Start writing</span>
           </Link>
@@ -212,8 +214,9 @@ const HomePage = () => {
               </div>
               <Link
                 to="/articles"
-                className="text-sm text-[#6F6F6F] underline decoration-1 underline-offset-4 transition-colors hover:text-black hover:decoration-2"
+                className="inline-flex items-center gap-1.5 text-sm text-[#6F6F6F] underline decoration-1 underline-offset-4 transition-colors hover:text-black hover:decoration-2"
               >
+                <ChristmasArt art="candy-cane" size={30} delay={120} />
                 全部文章
                 <span className="en-label ml-1.5 hidden sm:inline">
                   All articles
@@ -281,8 +284,9 @@ const HomePage = () => {
                 </div>
                 <Link
                   to="/subjournals"
-                  className="text-sm text-[#6F6F6F] underline decoration-1 underline-offset-4 transition-colors hover:text-black hover:decoration-2"
+                  className="inline-flex items-center gap-1.5 text-sm text-[#6F6F6F] underline decoration-1 underline-offset-4 transition-colors hover:text-black hover:decoration-2"
                 >
+                  <ChristmasArt art="wreath" size={30} delay={240} />
                   全部子刊
                   <span className="en-label ml-1.5 hidden sm:inline">
                     All journals
@@ -355,8 +359,9 @@ const HomePage = () => {
                 </div>
                 <Link
                   to="/leaderboard"
-                  className="text-sm text-[#6F6F6F] underline decoration-1 underline-offset-4 transition-colors hover:text-black hover:decoration-2"
+                  className="inline-flex items-center gap-1.5 text-sm text-[#6F6F6F] underline decoration-1 underline-offset-4 transition-colors hover:text-black hover:decoration-2"
                 >
+                  <ChristmasArt art="star" size={28} delay={360} />
                   查看完整榜单
                   <span className="en-label ml-1.5 hidden sm:inline">
                     Full rankings
@@ -422,8 +427,9 @@ const HomePage = () => {
               </div>
               <Link
                 to="/polls"
-                className="text-sm text-[#6F6F6F] underline decoration-1 underline-offset-4 transition-colors hover:text-black hover:decoration-2"
+                className="inline-flex items-center gap-1.5 text-sm text-[#6F6F6F] underline decoration-1 underline-offset-4 transition-colors hover:text-black hover:decoration-2"
               >
+                <ChristmasArt art="reindeer" size={32} delay={480} />
                 全部投票
                 <span className="en-label ml-1.5 hidden sm:inline">All polls</span>
               </Link>
@@ -479,8 +485,9 @@ const HomePage = () => {
               </div>
               <Link
                 to="/activities"
-                className="text-sm text-[#6F6F6F] underline decoration-1 underline-offset-4 transition-colors hover:text-black hover:decoration-2"
+                className="inline-flex items-center gap-1.5 text-sm text-[#6F6F6F] underline decoration-1 underline-offset-4 transition-colors hover:text-black hover:decoration-2"
               >
+                <ChristmasArt art="bell" size={30} delay={600} />
                 全部活动
                 <span className="en-label ml-1.5 hidden sm:inline">
                   All activities

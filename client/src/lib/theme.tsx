@@ -83,7 +83,9 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   );
 
   const toggleTheme = useCallback((): void => {
-    setTheme(theme === 'winter' ? 'default' : 'winter');
+    const order: ThemeName[] = ['default', 'winter', 'christmas'];
+    const currentIndex = order.indexOf(theme);
+    setTheme(order[(currentIndex + 1) % order.length] ?? 'default');
   }, [theme, setTheme]);
 
   const value = useMemo<ThemeContextValue>(

@@ -10,6 +10,7 @@ import {
 } from '@shared/api.interface';
 import { pollsApi } from '@client/src/api';
 import { PageHeader } from '@client/src/components/PageHeader';
+import { ChristmasArt } from '@client/src/components/christmas/ChristmasArt';
 import { Button } from '@client/src/components/ui/button';
 import { Input } from '@client/src/components/ui/input';
 import { Skeleton } from '@client/src/components/ui/skeleton';
@@ -285,6 +286,7 @@ const RequestForm = () => {
           disabled={!canSubmit}
           onClick={() => mutation.mutate()}
         >
+          <ChristmasArt art="candy-cane" size={28} delay={120} />
           提交申请
         </Button>
       </div>
