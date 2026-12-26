@@ -57,6 +57,16 @@ export async function runAutoMigrate(
       logger.log(`✓ 数据库建表完成（${statements.length} 条语句）`);
     }
 
+    // 上传图片二进制持久化表：防止容器换镜像/重启后 uploads 目录文件丢失
+    await sql`
+      create table if not exists uploaded_file (
+        name text primary key,
+        mime_type text not null,
+        data bytea not null,
+        created_at timestamptz not null default now()
+      )
+    `;
+
     const [{ count }] = await sql`
       select count(*)::int as count from app_user
     `;

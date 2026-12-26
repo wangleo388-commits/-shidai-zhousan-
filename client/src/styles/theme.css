@@ -745,7 +745,7 @@ body {
     radial-gradient(circle at 12% 8%, rgba(179, 18, 27, 0.07) 0%, transparent 42%),
     radial-gradient(circle at 88% 4%, rgba(15, 81, 50, 0.09) 0%, transparent 40%),
     radial-gradient(circle at 50% 110%, rgba(224, 169, 44, 0.12) 0%, transparent 55%);
-  background-attachment: fixed;
+  background-attachment: scroll;
 }
 
 /* 站名与标题：圣诞红描金 */
@@ -772,9 +772,8 @@ body {
   object-fit: contain;
   user-select: none;
   pointer-events: none;
-  filter: drop-shadow(0 3px 5px rgba(18, 58, 40, 0.24));
   transform-origin: 50% 85%;
-  transition: scale 0.25s ease, filter 0.25s ease;
+  transition: scale 0.22s ease;
   animation: christmas-art-sway 4.6s ease-in-out infinite;
 }
 
@@ -786,7 +785,6 @@ body {
 a:hover > .christmas-art,
 button:hover > .christmas-art {
   scale: 1.14;
-  filter: drop-shadow(0 5px 8px rgba(18, 58, 40, 0.3));
 }
 
 [data-theme='christmas'] .christmas-nav-pill {
@@ -896,7 +894,6 @@ button:hover > .christmas-art {
   width: 8.25rem;
   height: auto;
   flex: 0 0 auto;
-  filter: drop-shadow(0 12px 18px rgba(18, 58, 40, 0.24));
   transform-origin: 50% 90%;
   animation: christmas-santa-bob 3.8s ease-in-out infinite;
 }
