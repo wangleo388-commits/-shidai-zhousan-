@@ -88,7 +88,7 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
                 {isHomeCover ? (
                   <>
                     <span className="hidden sm:inline">STUDENT JOURNAL</span>
-                    <span className="hidden min-[360px]:inline sm:hidden">JOURNAL</span>
+                    <span className="hidden min-[430px]:inline sm:hidden">JOURNAL</span>
                   </>
                 ) : (
                   'WEEKLY'
@@ -185,13 +185,14 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
 
             <Link
               to={writeHref}
+              aria-label="开始投稿"
               className={cn(
-                'inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-black px-4 py-2 text-sm text-white transition-transform hover:scale-[1.03] focus-visible:scale-[1.03] sm:px-5',
+                'header-write-cta inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-black px-3 py-1.5 text-sm text-white transition-transform hover:scale-[1.03] focus-visible:scale-[1.03] sm:px-5 sm:py-2',
                 isChristmas && 'christmas-cta-pill',
               )}
             >
-              <ChristmasArt art="santa-sack" size={36} delay={200} className="christmas-art-cta" />
-              <span>开始投稿</span>
+              <ChristmasArt art="santa-sack" size={32} delay={200} className="christmas-art-cta" />
+              <span className="header-write-label">开始投稿</span>
               <span className="en-label ml-1.5 hidden xl:inline">
                 Start writing
               </span>
@@ -286,7 +287,10 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
                     <button
                       key={item}
                       type="button"
-                      onClick={() => chooseTheme(item)}
+                      onClick={() => {
+                        chooseTheme(item);
+                        setMenuOpen(false);
+                      }}
                       className={
                         item === theme
                           ? 'rounded-xl border border-current px-2 py-1.5 text-xs font-semibold'
