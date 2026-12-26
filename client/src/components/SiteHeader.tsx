@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { THEME_LABELS, hasAdminAccess } from '@shared/api.interface';
+import { THEMES, hasAdminAccess } from '@shared/api.interface';
 import { ContactPanel } from '@client/src/components/ContactPanel';
 import { ThemeToggle } from '@client/src/components/ThemeToggle';
 import { ChristmasArt } from '@client/src/components/christmas/ChristmasArt';
@@ -17,7 +17,7 @@ interface SiteHeaderProps {
 export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
   const { user, loading } = useAuth();
   const { settings } = useSiteSettings();
-  const { theme, toggleTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const location = useLocation();
   const [contactOpen, setContactOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -277,14 +277,27 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
                 活动
                 <span className="en-label ml-2">Activities</span>
               </Link>
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-[#6F6F6F] hover:bg-black/5 hover:text-black"
-              >
-                <ChristmasArt art="snowflake" size={28} delay={560} />
-                切换主题（当前：{THEME_LABELS[theme]}）
-              </button>
+              <div className="px-2 py-2">
+                <div className="mb-2 text-[11px] font-medium uppercase tracking-wider text-[#6F6F6F]">
+                  选择主题 · Theme
+                </div>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {THEMES.map((item) => (
+                    <button
+                      key={item}
+                      type="button"
+                      onClick={() => setTheme(item)}
+                      className={
+                        item === theme
+                          ? 'rounded-xl border border-current px-2 py-1.5 text-xs font-semibold'
+                          : 'rounded-xl bg-black/[0.04] px-2 py-1.5 text-xs text-[#6F6F6F] hover:bg-black/10'
+                      }
+                    >
+                      {item === 'default' ? '默认' : item === 'winter' ? '冬季' : '圣诞奇遇'}
+                    </button>
+                  ))}
+                </div>
+              </div>
               {user ? (
                 <>
                   <Link
