@@ -28,6 +28,7 @@ import {
 import type { AppUserContext } from '@server/modules/auth/auth.types';
 import { AuditService } from '@server/modules/audit/audit.service';
 import { SubjournalsService } from '@server/modules/subjournals/subjournals.service';
+import { JournalService } from '@server/modules/journal/journal.service';
 import type {
   ArticleListQueryDto,
   CreateArticleDto,
@@ -151,7 +152,20 @@ export class ArticlesService {
     @Inject(PG_DATABASE) private readonly db: PostgresJsDatabase,
     private readonly subjournalsService: SubjournalsService,
     private readonly auditService: AuditService,
+    private readonly journalService: JournalService,
   ) {}
+
+  private async withReprints<T extends ArticleSummary>(
+    items: T[],
+  ): Promise<T[]> {
+    const stamps = await this.journalService.getStampsByArticleIds(
+      items.map((item) => item.id),
+    );
+    return items.map((item) => ({
+      ...item,
+      reprints: stamps.get(item.id) ?? [],
+    }));
+  }
 
   private publicConditions(): SQL[] {
     return [
@@ -201,8 +215,11 @@ export class ArticlesService {
         .innerJoin(appUser, eq(article.authorId, appUser.id))
         .where(where),
     ]);
+    const items = await this.withReprints(
+      rows.map((row: ArticleRow) => mapArticleSummary(row)),
+    );
     return {
-      items: rows.map((row: ArticleRow) => mapArticleSummary(row)),
+      items,
       total: totalRows[0]?.total ?? 0,
       page,
       pageSize,
@@ -232,8 +249,11 @@ export class ArticlesService {
         .innerJoin(appUser, eq(article.authorId, appUser.id))
         .where(where),
     ]);
+    const mineItems = await this.withReprints(
+      rows.map((row: ArticleRow) => mapArticleSummary(row)),
+    );
     return {
-      items: rows.map((row: ArticleRow) => mapArticleSummary(row)),
+      items: mineItems,
       total: totalRows[0]?.total ?? 0,
       page,
       pageSize,
@@ -291,11 +311,13 @@ export class ArticlesService {
         .limit(1);
       likedByMe = likeRows.length > 0;
     }
-    return {
+    const detail: ArticleDetail = {
       ...mapArticleSummary(found),
       content: found.content,
       likedByMe,
     };
+    const [withReprint] = await this.withReprints([detail]);
+    return withReprint;
   }
 
   private async getOwnedArticle(

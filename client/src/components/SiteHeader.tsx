@@ -115,6 +115,16 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
               <span className="en-label ml-1.5 hidden xl:inline">Journals</span>
             </NavLink>
             <NavLink
+              to="/journal"
+              className={({ isActive }) =>
+                cn(navLinkClass(isActive), 'hidden min-[1360px]:inline-block')
+              }
+            >
+              <ChristmasArt art="gift" size={30} delay={480} className="christmas-art-nav" />
+              <span>总刊</span>
+              <span className="en-label ml-1.5 hidden xl:inline">Journal</span>
+            </NavLink>
+            <NavLink
               to="/leaderboard"
               className={({ isActive }) => navLinkClass(isActive)}
             >
@@ -233,6 +243,14 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
                 <ChristmasArt art="wreath" size={28} delay={80} />
                 子刊
                 <span className="en-label ml-2">Journals</span>
+              </Link>
+              <Link
+                to="/journal"
+                className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-[#6F6F6F] hover:bg-black/5 hover:text-black"
+              >
+                <ChristmasArt art="gift" size={28} delay={120} />
+                时代周三总刊
+                <span className="en-label ml-2">Journal</span>
               </Link>
               <Link
                 to="/leaderboard"

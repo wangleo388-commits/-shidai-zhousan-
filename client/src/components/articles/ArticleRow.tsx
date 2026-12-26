@@ -5,6 +5,7 @@ import {
 } from '@shared/api.interface';
 import { formatShortDate } from '@client/src/lib/format';
 import { Reveal } from '@client/src/components/Reveal';
+import { ReprintStamp } from '@client/src/components/journal/ReprintStamp';
 import { cn } from '@/lib/utils';
 
 interface ArticleRowProps {
@@ -61,6 +62,12 @@ export const ArticleRow = ({
       <p className="mt-2 line-clamp-2 max-w-3xl text-sm leading-relaxed text-[#6F6F6F]">
         {article.excerpt}
       </p>
+
+      {article.reprints?.length ? (
+        <div className="mt-3">
+          <ReprintStamp stamps={article.reprints} />
+        </div>
+      ) : null}
 
       <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#6F6F6F]">
         <span>{article.penName || article.authorNickname}</span>

@@ -6,6 +6,7 @@ import { GlobalExceptionFilter } from './common/filters/exception.filter';
 import { ActivitiesModule } from './modules/activities/activities.module';
 import { AdminModule } from './modules/admin/admin.module';
 import { ArticlesModule } from './modules/articles/articles.module';
+import { JournalModule } from './modules/journal/journal.module';
 import { AuditModule } from './modules/audit/audit.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { HealthController } from './modules/health/health.controller';
@@ -30,6 +31,7 @@ import { ViewModule } from './modules/view/view.module';
     UsersModule,
     SubjournalsModule,
     ArticlesModule,
+    JournalModule,
     LeaderboardModule,
     ActivitiesModule,
     SettingsModule,

@@ -355,6 +355,13 @@ export interface ArticleSummary {
   likeCount: number;
   commentCount: number;
   viewCount: number;
+  reprints?: JournalReprintStamp[];
+}
+
+export interface JournalReprintStamp {
+  issueId: string;
+  issueNo: number;
+  title: string;
 }
 
 export interface ArticleDetail extends ArticleSummary {
@@ -944,5 +951,78 @@ export interface PollRequestListResponse {
 export interface ReviewPollRequestRequest {
   approve: boolean;
   note?: string;
+}
+
+/* ===== 《时代周三》总刊 ===== */
+
+export type JournalIssueStatus = 'draft' | 'published';
+
+export const JOURNAL_ISSUE_STATUS_LABELS: Record<JournalIssueStatus, string> = {
+  draft: '草稿',
+  published: '已发布',
+};
+
+export interface JournalIssueSummary {
+  id: string;
+  issueNo: number;
+  title: string;
+  description: string;
+  pdfName: string | null;
+  pdfUrl: string | null;
+  pdfOriginalName: string;
+  pdfSize: number;
+  status: JournalIssueStatus;
+  articleCount: number;
+  publishedAt: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface JournalIssueArticleItem {
+  id: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  subjournalId: string;
+  subjournalName: string;
+  subjournalColor: string;
+  penName: string;
+  authorNickname: string;
+  publishedAt: string;
+}
+
+export interface JournalIssueDetail extends JournalIssueSummary {
+  articles: JournalIssueArticleItem[];
+}
+
+export interface JournalIssueListResponse {
+  items: JournalIssueSummary[];
+}
+
+export interface JournalArticleOption extends JournalIssueArticleItem {
+  status: ContentStatus;
+}
+
+export interface JournalArticleOptionResponse {
+  items: JournalArticleOption[];
+}
+
+export interface SaveJournalIssueRequest {
+  issueNo: number;
+  title: string;
+  description?: string;
+  pdfName?: string | null;
+  pdfOriginalName?: string;
+  pdfSize?: number;
+  status?: JournalIssueStatus;
+  publishedAt?: string | null;
+  articleIds: string[];
+}
+
+export interface JournalPdfUploadResult {
+  pdfName: string;
+  pdfUrl: string;
+  pdfOriginalName: string;
+  pdfSize: number;
 }
 

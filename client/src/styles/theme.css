@@ -1258,3 +1258,132 @@ button:hover > .christmas-art {
   }
 }
 
+/* ===== 《时代周三》总刊与转载印章 ===== */
+.reprint-stamp {
+  --stamp-red: #a3202c;
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.42rem 0.72rem 0.48rem;
+  border: 1.5px solid var(--stamp-red);
+  border-radius: 0.35rem;
+  outline: 1px solid color-mix(in srgb, var(--stamp-red) 72%, transparent);
+  outline-offset: 3px;
+  color: var(--stamp-red);
+  background:
+    radial-gradient(circle at 18% 20%, rgba(163, 32, 44, 0.08), transparent 28%),
+    rgba(255, 248, 240, 0.72);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.42),
+    0 8px 22px -16px rgba(120, 20, 28, 0.75);
+  transform: rotate(-2.5deg);
+  opacity: 0.92;
+  text-align: center;
+  line-height: 1.15;
+  user-select: none;
+}
+
+.reprint-stamp::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px dashed color-mix(in srgb, var(--stamp-red) 45%, transparent);
+  border-radius: 0.22rem;
+  pointer-events: none;
+}
+
+.reprint-stamp-kicker {
+  position: relative;
+  z-index: 1;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+
+.reprint-stamp strong {
+  position: relative;
+  z-index: 1;
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.reprint-stamp-lg {
+  padding: 0.62rem 1rem 0.68rem;
+  border-width: 2px;
+  border-radius: 0.48rem;
+  outline-width: 1.5px;
+  outline-offset: 4px;
+  transform: rotate(-3deg);
+}
+
+.reprint-stamp-lg .reprint-stamp-kicker {
+  font-size: 0.66rem;
+}
+
+.reprint-stamp-lg strong {
+  font-size: 1.02rem;
+}
+
+.journal-number-seal {
+  display: grid;
+  width: 4.25rem;
+  height: 4.25rem;
+  place-content: center;
+  gap: 0.08rem;
+  border: 2px solid #a3202c;
+  border-radius: 0.55rem;
+  outline: 1px solid rgba(163, 32, 44, 0.55);
+  outline-offset: 3px;
+  color: #a3202c;
+  background: rgba(255, 247, 238, 0.72);
+  transform: rotate(4deg);
+  text-align: center;
+}
+
+.journal-number-seal span {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.journal-number-seal strong {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.journal-issue-card {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(255, 248, 240, 0.62));
+}
+
+.journal-pdf-frame iframe {
+  background: #fff;
+}
+
+@media (max-width: 640px) {
+  .reprint-stamp {
+    transform: rotate(-1.5deg);
+  }
+
+  .reprint-stamp-lg {
+    transform: rotate(-2deg);
+  }
+
+  .journal-number-seal {
+    width: 3.6rem;
+    height: 3.6rem;
+  }
+
+  .journal-number-seal strong {
+    font-size: 1.4rem;
+  }
+}
+

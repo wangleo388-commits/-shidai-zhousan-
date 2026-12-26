@@ -28,6 +28,7 @@ import {
 } from '@shared/api.interface';
 import { articlesApi } from '@client/src/api';
 import { ArticleDetailSkeleton } from '@client/src/components/articles/ArticleListSkeleton';
+import { ReprintStamp } from '@client/src/components/journal/ReprintStamp';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -322,6 +323,23 @@ const ArticleDetailPage = () => {
         <h1 className="font-display mt-4 text-4xl font-normal leading-tight tracking-tight text-black sm:text-5xl">
           {article.title}
         </h1>
+
+        {article.reprints?.length ? (
+          <div className="mt-5 flex flex-wrap gap-3">
+            {article.reprints.map((stamp) => (
+              <Link
+                key={stamp.issueId}
+                to={`/journal/${stamp.issueId}`}
+                className="transition-transform hover:-rotate-1 hover:scale-[1.02]"
+              >
+                <ReprintStamp
+                  stamps={[stamp]}
+                  size="lg"
+                />
+              </Link>
+            ))}
+          </div>
+        ) : null}
 
         <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#6F6F6F]">
           <Link

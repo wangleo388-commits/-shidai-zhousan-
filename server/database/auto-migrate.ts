@@ -85,6 +85,41 @@ export async function runAutoMigrate(
       on activity_signup(activity_id)
     `;
 
+    // 《时代周三》总刊期：管理员从各子刊选择文章并上传 PDF
+    await sql`
+      create table if not exists journal_issue (
+        id uuid primary key default gen_random_uuid(),
+        issue_no integer not null unique,
+        title varchar(200) not null,
+        description text not null default '',
+        pdf_name text references uploaded_file(name) on delete set null,
+        pdf_original_name varchar(255) not null default '',
+        pdf_size integer not null default 0,
+        status varchar(20) not null default 'published',
+        published_at timestamptz(3) not null default current_timestamp,
+        _created_at timestamptz(3) not null default current_timestamp,
+        _updated_at timestamptz(3) not null default current_timestamp
+      )
+    `;
+    await sql`
+      create table if not exists journal_issue_article (
+        id uuid primary key default gen_random_uuid(),
+        issue_id uuid not null references journal_issue(id) on delete cascade,
+        article_id uuid not null references article(id) on delete cascade,
+        sort_order integer not null default 0,
+        _created_at timestamptz(3) not null default current_timestamp,
+        unique (issue_id, article_id)
+      )
+    `;
+    await sql`
+      create index if not exists idx_journal_issue_article_issue
+      on journal_issue_article(issue_id, sort_order)
+    `;
+    await sql`
+      create index if not exists idx_journal_issue_article_article
+      on journal_issue_article(article_id)
+    `;
+
     const [{ count }] = await sql`
       select count(*)::int as count from app_user
     `;

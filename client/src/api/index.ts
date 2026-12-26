@@ -1,6 +1,7 @@
 export * as activitiesApi from './activities';
 export * as adminApi from './admin';
 export * as articlesApi from './articles';
+export * as journalApi from './journal';
 export * as authApi from './auth';
 export * as leaderboardApi from './leaderboard';
 export * as penNamesApi from './pen-names';

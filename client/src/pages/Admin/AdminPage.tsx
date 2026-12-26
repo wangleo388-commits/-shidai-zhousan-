@@ -6,6 +6,7 @@ import { Skeleton } from '@client/src/components/ui/skeleton';
 import { OverviewPanel } from './OverviewPanel';
 import { RegistrationsPanel } from './RegistrationsPanel';
 import { ArticlesPanel } from './ArticlesPanel';
+import { JournalPanel } from './JournalPanel';
 import { SubjournalsPanel } from './SubjournalsPanel';
 import { CommentsPanel } from './CommentsPanel';
 import { UsersPanel } from './UsersPanel';
@@ -23,6 +24,7 @@ type AdminTabKey =
   | 'overview'
   | 'registrations'
   | 'articles'
+  | 'journal'
   | 'subjournals'
   | 'comments'
   | 'users'
@@ -57,6 +59,7 @@ const TABS: AdminTab[] = [
     en: 'Articles',
     permission: 'article_review',
   },
+  { key: 'journal', label: '总刊管理', en: 'Journal' },
   {
     key: 'subjournals',
     label: '子刊管理',
@@ -210,6 +213,7 @@ const AdminPage = () => {
         {activeTab === 'overview' ? <OverviewPanel /> : null}
         {activeTab === 'registrations' ? <RegistrationsPanel /> : null}
         {activeTab === 'articles' ? <ArticlesPanel /> : null}
+        {activeTab === 'journal' ? <JournalPanel /> : null}
         {activeTab === 'subjournals' ? <SubjournalsPanel /> : null}
         {activeTab === 'comments' ? <CommentsPanel /> : null}
         {activeTab === 'users' ? <UsersPanel /> : null}
