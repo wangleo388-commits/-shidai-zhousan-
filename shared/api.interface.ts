@@ -1026,3 +1026,52 @@ export interface JournalPdfUploadResult {
   pdfSize: number;
 }
 
+/* ===== 虚拟用户与模拟互动（仅超级管理员可见） ===== */
+
+export interface VirtualUserSettings {
+  enabled: boolean;
+  dailyRevisit: boolean;
+  minViews: number;
+  maxViews: number;
+  minLikes: number;
+  maxLikes: number;
+}
+
+export interface VirtualUserItem {
+  id: string;
+  nickname: string;
+  username: string;
+  views: number;
+  likes: number;
+  createdAt: string;
+  lastActiveAt: string | null;
+}
+
+export interface VirtualUserOverviewResponse {
+  settings: VirtualUserSettings;
+  total: number;
+  virtualViews: number;
+  virtualLikes: number;
+  plannedArticles: number;
+  waitingArticles: number;
+  lastRunAt: string | null;
+  items: VirtualUserItem[];
+}
+
+export interface UpdateVirtualUserSettingsRequest {
+  enabled?: boolean;
+  dailyRevisit?: boolean;
+}
+
+export interface GenerateVirtualUsersResponse {
+  created: number;
+  total: number;
+}
+
+export interface RunVirtualSimulationResponse {
+  seededArticles: number;
+  addedViews: number;
+  addedLikes: number;
+  ranAt: string;
+}
+

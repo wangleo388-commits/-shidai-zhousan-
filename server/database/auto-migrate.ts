@@ -120,6 +120,29 @@ export async function runAutoMigrate(
       on journal_issue_article(article_id)
     `;
 
+    // 虚拟用户（后台模拟浏览/点赞用，前台不可见）
+    await sql`
+      alter table app_user
+      add column if not exists is_virtual boolean not null default false
+    `;
+    await sql`
+      create index if not exists idx_app_user_virtual
+      on app_user(is_virtual)
+    `;
+    await sql`
+      create table if not exists virtual_article_plan (
+        article_id uuid primary key references article(id) on delete cascade,
+        target_views integer not null default 0,
+        target_likes integer not null default 0,
+        views_done integer not null default 0,
+        likes_done integer not null default 0,
+        next_like_at timestamptz(3) not null default current_timestamp,
+        next_revisit_at timestamptz(3) not null default current_timestamp,
+        _created_at timestamptz(3) not null default current_timestamp,
+        _updated_at timestamptz(3) not null default current_timestamp
+      )
+    `;
+
     const [{ count }] = await sql`
       select count(*)::int as count from app_user
     `;

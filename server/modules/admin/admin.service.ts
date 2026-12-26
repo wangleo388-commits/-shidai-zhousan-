@@ -74,11 +74,16 @@ export class AdminService {
       pendingSubjournalRows,
       viewRows,
     ] = await Promise.all([
-      this.db.select({ total: count() }).from(appUser),
       this.db
         .select({ total: count() })
         .from(appUser)
-        .where(eq(appUser.status, 'pending')),
+        .where(eq(appUser.isVirtual, false)),
+      this.db
+        .select({ total: count() })
+        .from(appUser)
+        .where(
+          and(eq(appUser.status, 'pending'), eq(appUser.isVirtual, false)),
+        ),
       this.db.select({ total: count() }).from(article),
       this.db
         .select({ total: count() })
@@ -124,7 +129,7 @@ export class AdminService {
       query.pageSize && query.pageSize > 0
         ? Math.min(Math.floor(query.pageSize), 50)
         : 20;
-    const conditions: SQL[] = [];
+    const conditions: SQL[] = [eq(appUser.isVirtual, false)];
     const search = query.search?.trim();
     if (search) {
       const pattern = `%${search.replace(/%/g, '')}%`;

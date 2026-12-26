@@ -320,7 +320,7 @@ export class AuthService {
       .where(eq(appUser.username, username))
       .limit(1);
     const found = rows[0];
-    if (!found || !verifyPassword(dto.password, found.passwordHash)) {
+    if (!found || found.isVirtual || !verifyPassword(dto.password, found.passwordHash)) {
       await this.recordLogin(
         found?.id ?? null,
         username,

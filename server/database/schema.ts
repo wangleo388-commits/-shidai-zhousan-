@@ -507,6 +507,8 @@ export const appUser = pgTable("app_user", {
   contactInfo: varchar("contact_info", { length: 120 }).notNull(),
   showEmail: boolean("show_email").notNull().default(true),
   showContact: boolean("show_contact").notNull().default(true),
+  // 虚拟用户标记（仅后台可见，用于模拟浏览与点赞）
+  isVirtual: boolean("is_virtual").notNull().default(false),
   // System field: Creation time (auto-filled, do not modify)
   createdAt: customTimestamptz("_created_at", { precision: 3 }).notNull().default(sql`CURRENT_TIMESTAMP`),
   // System field: Creator (auto-filled, do not modify)
@@ -562,6 +564,19 @@ export const pollRequest = pgTable("poll_request", {
   reviewNote: varchar("review_note", { length: 200 }).notNull().default(''),
   reviewedByName: varchar("reviewed_by_name", { length: 60 }).notNull().default(''),
   pollId: uuid("poll_id"),
+  createdAt: customTimestamptz("_created_at", { precision: 3 }).notNull().default(sql`CURRENT_TIMESTAMP`),
+  updatedAt: customTimestamptz("_updated_at", { precision: 3 }).notNull().default(sql`CURRENT_TIMESTAMP`),
+});
+
+// ===== 虚拟用户互动（本地新增，非平台导出） =====
+export const virtualArticlePlan = pgTable("virtual_article_plan", {
+  articleId: uuid("article_id").primaryKey(),
+  targetViews: integer("target_views").notNull().default(0),
+  targetLikes: integer("target_likes").notNull().default(0),
+  viewsDone: integer("views_done").notNull().default(0),
+  likesDone: integer("likes_done").notNull().default(0),
+  nextLikeAt: customTimestamptz("next_like_at", { precision: 3 }).notNull().default(sql`CURRENT_TIMESTAMP`),
+  nextRevisitAt: customTimestamptz("next_revisit_at", { precision: 3 }).notNull().default(sql`CURRENT_TIMESTAMP`),
   createdAt: customTimestamptz("_created_at", { precision: 3 }).notNull().default(sql`CURRENT_TIMESTAMP`),
   updatedAt: customTimestamptz("_updated_at", { precision: 3 }).notNull().default(sql`CURRENT_TIMESTAMP`),
 });

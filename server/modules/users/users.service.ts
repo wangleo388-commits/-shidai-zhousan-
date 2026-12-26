@@ -45,13 +45,14 @@ export class UsersService {
         showContact: appUser.showContact,
         accountType: appUser.accountType,
         status: appUser.status,
+        isVirtual: appUser.isVirtual,
         createdAt: appUser.createdAt,
       })
       .from(appUser)
       .where(eq(appUser.id, userId))
       .limit(1);
     const user = userRows[0];
-    if (!user || user.status !== 'approved') {
+    if (!user || user.status !== 'approved' || user.isVirtual) {
       throw new NotFoundException('用户不存在');
     }
 

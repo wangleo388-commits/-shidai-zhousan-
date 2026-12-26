@@ -18,6 +18,7 @@ import { SubjournalsModule } from './modules/subjournals/subjournals.module';
 import { UploadsModule } from './modules/uploads/uploads.module';
 import { UsersModule } from './modules/users/users.module';
 import { ViewModule } from './modules/view/view.module';
+import { VirtualUsersModule } from './modules/virtual-users/virtual-users.module';
 
 @Module({
   imports: [
@@ -37,6 +38,7 @@ import { ViewModule } from './modules/view/view.module';
     SettingsModule,
     PollsModule,
     UploadsModule,
+    VirtualUsersModule,
     // ⚠️ ViewModule 是兜底路由模块，必须最后注册
     ViewModule,
   ],
