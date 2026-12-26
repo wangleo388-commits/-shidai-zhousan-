@@ -187,7 +187,9 @@ export function JournalPanel() {
               <p className="mt-1 text-xs text-muted-foreground">
                 {issue.articleCount} 篇文章
                 {issue.pdfOriginalName ? ` · ${issue.pdfOriginalName}` : ' · 未上传 PDF'}
-                {issue.publishedAt ? ` · 发布于 ${formatDateTime(issue.publishedAt)}` : ''}
+                {issue.status === 'published'
+                  ? ` · 发布于 ${formatDateTime(issue.publishedAt)}`
+                  : ` · 创建于 ${formatDateTime(issue.createdAt)}`}
               </p>
             </div>
             <div className="flex shrink-0 gap-2">
