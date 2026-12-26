@@ -1,9 +1,14 @@
 import { Module } from '@nestjs/common';
-import { ActivitiesController } from './activities.controller';
+import { AuthModule } from '../auth/auth.module';
+import {
+  ActivitiesController,
+  AdminActivitySignupController,
+} from './activities.controller';
 import { ActivitiesService } from './activities.service';
 
 @Module({
-  controllers: [ActivitiesController],
+  imports: [AuthModule],
+  controllers: [ActivitiesController, AdminActivitySignupController],
   providers: [ActivitiesService],
 })
 export class ActivitiesModule {}

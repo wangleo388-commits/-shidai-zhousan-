@@ -67,6 +67,24 @@ export async function runAutoMigrate(
       )
     `;
 
+    // 活动报名 / 管理员创作者申请表
+    await sql`
+      create table if not exists activity_signup (
+        id uuid primary key default gen_random_uuid(),
+        activity_id uuid not null references activity(id) on delete cascade,
+        user_id uuid not null references app_user(id) on delete cascade,
+        apply_role varchar(20) not null default 'participant',
+        note text not null default '',
+        _created_at timestamptz(3) not null default current_timestamp,
+        _updated_at timestamptz(3) not null default current_timestamp,
+        unique (activity_id, user_id)
+      )
+    `;
+    await sql`
+      create index if not exists idx_activity_signup_activity
+      on activity_signup(activity_id)
+    `;
+
     const [{ count }] = await sql`
       select count(*)::int as count from app_user
     `;

@@ -17,7 +17,7 @@ interface SiteHeaderProps {
 export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
   const { user, loading } = useAuth();
   const { settings } = useSiteSettings();
-  const { theme, setTheme } = useTheme();
+  const { theme, chooseTheme } = useTheme();
   const location = useLocation();
   const [contactOpen, setContactOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -286,7 +286,7 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
                     <button
                       key={item}
                       type="button"
-                      onClick={() => setTheme(item)}
+                      onClick={() => chooseTheme(item)}
                       className={
                         item === theme
                           ? 'rounded-xl border border-current px-2 py-1.5 text-xs font-semibold'

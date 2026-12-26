@@ -40,7 +40,7 @@ export const ThemeToggle = ({
   compact = false,
   className,
 }: ThemeToggleProps) => {
-  const { theme, setTheme } = useTheme();
+  const { theme, chooseTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const isChristmas = theme === 'christmas';
@@ -69,7 +69,7 @@ export const ThemeToggle = ({
   }, [open]);
 
   const handleSelect = (next: ThemeName) => {
-    setTheme(next);
+    chooseTheme(next);
     setOpen(false);
   };
 

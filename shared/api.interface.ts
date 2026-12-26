@@ -490,6 +490,45 @@ export interface ActivityItem {
   excellencePoints: number;
   createdAt: string;
   awards: ActivityAwardItem[];
+  signupCount?: number;
+  mySignup?: MyActivitySignup | null;
+}
+
+export type ActivityApplyRole = 'participant' | 'creator' | 'admin';
+
+export const ACTIVITY_APPLY_ROLE_LABELS: Record<ActivityApplyRole, string> = {
+  participant: '活动报名',
+  creator: '申请创作者',
+  admin: '申请管理员',
+};
+
+export interface MyActivitySignup {
+  id: string;
+  applyRole: ActivityApplyRole;
+  note: string;
+  createdAt: string;
+}
+
+export interface ActivitySignupItem {
+  id: string;
+  activityId: string;
+  userId: string;
+  username: string;
+  nickname: string;
+  userRole: string;
+  userStatus: string;
+  applyRole: ActivityApplyRole;
+  note: string;
+  createdAt: string;
+}
+
+export interface ActivitySignupListResponse {
+  items: ActivitySignupItem[];
+}
+
+export interface CreateActivitySignupRequest {
+  applyRole?: ActivityApplyRole;
+  note?: string;
 }
 
 export interface ActivityListResponse {

@@ -2,6 +2,7 @@ import type {
   ActivityAwardItem,
   ActivityItem,
   ActivityListResponse,
+  ActivitySignupListResponse,
   AdminArticleQuery,
   AdminAuditLogListResponse,
   AdminAuditLogQuery,
@@ -353,6 +354,22 @@ export function awardActivity(
 export function deleteActivityAward(id: string): Promise<{ id: string }> {
   return request<{ id: string }>({
     url: `/api/admin/activity-awards/${id}`,
+    method: 'DELETE',
+  });
+}
+
+export function listActivitySignups(
+  activityId: string,
+): Promise<ActivitySignupListResponse> {
+  return request<ActivitySignupListResponse>({
+    url: `/api/admin/activities/${activityId}/signups`,
+    method: 'GET',
+  });
+}
+
+export function deleteActivitySignup(id: string): Promise<{ ok: true }> {
+  return request<{ ok: true }>({
+    url: `/api/admin/activity-signups/${id}`,
     method: 'DELETE',
   });
 }

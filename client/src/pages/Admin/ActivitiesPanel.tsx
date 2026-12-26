@@ -4,13 +4,15 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { z } from 'zod';
-import { RefreshCw } from 'lucide-react';
+import { RefreshCw, Users, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import {
+  ACTIVITY_APPLY_ROLE_LABELS,
   ACTIVITY_STATUSES,
   ACTIVITY_STATUS_LABELS,
   type ActivityAwardItem,
   type ActivityItem,
+  type ActivitySignupItem,
   type ActivityStatus,
   type AdminPenNameItem,
   type AwardActivityRequest,
@@ -368,6 +370,9 @@ export const ActivitiesPanel = () => {
   const [revokeTarget, setRevokeTarget] = useState<ActivityAwardItem | null>(
     null,
   );
+  const [rosterTarget, setRosterTarget] = useState<ActivityItem | null>(null);
+  const [removeSignupTarget, setRemoveSignupTarget] =
+    useState<ActivitySignupItem | null>(null);
 
   const form = useForm<ActivityValues>({
     resolver: zodResolver(activitySchema),
@@ -382,6 +387,12 @@ export const ActivitiesPanel = () => {
   const penNamesQuery = useQuery({
     queryKey: ['admin', 'pen-names'],
     queryFn: () => adminApi.listAdminPenNames(),
+  });
+
+  const rosterQuery = useQuery({
+    queryKey: ['admin', 'activity-signups', rosterTarget?.id],
+    queryFn: () => adminApi.listActivitySignups(rosterTarget!.id),
+    enabled: rosterTarget !== null,
   });
 
   const handleUnauthorized = (mutationError: unknown): boolean => {
@@ -458,6 +469,24 @@ export const ActivitiesPanel = () => {
     onError: (mutationError: unknown) => {
       if (handleUnauthorized(mutationError)) return;
       toast.error(getApiErrorMessage(mutationError, '撤销失败，请稍后重试'));
+    },
+  });
+
+  const removeSignupMutation = useMutation({
+    mutationFn: (id: string) => adminApi.deleteActivitySignup(id),
+    retry: false,
+    onSuccess: () => {
+      toast.success('报名记录已移除');
+      setRemoveSignupTarget(null);
+      queryClient.invalidateQueries({
+        queryKey: ['admin', 'activity-signups'],
+      });
+      queryClient.invalidateQueries({ queryKey: ['admin', 'activities'] });
+      queryClient.invalidateQueries({ queryKey: ['activities'] });
+    },
+    onError: (mutationError: unknown) => {
+      if (handleUnauthorized(mutationError)) return;
+      toast.error(getApiErrorMessage(mutationError, '移除失败，请稍后重试'));
     },
   });
 
@@ -785,6 +814,15 @@ export const ActivitiesPanel = () => {
                         </Button>
                         <button
                           type="button"
+                          aria-label={`查看活动《${activity.title}》的报名名单`}
+                          onClick={() => setRosterTarget(activity)}
+                          className="inline-flex items-center gap-1 whitespace-nowrap text-black underline decoration-1 underline-offset-4 transition-colors hover:text-[#6F6F6F]"
+                        >
+                          <Users className="size-3.5" />
+                          报名/申请
+                        </button>
+                        <button
+                          type="button"
                           aria-label={`为活动《${activity.title}》发放积分`}
                           onClick={() => setAwardTarget(activity)}
                           className="whitespace-nowrap text-black underline decoration-1 underline-offset-4 transition-colors hover:text-[#6F6F6F]"
@@ -864,6 +902,141 @@ export const ActivitiesPanel = () => {
         penNamesLoading={penNamesQuery.isLoading}
         onUnauthorized={handleUnauthorized}
       />
+
+      <Dialog
+        open={rosterTarget !== null}
+        onOpenChange={(open) => {
+          if (!open) setRosterTarget(null);
+        }}
+      >
+        <DialogContent className="max-h-[85dvh] max-w-2xl overflow-y-auto rounded-2xl">
+          <DialogHeader>
+            <DialogTitle className="font-display text-xl font-normal">
+              报名 / 申请名单
+            </DialogTitle>
+            <DialogDescription>
+              {rosterTarget
+                ? `《${rosterTarget.title}》的报名与管理员、创作者申请。账号审批请前往「注册审核」与「权限管理」。`
+                : ''}
+            </DialogDescription>
+          </DialogHeader>
+
+          {rosterQuery.isLoading ? (
+            <div className="space-y-3 py-4">
+              {[0, 1, 2].map((i) => (
+                <Skeleton key={i} className="h-16 w-full rounded-xl" />
+              ))}
+            </div>
+          ) : rosterQuery.isError ? (
+            <p className="py-6 text-sm text-[#6F6F6F]">
+              {getApiErrorMessage(rosterQuery.error, '名单加载失败')}
+            </p>
+          ) : (rosterQuery.data?.items.length ?? 0) === 0 ? (
+            <div className="rounded-xl border border-dashed border-black/15 px-6 py-10 text-center text-sm text-[#6F6F6F]">
+              还没有人报名或提交申请。
+            </div>
+          ) : (
+            <ul className="divide-y divide-black/10">
+              {(rosterQuery.data?.items ?? []).map(
+                (signup: ActivitySignupItem) => (
+                  <li key={signup.id} className="py-4">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm font-medium text-black">
+                            {signup.nickname || signup.username}
+                          </span>
+                          <span className="text-xs text-[#8a8175]">
+                            @{signup.username}
+                          </span>
+                          <span
+                            className={`rounded-full px-2 py-0.5 text-[11px] ${
+                              signup.applyRole === 'admin'
+                                ? 'bg-[#b03a2e]/10 text-[#b03a2e]'
+                                : signup.applyRole === 'creator'
+                                  ? 'bg-[#1f6b43]/10 text-[#1f6b43]'
+                                  : 'bg-black/5 text-[#6F6F6F]'
+                            }`}
+                          >
+                            {ACTIVITY_APPLY_ROLE_LABELS[signup.applyRole]}
+                          </span>
+                          {signup.userStatus !== 'approved' ? (
+                            <span className="rounded-full bg-amber-500/10 px-2 py-0.5 text-[11px] text-amber-700">
+                              账号{signup.userStatus === 'pending' ? '待审核' : signup.userStatus}
+                            </span>
+                          ) : null}
+                          {signup.userRole === 'admin' ? (
+                            <span className="rounded-full bg-black/10 px-2 py-0.5 text-[11px] text-black">
+                              管理员
+                            </span>
+                          ) : null}
+                        </div>
+                        {signup.note ? (
+                          <p className="mt-1.5 whitespace-pre-wrap break-words text-sm leading-6 text-[#5c544a]">
+                            {signup.note}
+                          </p>
+                        ) : null}
+                        <p className="tnum mt-1 text-[11px] text-[#9a9084]">
+                          {formatDateTime(signup.createdAt)}
+                        </p>
+                      </div>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="rounded-full text-[#9a4a3d] hover:bg-[#9a4a3d]/10"
+                        onClick={() => setRemoveSignupTarget(signup)}
+                      >
+                        <Trash2 className="size-3.5" />
+                        移除
+                      </Button>
+                    </div>
+                  </li>
+                ),
+              )}
+            </ul>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      <AlertDialog
+        open={removeSignupTarget !== null}
+        onOpenChange={(open) => {
+          if (!open) setRemoveSignupTarget(null);
+        }}
+      >
+        <AlertDialogContent className="rounded-lg shadow-none">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="font-display text-xl font-normal">
+              移除报名记录
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              确定移除「{removeSignupTarget?.nickname || removeSignupTarget?.username}
+              」的
+              {removeSignupTarget
+                ? ACTIVITY_APPLY_ROLE_LABELS[removeSignupTarget.applyRole]
+                : '报名'}
+              记录吗？移除后对方可以重新提交。
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel className="rounded-full border-black/15">
+              取消
+            </AlertDialogCancel>
+            <AlertDialogAction
+              className="rounded-full bg-black text-white"
+              disabled={removeSignupMutation.isPending}
+              onClick={(event) => {
+                event.preventDefault();
+                if (removeSignupTarget)
+                  removeSignupMutation.mutate(removeSignupTarget.id);
+              }}
+            >
+              {removeSignupMutation.isPending ? '移除中…' : '确认移除'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <AlertDialog
         open={revokeTarget !== null}

@@ -13,20 +13,19 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          // Solid primary button with computed border for depth
-          "bg-primary text-primary-foreground border border-primary-border",
+          // 主色液态玻璃按钮
+          "liquid-glass liquid-glass-primary text-primary-foreground border border-primary-border",
         destructive:
-          // Destructive action button with matching border
-          "bg-destructive text-destructive-foreground border border-destructive-border",
+          // 危险操作液态玻璃按钮
+          "liquid-glass liquid-glass-danger text-destructive-foreground border border-destructive-border",
         outline:
-          // Shows the background color of whatever card / sidebar / accent background it is inside of.
-          // Inherits the current text color.
-          "border [border-color:var(--button-outline)] shadow-xs active:shadow-none",
+          // 中性液态玻璃描边按钮
+          "liquid-glass [border-color:rgba(255,255,255,0.55)] shadow-xs active:shadow-none",
         secondary:
-          // Subtle filled button for secondary actions
-          "bg-secondary text-secondary-foreground border border-secondary-border",
-        // Add a transparent border so that when someone toggles a border on later, it doesn't shift layout/size.
-        ghost: "border border-transparent",
+          // 次级液态玻璃按钮
+          "liquid-glass text-secondary-foreground border border-white/50",
+        // 幽灵按钮：悬停时浮现玻璃质感
+        ghost: "liquid-glass-hover border border-transparent",
       },
       // Heights are set as "min" heights, because sometimes AI will place large amount of content
       // inside buttons. With a min-height they will look appropriate with small amounts of content,

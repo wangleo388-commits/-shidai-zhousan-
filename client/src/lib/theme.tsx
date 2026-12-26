@@ -15,10 +15,13 @@ import { authApi } from '@client/src/api';
 import { useAuth } from '@client/src/lib/auth';
 
 const THEME_STORAGE_KEY = 'shidai_zhousan_theme';
+const THEME_MANUAL_KEY = 'shidai_zhousan_theme_manual';
+const DEFAULT_THEME: ThemeName = 'christmas';
 
 interface ThemeContextValue {
   theme: ThemeName;
   setTheme: (theme: ThemeName) => void;
+  chooseTheme: (theme: ThemeName) => void;
   toggleTheme: () => void;
 }
 
@@ -27,9 +30,25 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 export function readStoredTheme(): ThemeName {
   try {
     const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
-    return stored && isThemeName(stored) ? stored : 'default';
+    return stored && isThemeName(stored) ? stored : DEFAULT_THEME;
   } catch {
-    return 'default';
+    return DEFAULT_THEME;
+  }
+}
+
+function hasManualThemeChoice(): boolean {
+  try {
+    return window.localStorage.getItem(THEME_MANUAL_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function markManualThemeChoice(): void {
+  try {
+    window.localStorage.setItem(THEME_MANUAL_KEY, '1');
+  } catch {
+    // 忽略隐私模式等写入失败
   }
 }
 
@@ -55,20 +74,6 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     applyTheme(theme);
   }, [theme]);
 
-  useEffect(() => {
-    if (!user) {
-      syncedUserIdRef.current = null;
-      return;
-    }
-    if (syncedUserIdRef.current === user.id) return;
-    syncedUserIdRef.current = user.id;
-    const accountTheme: ThemeName = isThemeName(user.theme)
-      ? user.theme
-      : 'default';
-    setThemeState(accountTheme);
-    storeTheme(accountTheme);
-  }, [user]);
-
   const setTheme = useCallback(
     (next: ThemeName): void => {
       setThemeState(next);
@@ -82,15 +87,41 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     [user],
   );
 
+  useEffect(() => {
+    if (!user) {
+      syncedUserIdRef.current = null;
+      return;
+    }
+    if (syncedUserIdRef.current === user.id) return;
+    syncedUserIdRef.current = user.id;
+    // 用户在本设备手动选过主题时，以本地选择为准；
+    // 否则无论账号里存的是不是旧默认主题，都进入新的默认圣诞主题。
+    if (hasManualThemeChoice()) {
+      const localTheme = readStoredTheme();
+      setThemeState(localTheme);
+      storeTheme(localTheme);
+      return;
+    }
+    setTheme(DEFAULT_THEME);
+  }, [user, setTheme]);
+
+  const chooseTheme = useCallback(
+    (next: ThemeName): void => {
+      markManualThemeChoice();
+      setTheme(next);
+    },
+    [setTheme],
+  );
+
   const toggleTheme = useCallback((): void => {
     const order: ThemeName[] = ['default', 'winter', 'christmas'];
     const currentIndex = order.indexOf(theme);
-    setTheme(order[(currentIndex + 1) % order.length] ?? 'default');
-  }, [theme, setTheme]);
+    chooseTheme(order[(currentIndex + 1) % order.length] ?? DEFAULT_THEME);
+  }, [theme, chooseTheme]);
 
   const value = useMemo<ThemeContextValue>(
-    () => ({ theme, setTheme, toggleTheme }),
-    [theme, setTheme, toggleTheme],
+    () => ({ theme, setTheme, chooseTheme, toggleTheme }),
+    [theme, setTheme, chooseTheme, toggleTheme],
   );
 
   return (

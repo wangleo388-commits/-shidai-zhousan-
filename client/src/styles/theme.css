@@ -982,3 +982,241 @@ button:hover > .christmas-art {
     padding: 0.35rem 0.7rem;
   }
 }
+
+/* ============================================================
+   苹果风液态玻璃按键（全站 Button / 主要胶囊操作）
+   ============================================================ */
+.liquid-glass {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background-color: rgba(255, 255, 255, 0.32);
+  background-image: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(255, 255, 255, 0.16) 42%,
+    rgba(255, 255, 255, 0.38) 100%
+  );
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(20, 40, 30, 0.06),
+    0 10px 26px -14px rgba(30, 40, 35, 0.45);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    background-color 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0) 48%
+  );
+  opacity: 0.75;
+}
+
+.liquid-glass:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(20, 40, 30, 0.06),
+    0 16px 34px -16px rgba(30, 40, 35, 0.5);
+}
+
+.liquid-glass:active:not(:disabled) {
+  transform: scale(0.97);
+  box-shadow:
+    inset 0 2px 6px rgba(20, 40, 30, 0.14),
+    0 6px 16px -10px rgba(30, 40, 35, 0.4);
+}
+
+/* 主色玻璃：跟随各主题 --primary */
+.liquid-glass-primary {
+  border-color: rgba(255, 255, 255, 0.3);
+  background-color: var(--primary);
+  background-image: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--primary) 68%, #ffffff) 0%,
+    color-mix(in srgb, var(--primary) 92%, #000000) 52%,
+    color-mix(in srgb, var(--primary) 76%, #ffffff) 100%
+  );
+  color: var(--primary-foreground, #fff);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+.liquid-glass-primary::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(255, 255, 255, 0) 50%
+  );
+  opacity: 0.9;
+}
+
+/* 危险操作玻璃 */
+.liquid-glass-danger {
+  border-color: rgba(255, 255, 255, 0.28);
+  background-color: #b3261e;
+  background-image: linear-gradient(135deg, #d4574a 0%, #a3231b 55%, #c0392b 100%);
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(80, 10, 5, 0.35);
+}
+
+/* 圣诞红玻璃（活动报名等强调按钮，不依赖主题变量） */
+.liquid-glass-red {
+  border-color: rgba(255, 236, 210, 0.45);
+  background-color: #b03a2e;
+  background-image: linear-gradient(135deg, #d05545 0%, #a52f24 52%, #c14436 100%);
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(80, 10, 5, 0.35);
+}
+
+.liquid-glass-red::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 235, 210, 0.42) 0%,
+    rgba(255, 255, 255, 0) 52%
+  );
+}
+
+/* 幽灵按钮：悬停时浮现轻玻璃 */
+.liquid-glass-hover {
+  transition:
+    background-color 0.25s ease,
+    backdrop-filter 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.liquid-glass-hover:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.42);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+  backdrop-filter: blur(12px) saturate(160%);
+}
+
+.liquid-glass-hover:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* 圣诞导航 / CTA 补一层真实模糊与顶部高光 */
+[data-theme='christmas'] .christmas-nav-pill,
+[data-theme='christmas'] .christmas-cta-pill {
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+}
+
+/* ============================================================
+   活动报名卡片
+   ============================================================ */
+.activity-signup-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  flex-wrap: wrap;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(120, 96, 60, 0.16);
+}
+
+.activity-signup-done {
+  border-top-color: rgba(31, 107, 67, 0.22);
+}
+
+.activity-signup-form {
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 18px 44px -24px rgba(60, 40, 20, 0.5);
+}
+
+/* ============================================================
+   手机端适配
+   ============================================================ */
+@media (max-width: 640px) {
+  .liquid-glass {
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
+  }
+
+  .editorial-page {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .activities-page .activity-card {
+    padding: 1.25rem;
+    border-radius: 1.4rem;
+  }
+
+  .activities-page .activity-card h3 {
+    font-size: 1.35rem;
+  }
+
+  .activity-signup-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .activity-signup-bar > .liquid-glass,
+  .activity-signup-bar > a,
+  .activity-signup-bar button {
+    width: 100%;
+  }
+
+  .activity-signup-bar .inline-flex {
+    justify-content: center;
+  }
+
+  /* 圣诞老人公告弹窗贴边显示，内部可滚动 */
+  .editorial-notice-panel,
+  [class*='notice-panel'] {
+    width: calc(100vw - 20px) !important;
+    max-width: calc(100vw - 20px) !important;
+    max-height: 88dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 后台弹窗与表格不撑破屏幕 */
+  [role='dialog'] {
+    max-width: calc(100vw - 20px);
+  }
+
+  .site-header .header-inner,
+  header .max-w-6xl,
+  header .max-w-7xl {
+    padding-left: 0.9rem !important;
+    padding-right: 0.9rem !important;
+  }
+
+  /* 手机端触控目标不小于 38px */
+  .site-header button,
+  .site-header a {
+    min-height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid-glass,
+  .liquid-glass::before,
+  .liquid-glass-hover {
+    transition: none;
+  }
+
+  .liquid-glass:hover:not(:disabled),
+  .liquid-glass:active:not(:disabled) {
+    transform: none;
+  }
+}
+
