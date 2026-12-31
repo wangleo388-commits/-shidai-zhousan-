@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { CheckCircle2, Plus, RefreshCw, Trash2 } from 'lucide-react';
+import { Check, Plus, RefreshCw, Trash2 } from 'lucide-react';
 import {
   POLL_REQUEST_STATUS_LABELS,
   type PollItem,
@@ -26,14 +26,20 @@ const percentage = (part: number, total: number) =>
 const PollCard = ({ poll }: { poll: PollItem }) => {
   const { user } = useAuth();
   const queryClient = useQueryClient();
-  const [selected, setSelected] = useState<string[]>([]);
+  const [selected, setSelected] = useState<string[]>(poll.myVotes);
+  const myVotesKey = poll.myVotes.join(',');
   const open = poll.status === 'ongoing';
+
+  useEffect(() => {
+    setSelected(poll.myVotes);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [myVotesKey]);
 
   const voteMutation = useMutation({
     mutationFn: (optionIds: string[]) => pollsApi.votePoll(poll.id, optionIds),
-    onSuccess: () => {
+    onSuccess: (_res, optionIds) => {
       toast.success('投票成功');
-      setSelected([]);
+      setSelected(optionIds);
       void queryClient.invalidateQueries({ queryKey: ['polls'] });
     },
     onError: (error) => toast.error(getApiErrorMessage(error, '投票失败')),
@@ -43,6 +49,7 @@ const PollCard = ({ poll }: { poll: PollItem }) => {
     mutationFn: () => pollsApi.cancelVote(poll.id),
     onSuccess: () => {
       toast.success('已取消投票');
+      setSelected([]);
       void queryClient.invalidateQueries({ queryKey: ['polls'] });
     },
     onError: (error) => toast.error(getApiErrorMessage(error, '取消失败')),
@@ -74,7 +81,7 @@ const PollCard = ({ poll }: { poll: PollItem }) => {
             {poll.title}
           </h2>
           <p className="mt-2 text-xs text-[#6F6F6F]">
-            {poll.multiple ? `多选 · 最多 ${limit} 项` : '单选'} ·{' '}
+            {poll.multiple ? `多选 · 可勾选 1～${limit} 篇` : '单选'} ·{' '}
             {poll.voterCount} 人参与 · {poll.totalVotes} 票
             {poll.closesAt
               ? ` · 截止 ${formatDateTime(poll.closesAt)}`
@@ -102,19 +109,29 @@ const PollCard = ({ poll }: { poll: PollItem }) => {
 
       <div className="mt-5 space-y-2">
         {poll.options.map((option) => {
-          const active =
-            selected.includes(option.id) || poll.myVotes.includes(option.id);
+          const active = selected.includes(option.id);
           const percent = percentage(option.votes, poll.totalVotes);
           return (
             <button
               key={option.id}
               type="button"
               disabled={!open}
+              aria-pressed={active}
               onClick={() => toggle(option.id)}
+              style={
+                active
+                  ? {
+                      borderColor: '#b4222b',
+                      backgroundColor: 'rgba(180, 34, 43, 0.10)',
+                      backgroundImage: 'none',
+                      boxShadow: '0 0 0 1px rgba(180, 34, 43, 0.28)',
+                    }
+                  : undefined
+              }
               className={cn(
                 'relative w-full overflow-hidden rounded-md border px-4 py-3 text-left transition-colors',
                 active
-                  ? 'border-[var(--primary)] bg-[var(--primary)]/5'
+                  ? 'border-[#b4222b] bg-[#b4222b]/10'
                   : 'border-black/12 hover:border-black/30',
                 open ? 'cursor-pointer' : 'cursor-default',
               )}
@@ -125,11 +142,20 @@ const PollCard = ({ poll }: { poll: PollItem }) => {
                 style={{ width: `${percent}%` }}
               />
               <span className="relative flex items-center justify-between gap-4">
-                <span className="flex items-center gap-2 text-sm text-black">
-                  {poll.myVotes.includes(option.id) ? (
-                    <CheckCircle2 className="size-4 text-[var(--primary)]" />
-                  ) : null}
-                  {option.label}
+                <span className="flex items-center gap-3 text-sm text-black">
+                  <span
+                    aria-hidden
+                    className={cn(
+                      'flex size-5 shrink-0 items-center justify-center border-2 transition-colors',
+                      poll.multiple ? 'rounded-md' : 'rounded-full',
+                      active
+                        ? 'border-[#b4222b] bg-[#b4222b] text-white'
+                        : 'border-black/30 bg-white/90 text-transparent',
+                    )}
+                  >
+                    <Check className="size-3.5 stroke-[3]" />
+                  </span>
+                  <span>{option.label}</span>
                 </span>
                 <span className="shrink-0 text-xs text-[#6F6F6F]">
                   {option.votes} 票 · {percent}%
@@ -149,8 +175,14 @@ const PollCard = ({ poll }: { poll: PollItem }) => {
               disabled={selected.length === 0 || voteMutation.isPending}
               onClick={() => voteMutation.mutate(selected)}
             >
-              {voted ? '重新投票' : '提交投票'}
+              {voted ? '更新投票' : '提交投票'}
+              {poll.multiple ? `（已选 ${selected.length} 项）` : ''}
             </Button>
+            {poll.multiple ? (
+              <span className="text-xs font-medium text-[#8f1722]">
+                可多选：可勾选多篇后一次提交（最多 {limit} 项）
+              </span>
+            ) : null}
             {voted ? (
               <Button
                 size="sm"
