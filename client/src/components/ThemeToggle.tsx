@@ -85,7 +85,7 @@ export const ThemeToggle = ({
         className={cn(
           'group inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full text-xs transition-all duration-200',
           compact
-            ? 'size-10 border border-black/10 p-0'
+            ? 'theme-toggle-compact size-10 border border-black/10 p-0'
             : 'px-3 py-1.5',
           isChristmas
             ? 'christmas-theme-toggle bg-[#fbf3e4]/90 text-[#16281f] shadow-[inset_0_0_0_1px_rgba(176,134,62,0.35)] hover:bg-[#f6ead2]'

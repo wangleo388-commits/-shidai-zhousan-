@@ -73,15 +73,15 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
           scrolled && 'is-scrolled',
         )}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-5 sm:gap-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-5 sm:gap-3 sm:px-6 lg:px-8 2xl:max-w-[1560px]">
           <Link
             to="/"
-            className="flex shrink-0 items-center gap-2 sm:gap-2.5"
+            className="flex min-w-0 shrink items-center gap-2 sm:gap-2.5"
             aria-label={`${settings.siteName} 首页`}
           >
             <ChristmasArt art="tree" size={42} delay={0} className="christmas-art-logo" />
-            <span className="flex items-baseline gap-1.5 sm:gap-2">
-              <span className="font-display whitespace-nowrap text-xl leading-none tracking-tight text-black sm:text-2xl lg:text-3xl">
+            <span className="flex min-w-0 items-baseline gap-1.5 sm:gap-2">
+              <span className="font-display truncate whitespace-nowrap text-xl leading-none tracking-tight text-black sm:text-2xl lg:text-2xl xl:text-3xl">
                 {settings.siteName}
               </span>
               <span className="whitespace-nowrap text-[9px] font-medium uppercase tracking-[0.14em] text-[#6F6F6F] sm:text-[10px] sm:tracking-[0.2em]">
@@ -98,13 +98,13 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
           </Link>
 
           <nav
-            className="hidden shrink-0 items-center gap-2 md:flex lg:gap-3 xl:gap-4"
+            className="hidden shrink-0 items-center gap-2 xl:gap-3 min-[1080px]:flex"
             aria-label="主导航"
           >
             <NavLink to="/" end className={({ isActive }) => navLinkClass(isActive)}>
               <ChristmasArt art="tree" size={30} delay={0} className="christmas-art-nav" />
               <span>首页</span>
-              <span className="en-label ml-1.5 hidden xl:inline">Home</span>
+              <span className="en-label ml-1.5 hidden 2xl:inline">Home</span>
             </NavLink>
             <NavLink
               to="/subjournals"
@@ -112,17 +112,15 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
             >
               <ChristmasArt art="wreath" size={30} delay={140} className="christmas-art-nav" />
               <span>子刊</span>
-              <span className="en-label ml-1.5 hidden xl:inline">Journals</span>
+              <span className="en-label ml-1.5 hidden 2xl:inline">Journals</span>
             </NavLink>
             <NavLink
               to="/journal"
-              className={({ isActive }) =>
-                cn(navLinkClass(isActive), 'hidden min-[1360px]:inline-block')
-              }
+              className={({ isActive }) => navLinkClass(isActive)}
             >
               <ChristmasArt art="gift" size={30} delay={480} className="christmas-art-nav" />
               <span>总刊</span>
-              <span className="en-label ml-1.5 hidden xl:inline">Journal</span>
+              <span className="en-label ml-1.5 hidden 2xl:inline">Journal</span>
             </NavLink>
             <NavLink
               to="/leaderboard"
@@ -130,7 +128,7 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
             >
               <ChristmasArt art="star" size={28} delay={280} className="christmas-art-nav" />
               <span>榜单</span>
-              <span className="en-label ml-1.5 hidden xl:inline">Rankings</span>
+              <span className="en-label ml-1.5 hidden 2xl:inline">Rankings</span>
             </NavLink>
             <NavLink
               to="/polls"
@@ -138,7 +136,7 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
             >
               <ChristmasArt art="reindeer" size={32} delay={420} className="christmas-art-nav" />
               <span>投票</span>
-              <span className="en-label ml-1.5 hidden xl:inline">Polls</span>
+              <span className="en-label ml-1.5 hidden 2xl:inline">Polls</span>
             </NavLink>
             <NavLink
               to="/about"
@@ -146,7 +144,7 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
             >
               <ChristmasArt art="snowman" size={31} delay={560} className="christmas-art-nav" />
               <span>关于</span>
-              <span className="en-label ml-1.5 hidden xl:inline">About</span>
+              <span className="en-label ml-1.5 hidden 2xl:inline">About</span>
             </NavLink>
             <button
               type="button"
@@ -158,7 +156,7 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
             >
               <ChristmasArt art="stocking" size={30} delay={700} className="christmas-art-nav" />
               <span>联系</span>
-              <span className="en-label ml-1.5 hidden xl:inline">Contact</span>
+              <span className="en-label ml-1.5 hidden 2xl:inline">Contact</span>
             </button>
           </nav>
 
@@ -203,7 +201,7 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
             >
               <ChristmasArt art="santa-sack" size={32} delay={200} className="christmas-art-cta" />
               <span className="header-write-label">开始投稿</span>
-              <span className="en-label ml-1.5 hidden xl:inline">
+              <span className="en-label ml-1.5 hidden 2xl:inline">
                 Start writing
               </span>
             </Link>
@@ -214,7 +212,7 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
               aria-label={menuOpen ? '关闭菜单' : '打开菜单'}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              className="inline-flex size-10 items-center justify-center rounded-full text-black transition-colors hover:bg-black/5 md:hidden"
+              className="inline-flex size-10 shrink-0 items-center justify-center rounded-full text-black transition-colors hover:bg-black/5 min-[1080px]:hidden"
             >
               {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
@@ -225,7 +223,7 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
           <nav
             id="mobile-menu"
             aria-label="移动端导航"
-            className="mobile-nav-panel absolute inset-x-0 top-full z-20 border-y px-6 py-4 md:hidden"
+            className="mobile-nav-panel absolute inset-x-0 top-full z-20 max-h-[calc(100dvh-5rem)] overflow-y-auto border-y px-6 py-4 min-[1080px]:hidden"
           >
             <div className="flex flex-col gap-1.5 text-sm">
               <Link

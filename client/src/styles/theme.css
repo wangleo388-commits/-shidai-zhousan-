@@ -946,34 +946,24 @@ button:hover > .christmas-art {
   }
 }
 
-/* 头部自适应：先收起英文副标签，再在中等宽度缩小或收起插画，杜绝横向溢出 */
+/* 头部自适应：圣诞主题的导航胶囊只保留中文，英文副标签一律收起（原先 >1440 时会全部冒出，把整行撑出屏幕）；再在窄档位收起插画、缩小内边距，保证任意宽度都不溢出 */
+[data-theme='christmas'] .site-header .en-label {
+  display: none !important;
+}
+
 [data-theme='christmas'] .christmas-art-nav {
-  height: 32px !important;
+  height: 28px !important;
 }
 
 [data-theme='christmas'] .christmas-art-cta {
-  height: 33px !important;
+  height: 31px !important;
 }
 
-@media (max-width: 1440px) {
-  [data-theme='christmas'] .site-header .en-label {
-    display: none;
-  }
-
-  [data-theme='christmas'] .christmas-art-nav {
-    height: 28px !important;
-  }
-
-  [data-theme='christmas'] .christmas-art-cta {
-    height: 31px !important;
-  }
-
-  [data-theme='christmas'] .christmas-nav-pill {
-    padding: 0.28rem 0.62rem 0.28rem 0.38rem;
-  }
+[data-theme='christmas'] .christmas-nav-pill {
+  padding: 0.26rem 0.56rem 0.26rem 0.34rem;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1279px) {
   [data-theme='christmas'] .christmas-art-nav {
     display: none;
   }
@@ -1242,6 +1232,17 @@ button:hover > .christmas-art {
 
   .site-header .header-write-cta {
     padding: 0.5rem;
+  }
+}
+
+/* 超窄屏（≤359px，如 320px 小屏）收起主题圆钮（移动菜单里仍可选主题），给站名留出完整显示空间 */
+@media (max-width: 359px) {
+  .site-header .theme-toggle-compact {
+    display: none !important;
+  }
+
+  .site-header .font-display {
+    font-size: 1.125rem;
   }
 }
 
