@@ -10,6 +10,7 @@ import { ThemeProvider } from '@client/src/lib/theme';
 import { EntryNoticeModal } from '@client/src/components/EntryNoticeModal';
 import { SnowLayer } from '@client/src/components/SnowLayer';
 import { ChristmasLayer } from '@client/src/components/christmas/ChristmasLayer';
+import { NewYearLayer } from '@client/src/components/newyear/NewYearLayer';
 
 const ArticlesPage = lazy(() => import('@client/src/pages/Articles'));
 const ArticleDetailPage = lazy(
@@ -57,6 +58,7 @@ const RoutesComponent = () => {
         <SiteSettingsProvider>
           <SnowLayer />
           <ChristmasLayer />
+          <NewYearLayer />
           <EntryNoticeModal />
           <Routes>
           <Route element={<Layout />}>

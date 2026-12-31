@@ -1,0 +1,834 @@
+/* ============================================================
+   元旦新春主题（data-theme="newyear"）
+   - 背景轮换图与 CampusHeroBackdrop 保持不变，只叠加暖金朱红光影
+   - 封面左侧为用户插画、右侧为“时代周三 新年”大字与四个新春快速导航
+   - 全站按钮统一换元旦皮肤，并交替搭配联网搜索的灯笼/烟花/中国结装饰
+   ============================================================ */
+
+[data-theme='newyear'] {
+  --background: #fbf3e4;
+  --foreground: #361713;
+  --deep-red: #8d1520;
+  --card: #fffaf0;
+  --card-foreground: #361713;
+  --popover: #fff8ec;
+  --popover-foreground: #361713;
+  --primary: #a61b23;
+  --primary-foreground: #fff8ec;
+  --secondary: #f6e5cc;
+  --secondary-foreground: #6c171d;
+  --muted: #f2dfc5;
+  --muted-foreground: #75443e;
+  --accent: #f3d8bd;
+  --accent-foreground: #8d1520;
+  --info: #a61b23;
+  --info-foreground: #fff8ec;
+  --destructive: #b4232a;
+  --destructive-foreground: #fff8ec;
+  --success: #8a5a19;
+  --success-foreground: #fff8ec;
+  --warning: #b8862f;
+  --warning-foreground: #361713;
+  --border: #dfb98d;
+  --input: #d4a36c;
+  --ring: #a61b23;
+  --border-radius: 1rem;
+  --ny-red: #a61b23;
+  --ny-red-dark: #7c111b;
+  --ny-gold: #b8862f;
+  --ny-gold-light: #f2d38b;
+  --ny-cream: #fff8ec;
+  --ny-paper: #fbf3e4;
+}
+
+[data-theme='newyear'] body {
+  background-color: #fbf3e4;
+  background-image:
+    radial-gradient(circle at 10% 4%, rgba(201, 45, 51, 0.07) 0%, transparent 32%),
+    radial-gradient(circle at 92% 16%, rgba(184, 134, 47, 0.12) 0%, transparent 34%);
+}
+
+[data-theme='newyear'] ::selection {
+  background: #a61b23;
+  color: #fff8ec;
+}
+
+[data-theme='newyear'] :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid #b8862f;
+  outline-offset: 3px;
+}
+
+/* 顶部吸顶栏 */
+[data-theme='newyear'] .site-header {
+  background-color: rgba(255, 248, 236, 0.88);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  border-bottom: 1px solid rgba(184, 134, 47, 0.28);
+}
+
+[data-theme='newyear'] .site-header.is-scrolled {
+  background-color: rgba(255, 248, 236, 0.96);
+  box-shadow: 0 12px 30px -22px rgba(140, 24, 32, 0.38);
+}
+
+[data-theme='newyear'] .site-header .en-label {
+  display: none !important;
+}
+
+[data-theme='newyear'] .ny-header-logo-art {
+  animation: ny-lantern-sway 4.5s ease-in-out infinite;
+  transform-origin: top center;
+  filter: drop-shadow(0 4px 8px rgba(166, 27, 35, 0.18));
+}
+
+[data-theme='newyear'] .ny-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32rem;
+  padding: 0.24rem 0.54rem 0.24rem 0.34rem;
+  border-radius: 999px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #6c2723;
+  background: linear-gradient(135deg, #fffaf0 0%, #f8e8ce 100%);
+  border: 1px solid rgba(184, 134, 47, 0.42);
+  box-shadow: 0 4px 10px -8px rgba(166, 27, 35, 0.45);
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+[data-theme='newyear'] .ny-nav-pill::after {
+  display: none !important;
+}
+
+[data-theme='newyear'] .ny-nav-pill:hover {
+  color: #fff8ec;
+  background: linear-gradient(135deg, #c42a31 0%, #961722 100%);
+  border-color: rgba(232, 192, 104, 0.88);
+  transform: translateY(-1px);
+}
+
+[data-theme='newyear'] .ny-nav-pill.is-active {
+  color: #fff8ec;
+  background: linear-gradient(135deg, #bd232c 0%, #89131d 100%);
+  border-color: #d9ad55;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 225, 150, 0.35),
+    0 8px 18px -10px rgba(166, 27, 35, 0.65);
+}
+
+[data-theme='newyear'] .ny-nav-art {
+  width: 23px;
+  height: 23px;
+  flex: 0 0 23px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+[data-theme='newyear'] .ny-cta-pill {
+  gap: 0.4rem;
+  color: #fff8ec !important;
+  background: linear-gradient(135deg, #c92d33 0%, #a61b23 56%, #82111b 100%) !important;
+  border: 1.5px solid #d9ad55;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 156, 0.5),
+    0 10px 24px -14px rgba(140, 18, 26, 0.8);
+}
+
+[data-theme='newyear'] .ny-cta-pill:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 156, 0.6),
+    0 14px 28px -14px rgba(140, 18, 26, 0.85);
+}
+
+[data-theme='newyear'] .ny-cta-art {
+  height: 28px;
+  width: 28px;
+  object-fit: cover;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1.5px rgba(242, 211, 139, 0.85);
+}
+
+/* 移动端导航按钮 */
+[data-theme='newyear'] #mobile-menu {
+  background: rgba(255, 248, 236, 0.98);
+  border-color: rgba(184, 134, 47, 0.4);
+}
+
+[data-theme='newyear'] #mobile-menu a,
+[data-theme='newyear'] #mobile-menu button:not([aria-label]) {
+  border: 1px solid rgba(184, 134, 47, 0.3);
+  border-radius: 0.9rem;
+  background: linear-gradient(135deg, #fffaf0, #f7e6cc);
+  color: #6c171d;
+}
+
+[data-theme='newyear'] #mobile-menu a::before {
+  content: '';
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  background: url('../assets/newyear/lantern-red.webp') center / contain no-repeat;
+}
+
+[data-theme='newyear'] #mobile-menu a:nth-of-type(2)::before,
+[data-theme='newyear'] #mobile-menu a:nth-of-type(6)::before {
+  background-image: url('../assets/newyear/firework-pink.webp');
+}
+
+[data-theme='newyear'] #mobile-menu a:nth-of-type(3)::before,
+[data-theme='newyear'] #mobile-menu a:nth-of-type(7)::before {
+  background-image: url('../assets/newyear/knot-red.webp');
+}
+
+/* 首页背景轮换：组件和原图完全不动，只让画面更清晰、色调偏暖 */
+[data-theme='newyear'] .campus-image {
+  filter: saturate(0.72) contrast(0.92) brightness(1.04);
+}
+
+[data-theme='newyear'] .campus-hero-overlay {
+  background:
+    radial-gradient(ellipse at 35% 40%, rgba(255, 243, 220, 0.34), rgba(251, 243, 228, 0.48) 80%),
+    linear-gradient(
+      to bottom,
+      rgba(251, 243, 228, 0.88) 0%,
+      rgba(251, 243, 228, 0.5) 22%,
+      rgba(251, 243, 228, 0.38) 58%,
+      rgba(251, 243, 228, 0.84) 90%,
+      #fbf3e4 100%
+    );
+}
+
+/* 封面 */
+[data-theme='newyear'] .ny-cover {
+  background: radial-gradient(
+    ellipse 48% 64% at 68% 42%,
+    rgba(255, 249, 235, 0.76) 0%,
+    rgba(255, 246, 228, 0.44) 58%,
+    transparent 100%
+  );
+}
+
+.ny-cover-halo {
+  position: absolute;
+  width: min(92%, 540px);
+  aspect-ratio: 1;
+  bottom: 2%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 248, 228, 0.88) 0%,
+    rgba(246, 205, 139, 0.26) 54%,
+    transparent 72%
+  );
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+[data-theme='newyear'] .ny-cover-art {
+  filter:
+    drop-shadow(0 22px 30px rgba(104, 27, 20, 0.2))
+    drop-shadow(0 4px 8px rgba(184, 134, 47, 0.18));
+  animation: ny-cover-float 6.5s ease-in-out infinite;
+}
+
+.ny-cover-seal {
+  position: absolute;
+  right: 4%;
+  bottom: 10%;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 0.8rem;
+  background: linear-gradient(145deg, #bd232c, #8c131d);
+  border: 2px solid #e3bb65;
+  outline: 1px solid rgba(140, 19, 29, 0.55);
+  outline-offset: 3px;
+  color: #ffe6a8;
+  font-family: 'Ma Shan Zheng', var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  box-shadow: 0 12px 24px -12px rgba(140, 19, 29, 0.6);
+  transform: rotate(7deg);
+}
+
+.ny-hang-lantern {
+  transform-origin: top center;
+  animation: ny-lantern-sway 5.2s ease-in-out infinite;
+  filter: drop-shadow(0 14px 24px rgba(150, 23, 34, 0.2));
+}
+
+.ny-hang-lantern-2 {
+  transform-origin: top center;
+  animation: ny-lantern-sway 6.1s ease-in-out -1.4s infinite;
+  filter: drop-shadow(0 14px 24px rgba(150, 23, 34, 0.18));
+}
+
+.ny-firework-backdrop {
+  animation: ny-firework-breathe 5.6s ease-in-out infinite;
+}
+
+.ny-cover-eyebrow {
+  color: #8d1520;
+  background: rgba(255, 248, 236, 0.9);
+  border: 1px solid rgba(184, 134, 47, 0.5);
+  box-shadow: 0 6px 18px -12px rgba(166, 27, 35, 0.4);
+}
+
+.ny-hero-title-main {
+  font-family: 'Ma Shan Zheng', var(--font-serif);
+  font-size: clamp(4.2rem, 7.3vw, 8rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: 0.03em;
+  color: #9e1720;
+  text-shadow:
+    0 2px 0 #fff8ea,
+    0 0 1px #d6a84e,
+    0 14px 32px rgba(145, 23, 31, 0.2);
+}
+
+.ny-hero-title-year {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.06em 0.2em 0.1em;
+  border-radius: 0.26em;
+  font-family: 'Ma Shan Zheng', var(--font-serif);
+  font-size: clamp(2.8rem, 4.4vw, 4.9rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.06em;
+  color: #ffe7ab;
+  background: linear-gradient(145deg, #c82930 0%, #981720 62%, #7c1019 100%);
+  border: 2px solid #e4bc65;
+  outline: 1px solid rgba(158, 23, 32, 0.5);
+  outline-offset: 4px;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 228, 158, 0.2),
+    0 18px 36px -18px rgba(145, 23, 31, 0.62);
+  transform: rotate(-3deg);
+}
+
+/* 右侧四个快速导航 */
+[data-theme='newyear'] .ny-quick-btn {
+  border: 1.5px solid rgba(184, 134, 47, 0.62);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(232, 185, 93, 0.22), transparent 48%),
+    linear-gradient(135deg, #fffaf0 0%, #f8e8cc 100%);
+  color: #6c171d;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 14px 28px -20px rgba(140, 24, 32, 0.6);
+}
+
+[data-theme='newyear'] .ny-quick-btn:hover {
+  transform: translateY(-3px);
+  border-color: #c8993e;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(201, 45, 51, 0.14), transparent 52%),
+    linear-gradient(135deg, #fffdf7 0%, #fbe5c3 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 20px 34px -18px rgba(166, 27, 35, 0.45);
+}
+
+.ny-quick-tassel {
+  position: absolute;
+  left: 14px;
+  top: 0;
+  width: 38px;
+  height: 4px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, #a61b23, #e3b655, #a61b23);
+}
+
+.ny-quick-icon {
+  filter: drop-shadow(0 5px 10px rgba(166, 27, 35, 0.16));
+  transition: transform 0.28s ease;
+}
+
+.ny-quick-avatar .ny-quick-icon {
+  border-radius: 999px;
+  border: 2px solid rgba(201, 45, 51, 0.32);
+  background: #fff4e2;
+  box-shadow: 0 0 0 3px rgba(226, 181, 89, 0.24);
+}
+
+[data-theme='newyear'] .ny-quick-btn:hover .ny-quick-icon {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.ny-quick-title {
+  color: #8f1722;
+  white-space: nowrap;
+}
+
+/* 首页下方版面：每个版面左上/右上角放角色 */
+[data-theme='newyear'] .ny-home-main {
+  background:
+    radial-gradient(circle at 6% 12%, rgba(201, 45, 51, 0.05), transparent 26%),
+    radial-gradient(circle at 94% 28%, rgba(184, 134, 47, 0.1), transparent 28%),
+    linear-gradient(180deg, rgba(251, 243, 228, 0.94) 0%, #fbf3e4 140px);
+}
+
+[data-theme='newyear'] .ny-section-grid {
+  border-bottom: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+[data-theme='newyear'] .ny-home-section {
+  position: relative;
+  border: 1.5px solid rgba(184, 134, 47, 0.42) !important;
+  border-radius: 1.65rem;
+  padding: 1.4rem 1.5rem 1.8rem !important;
+  margin: 1.6rem 0;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(201, 45, 51, 0.06), transparent 34%),
+    linear-gradient(180deg, #fffaf0 0%, #fdf4e5 100%);
+  box-shadow:
+    0 20px 44px -34px rgba(120, 32, 26, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+[data-theme='newyear'] .ny-section-grid .ny-home-section {
+  margin: 0.6rem 0;
+}
+
+.ny-mascot-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.65rem;
+  margin: -0.4rem 0 0.9rem;
+}
+
+.ny-mascot-row.is-left {
+  justify-content: flex-start;
+}
+
+.ny-mascot-row.is-right {
+  justify-content: flex-end;
+}
+
+.ny-mascot-card {
+  position: relative;
+  width: 104px;
+  height: 124px;
+  border-radius: 999px 999px 1.1rem 1.1rem;
+  padding: 5px 5px 24px;
+  background: linear-gradient(160deg, #f8df9e, #b8862f 55%, #f3d896);
+  box-shadow:
+    0 14px 26px -16px rgba(120, 30, 24, 0.55),
+    0 0 0 3px rgba(255, 250, 240, 0.95);
+}
+
+.ny-mascot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 13%;
+  border-radius: inherit;
+  background: #f6e6ce;
+}
+
+.ny-mascot-label {
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: #a61b23;
+  color: #ffe8b3;
+  font-size: 10px;
+  line-height: 1.45;
+  letter-spacing: 0.08em;
+  box-shadow: 0 3px 8px rgba(120, 20, 28, 0.28);
+}
+
+.ny-mascot-lantern {
+  width: 30px;
+  height: 56px;
+  object-fit: contain;
+  margin-bottom: 4px;
+  transform-origin: top center;
+  animation: ny-lantern-sway 4.4s ease-in-out infinite;
+}
+
+/* 版面里的“全部文章 / 全部子刊”等链接改为带灯笼烟花的小胶囊按键 */
+[data-theme='newyear'] .ny-home-section a.underline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.36rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 134, 47, 0.55);
+  background: linear-gradient(135deg, #fff7e8, #f4dec0);
+  color: #8f1722;
+  text-decoration: none !important;
+  box-shadow: 0 6px 14px -10px rgba(166, 27, 35, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-theme='newyear'] .ny-home-section a.underline:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #b82029, #8f1520);
+  color: #fff8ec !important;
+}
+
+[data-theme='newyear'] .ny-home-section a.underline::before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  background: url('../assets/newyear/lantern-red.webp') center / contain no-repeat;
+}
+
+[data-theme='newyear'] section[aria-label='最新文章'] a.underline::before {
+  background-image: url('../assets/newyear/firework-pink.webp');
+}
+
+[data-theme='newyear'] section[aria-label='子刊入口'] a.underline::before {
+  background-image: url('../assets/newyear/knot-red.webp');
+}
+
+[data-theme='newyear'] section[aria-label='榜单入口'] a.underline::before {
+  background-image: url('../assets/newyear/avatar-plum.webp');
+}
+
+[data-theme='newyear'] section[aria-label='投票入口'] a.underline::before {
+  background-image: url('../assets/newyear/firework-doodle.webp');
+}
+
+[data-theme='newyear'] .ny-home-section .lift-card {
+  border: 1px solid rgba(184, 134, 47, 0.24);
+  border-radius: 1rem;
+  padding: 0.95rem 1.1rem;
+  margin: 0.65rem 0;
+  background: rgba(255, 250, 240, 0.76);
+  box-shadow: none;
+}
+
+[data-theme='newyear'] .ny-home-section .lift-card:hover {
+  background: #fff4df;
+  border-color: rgba(166, 27, 35, 0.32);
+}
+
+[data-theme='newyear'] .ny-home-section article {
+  border-color: rgba(166, 27, 35, 0.45);
+}
+
+/* ============================================================
+   全站每一个按键的元旦改版
+   ============================================================ */
+[data-theme='newyear'] button:not([role='switch']):not(.ny-quick-btn):not(.ny-nav-pill),
+[data-theme='newyear'] [data-slot='button'],
+[data-theme='newyear'] [data-slot='select-trigger'],
+[data-theme='newyear'] a.liquid-glass,
+[data-theme='newyear'] a.editorial-cta {
+  border-color: rgba(184, 134, 47, 0.58);
+  background-color: #fff6e6;
+  background-image: linear-gradient(135deg, #fffaf0 0%, #f6e4c6 100%);
+  color: #8f1722;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 6px 16px -12px rgba(140, 24, 32, 0.45);
+}
+
+/* 主色/黑色/玻璃红按钮 -> 朱红鎏金 */
+[data-theme='newyear'] button.bg-black,
+[data-theme='newyear'] button.bg-primary,
+[data-theme='newyear'] a.bg-black,
+[data-theme='newyear'] a.bg-primary,
+[data-theme='newyear'] button.bg-destructive,
+[data-theme='newyear'] a.bg-destructive,
+[data-theme='newyear'] .liquid-glass-primary,
+[data-theme='newyear'] .liquid-glass-red,
+[data-theme='newyear'] [data-slot='button'].bg-black,
+[data-theme='newyear'] [data-slot='button'].bg-primary {
+  border-color: rgba(226, 181, 89, 0.9) !important;
+  background-color: #a61b23 !important;
+  background-image: linear-gradient(135deg, #cc3036 0%, #a61b23 58%, #84111b 100%) !important;
+  color: #fff8ec !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 227, 158, 0.45),
+    0 10px 24px -14px rgba(140, 18, 26, 0.8);
+}
+
+[data-theme='newyear'] button:hover:not(:disabled):not([role='switch']):not(.ny-quick-btn):not(.ny-nav-pill),
+[data-theme='newyear'] [data-slot='button']:hover:not(:disabled):not(.ny-quick-btn):not(.ny-nav-pill),
+[data-theme='newyear'] a.liquid-glass:hover,
+[data-theme='newyear'] a.editorial-cta:hover {
+  transform: translateY(-1px);
+  border-color: rgba(184, 134, 47, 0.95);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 12px 22px -12px rgba(166, 27, 35, 0.55);
+}
+
+[data-theme='newyear'] button:active:not(:disabled),
+[data-theme='newyear'] [data-slot='button']:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+[data-theme='newyear'] button:disabled {
+  opacity: 0.5;
+}
+
+/* 文字按键末尾加小装饰图标：灯笼、烟花、中国结轮换（排除纯图标按键） */
+[data-theme='newyear'] button[class*='inline-flex']:not([aria-label]):not([class*='size-']):not([class*='h-7']):not([class*='h-8']):not([role='switch']):not(.theme-toggle-compact):not(.ny-quick-btn):not(.ny-nav-pill)::after,
+[data-theme='newyear'] a.liquid-glass[class*='inline-flex']::after,
+[data-theme='newyear'] a.editorial-cta::after,
+[data-theme='newyear'] a[data-slot='button'][class*='inline-flex']:not([class*='size-'])::after {
+  content: '';
+  display: inline-block;
+  flex: 0 0 19px;
+  width: 19px;
+  height: 20px;
+  margin-left: 2px;
+  pointer-events: none;
+  background: url('../assets/newyear/lantern-red.webp') center / contain no-repeat;
+}
+
+[data-theme='newyear'] button[class*='inline-flex']:nth-of-type(3n + 2)::after {
+  background-image: url('../assets/newyear/firework-pink.webp');
+}
+
+[data-theme='newyear'] button[class*='inline-flex']:nth-of-type(3n)::after {
+  background-image: url('../assets/newyear/knot-red.webp');
+}
+
+/* 红底主按钮上的装饰统一变成金色剪影，保证清晰 */
+[data-theme='newyear'] button.bg-black::after,
+[data-theme='newyear'] button.bg-primary::after,
+[data-theme='newyear'] .liquid-glass-primary::after,
+[data-theme='newyear'] .liquid-glass-red::after,
+[data-theme='newyear'] [data-slot='button'].bg-black::after,
+[data-theme='newyear'] [data-slot='button'].bg-primary::after {
+  filter: brightness(0) saturate(100%) invert(88%) sepia(48%) saturate(550%) hue-rotate(2deg);
+}
+
+/* 纯图标按键变成金边圆钱币造型 */
+[data-theme='newyear'] button[aria-label]:not([role='switch']):not(.ny-nav-pill):not(.ny-quick-btn) {
+  border-radius: 999px;
+}
+
+/* 开关、标签页、分页与表单 */
+[data-theme='newyear'] [role='switch'] {
+  border: 1px solid rgba(184, 134, 47, 0.6);
+  background-color: #edd6b8;
+}
+
+[data-theme='newyear'] [role='switch'][data-state='checked'] {
+  background-color: #a61b23;
+  border-color: #b8862f;
+}
+
+[data-theme='newyear'] [role='tab'][data-state='active'] {
+  background-image: linear-gradient(135deg, #b82029, #8f1520) !important;
+  color: #fff8ec !important;
+  border-color: #d9ad55;
+}
+
+[data-theme='newyear'] input:not([type='checkbox']):not([type='radio']):not([type='range']),
+[data-theme='newyear'] textarea,
+[data-theme='newyear'] select {
+  background-color: #fffaf0;
+  border-color: rgba(184, 134, 47, 0.5);
+}
+
+/* 入站弹窗与新年的金红配色 */
+[data-theme='newyear'] .editorial-notice-panel {
+  background-color: #fffaf0 !important;
+  border: 1.5px solid rgba(184, 134, 47, 0.6) !important;
+  box-shadow: 0 28px 70px -24px rgba(120, 20, 28, 0.5) !important;
+}
+
+/* 动画 */
+@keyframes ny-lantern-sway {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes ny-cover-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes ny-firework-breathe {
+  0%, 100% {
+    opacity: 0.42;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes ny-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(24px, 112vh, 0) rotate(320deg);
+  }
+}
+
+.ny-float-lantern {
+  animation-name: ny-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+/* 平板与中等屏：收掉导航小插画，保证 1080–1279 不溢出 */
+@media (min-width: 1080px) and (max-width: 1279px) {
+  [data-theme='newyear'] .ny-nav-art {
+    display: none;
+  }
+
+  [data-theme='newyear'] .ny-nav-pill {
+    padding: 0.32rem 0.56rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  [data-theme='newyear'] .ny-cover {
+    background: radial-gradient(
+      ellipse at center 30%,
+      rgba(255, 248, 233, 0.72) 0%,
+      rgba(251, 243, 228, 0.3) 100%
+    );
+  }
+
+  [data-theme='newyear'] .ny-hero-title-main {
+    font-size: clamp(4rem, 12vw, 6.8rem);
+  }
+}
+
+@media (max-width: 639px) {
+  [data-theme='newyear'] .ny-cover {
+    padding-top: 0.5rem;
+    padding-bottom: 2rem;
+  }
+
+  [data-theme='newyear'] .ny-cover-left {
+    margin-top: 0.2rem;
+  }
+
+  [data-theme='newyear'] .ny-cover-seal {
+    width: 2.8rem;
+    height: 2.8rem;
+    right: 6%;
+    bottom: 6%;
+    font-size: 0.85rem;
+    border-width: 1.5px;
+  }
+
+  [data-theme='newyear'] .ny-hero-title-main {
+    font-size: clamp(3.7rem, 17vw, 5.2rem);
+    letter-spacing: 0;
+  }
+
+  [data-theme='newyear'] .ny-hero-title-year {
+    font-size: clamp(2.3rem, 10vw, 3.1rem);
+  }
+
+  [data-theme='newyear'] .ny-quick-btn {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.8rem 0.55rem;
+    text-align: center;
+  }
+
+  [data-theme='newyear'] .ny-quick-icon {
+    width: 2.7rem;
+    height: 2.7rem;
+  }
+
+  [data-theme='newyear'] .ny-quick-title {
+    font-size: 1.15rem;
+  }
+
+  [data-theme='newyear'] .ny-quick-corner {
+    width: 1.75rem;
+  }
+
+  [data-theme='newyear'] .ny-home-section {
+    padding: 1rem 1rem 1.25rem !important;
+    margin: 1.2rem 0;
+    border-radius: 1.25rem;
+  }
+
+  [data-theme='newyear'] .ny-section-grid {
+    gap: 0.4rem;
+  }
+
+  .ny-mascot-card {
+    width: 78px;
+    height: 94px;
+    padding: 4px 4px 20px;
+  }
+
+  .ny-mascot-label {
+    font-size: 9px;
+    padding: 0.05rem 0.4rem;
+  }
+
+  .ny-mascot-lantern {
+    width: 22px;
+    height: 40px;
+  }
+
+  [data-theme='newyear'] button[class*='inline-flex']::after,
+  [data-theme='newyear'] a.liquid-glass::after {
+    width: 17px;
+    flex-basis: 17px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  [data-theme='newyear'] .ny-cta-art {
+    height: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='newyear'] .ny-cover-art,
+  [data-theme='newyear'] .ny-hang-lantern,
+  [data-theme='newyear'] .ny-hang-lantern-2,
+  [data-theme='newyear'] .ny-header-logo-art,
+  [data-theme='newyear'] .ny-mascot-lantern,
+  [data-theme='newyear'] .ny-firework-backdrop,
+  .ny-float-lantern {
+    animation: none !important;
+  }
+
+  [data-theme='newyear'] button:hover,
+  [data-theme='newyear'] .ny-quick-btn:hover {
+    transform: none !important;
+  }
+}

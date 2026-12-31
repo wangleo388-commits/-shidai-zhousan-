@@ -11,6 +11,7 @@ import {
 import { SiteFooter } from '@client/src/components/SiteFooter';
 import { SiteHeader } from '@client/src/components/SiteHeader';
 import { ChristmasArt } from '@client/src/components/christmas/ChristmasArt';
+import { NewYearHero, NewYearSectionMascot } from '@client/src/components/newyear/NewYearHero';
 import { CampusHeroBackdrop } from '@client/src/components/home/CampusBackdrop';
 import { ArticleListSkeleton } from '@client/src/components/articles/ArticleListSkeleton';
 import { ArticleRow } from '@client/src/components/articles/ArticleRow';
@@ -21,6 +22,7 @@ import { Skeleton } from '@client/src/components/ui/skeleton';
 import { getApiErrorMessage } from '@client/src/lib/api-error';
 import { useAuth } from '@client/src/lib/auth';
 import { useSiteSettings } from '@client/src/lib/site-settings';
+import { useTheme } from '@client/src/lib/theme';
 import { formatShortDate } from '@client/src/lib/format';
 import { cn } from '@/lib/utils';
 
@@ -101,6 +103,8 @@ const HeroLines = ({
 const HomePage = () => {
   const { user } = useAuth();
   const { settings } = useSiteSettings();
+  const { theme } = useTheme();
+  const isNewYear = theme === 'newyear';
 
   const articlesQuery = useQuery({
     queryKey: ['articles', { page: 1, pageSize: 5 }],
@@ -124,6 +128,9 @@ const HomePage = () => {
   });
 
   const writeHref = user ? '/write' : '/login?redirect=%2Fwrite';
+  const userHomeHref = user
+    ? `/users/${user.id}`
+    : '/login?redirect=%2Fmine';
   const latestArticles = articlesQuery.data?.items ?? [];
   const subjournals = subjournalsQuery.data?.items ?? [];
   const topRanking = (leaderboardQuery.data?.items ?? []).slice(0, 5);
@@ -139,39 +146,56 @@ const HomePage = () => {
       <CampusHeroBackdrop images={settings.backgroundImages} />
       <SiteHeader variant="home" />
 
-      <section className="hero-stage-scrim relative z-40 flex min-h-[calc(100svh-84px)] flex-col items-center justify-center px-4 pb-24 pt-8 text-center sm:px-6 sm:pb-32 sm:pt-10">
-        <div className="mx-auto flex w-full max-w-7xl flex-col items-center">
-          <p className="animate-fade-rise mb-7 inline-flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.26em] text-black/60 sm:mb-9 sm:text-[11px]">
-            <span aria-hidden="true" className="h-px w-6 bg-black/25 sm:w-8" />
-            Xiamen No.1 Middle School · Student Journal
-            <span aria-hidden="true" className="h-px w-6 bg-black/25 sm:w-8" />
-          </p>
-          <h1
-            aria-label={HERO_QUOTE}
-            className="hero-quote mx-auto w-full max-w-full text-center"
-          >
-            <HeroLines
-              lines={DESKTOP_HERO_LINES}
-              className="hidden sm:block"
-            />
-            <HeroLines lines={MOBILE_HERO_LINES} className="sm:hidden" />
-          </h1>
+      {isNewYear ? (
+        <NewYearHero
+          siteName={settings.siteName}
+          writeHref={writeHref}
+          userHref={userHomeHref}
+        />
+      ) : (
+        <section className="hero-stage-scrim relative z-40 flex min-h-[calc(100svh-84px)] flex-col items-center justify-center px-4 pb-24 pt-8 text-center sm:px-6 sm:pb-32 sm:pt-10">
+          <div className="mx-auto flex w-full max-w-7xl flex-col items-center">
+            <p className="animate-fade-rise mb-7 inline-flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.26em] text-black/60 sm:mb-9 sm:text-[11px]">
+              <span aria-hidden="true" className="h-px w-6 bg-black/25 sm:w-8" />
+              Xiamen No.1 Middle School · Student Journal
+              <span aria-hidden="true" className="h-px w-6 bg-black/25 sm:w-8" />
+            </p>
+            <h1
+              aria-label={HERO_QUOTE}
+              className="hero-quote mx-auto w-full max-w-full text-center"
+            >
+              <HeroLines
+                lines={DESKTOP_HERO_LINES}
+                className="hidden sm:block"
+              />
+              <HeroLines lines={MOBILE_HERO_LINES} className="sm:hidden" />
+            </h1>
 
-          <Link
-            to={writeHref}
-            className="editorial-cta christmas-hero-cta animate-fade-rise-delay-2 mt-14 inline-flex items-center justify-center gap-3 rounded-full bg-black px-8 py-3 text-sm text-white transition-transform hover:scale-[1.03] focus-visible:scale-[1.03] sm:mt-16 sm:px-12 sm:py-5 sm:text-base md:mt-20"
-          >
-            <ChristmasArt art="santa" size={56} delay={600} />
-            开始投稿
-            <span className="en-label">Start writing</span>
-          </Link>
-        </div>
-      </section>
+            <Link
+              to={writeHref}
+              className="editorial-cta christmas-hero-cta animate-fade-rise-delay-2 mt-14 inline-flex items-center justify-center gap-3 rounded-full bg-black px-8 py-3 text-sm text-white transition-transform hover:scale-[1.03] focus-visible:scale-[1.03] sm:mt-16 sm:px-12 sm:py-5 sm:text-base md:mt-20"
+            >
+              <ChristmasArt art="santa" size={56} delay={600} />
+              开始投稿
+              <span className="en-label">Start writing</span>
+            </Link>
+          </div>
+        </section>
+      )}
 
-      <div className="relative z-40 w-full bg-background">
+      <div className={cn('relative z-40 w-full bg-background', isNewYear && 'ny-home-main')}>
         <div className="mx-auto max-w-5xl px-6 sm:px-8">
           {settings.announcements.length > 0 ? (
-            <section className="border-b border-black/10 py-12" aria-label="站点公告">
+            <section
+              className={cn(
+                'border-b border-black/10 py-12',
+                isNewYear && 'ny-home-section',
+              )}
+              aria-label="站点公告"
+            >
+              {isNewYear ? (
+                <NewYearSectionMascot index={0} side="right" label="新春佳音" />
+              ) : null}
               <p className="eyebrow">Notices</p>
               <h2 className="font-display mt-3 text-3xl font-normal tracking-tight">
                 公告
@@ -204,7 +228,16 @@ const HomePage = () => {
             </section>
           ) : null}
 
-          <section className="border-b border-black/10 py-12" aria-label="最新文章">
+          <section
+            className={cn(
+              'border-b border-black/10 py-12',
+              isNewYear && 'ny-home-section',
+            )}
+            aria-label="最新文章"
+          >
+            {isNewYear ? (
+              <NewYearSectionMascot index={1} side="left" label="开卷有益" />
+            ) : null}
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="eyebrow">Latest</p>
@@ -273,8 +306,19 @@ const HomePage = () => {
             </div>
           </section>
 
-          <div className="grid gap-12 border-b border-black/10 py-12 lg:grid-cols-2">
-            <section aria-label="子刊入口">
+          <div
+            className={cn(
+              'grid gap-12 border-b border-black/10 py-12 lg:grid-cols-2',
+              isNewYear && 'ny-section-grid',
+            )}
+          >
+            <section
+              aria-label="子刊入口"
+              className={cn(isNewYear && 'ny-home-section')}
+            >
+              {isNewYear ? (
+                <NewYearSectionMascot index={2} side="left" label="百刊迎春" />
+              ) : null}
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                   <p className="eyebrow">Subjournals</p>
@@ -349,7 +393,13 @@ const HomePage = () => {
               </div>
             </section>
 
-            <section aria-label="榜单入口">
+            <section
+              aria-label="榜单入口"
+              className={cn(isNewYear && 'ny-home-section')}
+            >
+              {isNewYear ? (
+                <NewYearSectionMascot index={3} side="right" label="榜上有名" />
+              ) : null}
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                   <p className="eyebrow">Ranking</p>
@@ -417,7 +467,16 @@ const HomePage = () => {
             </section>
           </div>
 
-          <section className="py-12" aria-label="投票入口">
+          <section
+            className={cn(
+              'py-12',
+              isNewYear && 'ny-home-section',
+            )}
+            aria-label="投票入口"
+          >
+            {isNewYear ? (
+              <NewYearSectionMascot index={4} side="left" label="众心所向" />
+            ) : null}
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="eyebrow">Polls</p>
@@ -475,7 +534,16 @@ const HomePage = () => {
             </div>
           </section>
 
-          <section className="py-12" aria-label="活动入口">
+          <section
+            className={cn(
+              'py-12',
+              isNewYear && 'ny-home-section',
+            )}
+            aria-label="活动入口"
+          >
+            {isNewYear ? (
+              <NewYearSectionMascot index={5} side="right" label="热热闹闹" />
+            ) : null}
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="eyebrow">Activities</p>

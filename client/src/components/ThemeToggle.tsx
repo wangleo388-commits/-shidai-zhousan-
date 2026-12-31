@@ -3,6 +3,7 @@ import { Check, ChevronDown, Snowflake, Sun } from 'lucide-react';
 import { THEMES, THEME_LABELS, type ThemeName } from '@shared/api.interface';
 import { useTheme } from '@client/src/lib/theme';
 import { ChristmasArt } from '@client/src/components/christmas/ChristmasArt';
+import { NY_ART } from '@client/src/components/newyear/assets';
 import treeArtUrl from '@client/src/assets/christmas/tree.webp';
 import { cn } from '@/lib/utils';
 
@@ -15,6 +16,7 @@ const THEME_SHORT_LABEL: Record<ThemeName, string> = {
   default: '默认',
   winter: '冬季',
   christmas: '圣诞',
+  newyear: '元旦',
 };
 
 const THEME_OPTION_META: Record<
@@ -34,6 +36,11 @@ const THEME_OPTION_META: Record<
     badge: '限定',
     accentClass: 'bg-red-50 text-red-700',
   },
+  newyear: {
+    subtitle: '朱红鎏金、灯笼烟花与新春少女',
+    badge: '默认',
+    accentClass: 'bg-amber-50 text-red-700',
+  },
 };
 
 export const ThemeToggle = ({
@@ -44,6 +51,7 @@ export const ThemeToggle = ({
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const isChristmas = theme === 'christmas';
+  const isNewYear = theme === 'newyear';
 
   useEffect(() => {
     if (!open) return;
@@ -89,13 +97,22 @@ export const ThemeToggle = ({
             : 'px-3 py-1.5',
           isChristmas
             ? 'christmas-theme-toggle bg-[#fbf3e4]/90 text-[#16281f] shadow-[inset_0_0_0_1px_rgba(176,134,62,0.35)] hover:bg-[#f6ead2]'
-            : 'bg-black/[0.04] text-black hover:bg-black/[0.08]',
+            : isNewYear
+              ? 'ny-theme-toggle bg-[#fff8ec]/95 text-[#8f1722] shadow-[inset_0_0_0_1px_rgba(184,134,47,0.45)]'
+              : 'bg-black/[0.04] text-black hover:bg-black/[0.08]',
           open && 'ring-2 ring-black/10',
           className,
         )}
       >
         {isChristmas ? (
           <ChristmasArt art="gift" size={compact ? 28 : 26} delay={120} />
+        ) : isNewYear ? (
+          <img
+            src={NY_ART.lanternRed}
+            alt=""
+            aria-hidden="true"
+            className={cn('w-auto object-contain', compact ? 'h-7' : 'h-5')}
+          />
         ) : theme === 'winter' ? (
           <Snowflake className="size-4 text-sky-600" aria-hidden="true" />
         ) : (
@@ -124,7 +141,9 @@ export const ThemeToggle = ({
             'absolute right-0 top-full z-50 mt-2 w-72 overflow-hidden rounded-2xl p-2 backdrop-blur-xl transition-all',
             isChristmas
               ? 'border border-[#b3121b]/15 bg-[#fffaf3]/95 shadow-[0_24px_60px_-20px_rgba(141,15,22,0.35)]'
-              : 'border border-black/10 bg-white/95 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.25)]',
+              : isNewYear
+                ? 'border border-[#b8862f]/35 bg-[#fff8ec]/98 shadow-[0_24px_60px_-20px_rgba(166,27,35,0.35)]'
+                : 'border border-black/10 bg-white/95 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.25)]',
           )}
         >
           <div className="flex items-center justify-between px-3 pb-1.5 pt-1.5 text-[11px] font-medium tracking-wide text-black/45">
@@ -148,7 +167,9 @@ export const ThemeToggle = ({
                     active
                       ? isChristmas
                         ? 'bg-[#b3121b]/[0.07]'
-                        : 'bg-black/[0.05]'
+                        : isNewYear
+                          ? 'bg-[#a61b23]/[0.09]'
+                          : 'bg-black/[0.05]'
                       : 'hover:bg-black/[0.04]',
                   )}
                 >
@@ -158,6 +179,15 @@ export const ThemeToggle = ({
                         src={treeArtUrl}
                         alt=""
                         className="h-8 w-auto object-contain drop-shadow-sm"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  ) : item === 'newyear' ? (
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#fbe9dc]">
+                      <img
+                        src={NY_ART.lanternRed}
+                        alt=""
+                        className="h-8 w-auto object-contain"
                         aria-hidden="true"
                       />
                     </span>
@@ -199,7 +229,7 @@ export const ThemeToggle = ({
                     <Check
                       className={cn(
                         'size-4 shrink-0',
-                        isChristmas ? 'text-[#b3121b]' : 'text-black/80',
+                        isChristmas || isNewYear ? 'text-[#b3121b]' : 'text-black/80',
                       )}
                       aria-hidden="true"
                     />

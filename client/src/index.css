@@ -4,6 +4,7 @@
 @import "./typography.css";
 @import "./styles/xingkai-font.css";
 @import "./styles/theme.css";
+@import "./styles/newyear.css";
 
 @config "../../tailwind.config.ts";
 

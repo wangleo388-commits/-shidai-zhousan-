@@ -5,6 +5,7 @@ import { THEMES, hasAdminAccess } from '@shared/api.interface';
 import { ContactPanel } from '@client/src/components/ContactPanel';
 import { ThemeToggle } from '@client/src/components/ThemeToggle';
 import { ChristmasArt } from '@client/src/components/christmas/ChristmasArt';
+import { NY_ART } from '@client/src/components/newyear/assets';
 import { useAuth } from '@client/src/lib/auth';
 import { useSiteSettings } from '@client/src/lib/site-settings';
 import { useTheme } from '@client/src/lib/theme';
@@ -56,12 +57,14 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
   const writeHref = user ? '/write' : '/login?redirect=%2Fwrite';
   const isHomeCover = variant === 'home';
   const isChristmas = theme === 'christmas';
+  const isNewYear = theme === 'newyear';
 
   const navLinkClass = (active: boolean) =>
     cn(
       'nav-underline inline-block whitespace-nowrap text-sm',
       active ? 'is-active text-black' : 'text-[#6F6F6F] hover:text-black',
       isChristmas && 'christmas-nav-pill',
+      isNewYear && 'ny-nav-pill',
     );
 
   return (
@@ -80,6 +83,14 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
             aria-label={`${settings.siteName} 首页`}
           >
             <ChristmasArt art="tree" size={42} delay={0} className="christmas-art-logo" />
+            {isNewYear ? (
+              <img
+                src={NY_ART.lanternRed}
+                alt=""
+                aria-hidden="true"
+                className="ny-header-logo-art h-9 w-auto shrink-0 object-contain sm:h-11"
+              />
+            ) : null}
             <span className="flex min-w-0 items-baseline gap-1.5 sm:gap-2">
               <span className="font-display truncate whitespace-nowrap text-xl leading-none tracking-tight text-black sm:text-2xl lg:text-2xl xl:text-3xl">
                 {settings.siteName}
@@ -103,6 +114,9 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
           >
             <NavLink to="/" end className={({ isActive }) => navLinkClass(isActive)}>
               <ChristmasArt art="tree" size={30} delay={0} className="christmas-art-nav" />
+              {isNewYear ? (
+                <img src={NY_ART.lanternRed} alt="" aria-hidden="true" className="ny-nav-art" />
+              ) : null}
               <span>首页</span>
               <span className="en-label ml-1.5 hidden 2xl:inline">Home</span>
             </NavLink>
@@ -111,6 +125,9 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
               className={({ isActive }) => navLinkClass(isActive)}
             >
               <ChristmasArt art="wreath" size={30} delay={140} className="christmas-art-nav" />
+              {isNewYear ? (
+                <img src={NY_ART.lanternCloud} alt="" aria-hidden="true" className="ny-nav-art" />
+              ) : null}
               <span>子刊</span>
               <span className="en-label ml-1.5 hidden 2xl:inline">Journals</span>
             </NavLink>
@@ -119,6 +136,9 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
               className={({ isActive }) => navLinkClass(isActive)}
             >
               <ChristmasArt art="gift" size={30} delay={480} className="christmas-art-nav" />
+              {isNewYear ? (
+                <img src={NY_ART.fireworkPink} alt="" aria-hidden="true" className="ny-nav-art" />
+              ) : null}
               <span>总刊</span>
               <span className="en-label ml-1.5 hidden 2xl:inline">Journal</span>
             </NavLink>
@@ -127,6 +147,9 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
               className={({ isActive }) => navLinkClass(isActive)}
             >
               <ChristmasArt art="star" size={28} delay={280} className="christmas-art-nav" />
+              {isNewYear ? (
+                <img src={NY_ART.avatarPlum} alt="" aria-hidden="true" className="ny-nav-art" />
+              ) : null}
               <span>榜单</span>
               <span className="en-label ml-1.5 hidden 2xl:inline">Rankings</span>
             </NavLink>
@@ -135,6 +158,9 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
               className={({ isActive }) => navLinkClass(isActive)}
             >
               <ChristmasArt art="reindeer" size={32} delay={420} className="christmas-art-nav" />
+              {isNewYear ? (
+                <img src={NY_ART.knotRed} alt="" aria-hidden="true" className="ny-nav-art" />
+              ) : null}
               <span>投票</span>
               <span className="en-label ml-1.5 hidden 2xl:inline">Polls</span>
             </NavLink>
@@ -143,6 +169,9 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
               className={({ isActive }) => navLinkClass(isActive)}
             >
               <ChristmasArt art="snowman" size={31} delay={560} className="christmas-art-nav" />
+              {isNewYear ? (
+                <img src={NY_ART.fireworkDoodle} alt="" aria-hidden="true" className="ny-nav-art" />
+              ) : null}
               <span>关于</span>
               <span className="en-label ml-1.5 hidden 2xl:inline">About</span>
             </NavLink>
@@ -152,9 +181,13 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
               className={cn(
                 'nav-underline whitespace-nowrap text-sm text-[#6F6F6F] hover:text-black',
                 isChristmas && 'christmas-nav-pill',
+                isNewYear && 'ny-nav-pill',
               )}
             >
               <ChristmasArt art="stocking" size={30} delay={700} className="christmas-art-nav" />
+              {isNewYear ? (
+                <img src={NY_ART.lanternHang} alt="" aria-hidden="true" className="ny-nav-art" />
+              ) : null}
               <span>联系</span>
               <span className="en-label ml-1.5 hidden 2xl:inline">Contact</span>
             </button>
@@ -169,9 +202,13 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
                     className={cn(
                       'nav-underline inline-flex items-center text-sm text-[#6F6F6F] hover:text-black',
                       isChristmas && 'christmas-nav-pill',
+                      isNewYear && 'ny-nav-pill',
                     )}
                   >
                     <ChristmasArt art="bell" size={28} delay={840} className="christmas-art-nav" />
+                    {isNewYear ? (
+                      <img src={NY_ART.fireworkPink} alt="" aria-hidden="true" className="ny-nav-art" />
+                    ) : null}
                     <span>后台</span>
                   </Link>
                 ) : null}
@@ -180,9 +217,13 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
                   className={cn(
                     'nav-underline inline-flex max-w-36 items-center truncate text-sm text-[#6F6F6F] hover:text-black',
                     isChristmas && 'christmas-nav-pill',
+                    isNewYear && 'ny-nav-pill',
                   )}
                 >
                   <ChristmasArt art="deer-gold" size={28} delay={980} className="christmas-art-nav" />
+                  {isNewYear ? (
+                    <img src={NY_ART.avatarBuns} alt="" aria-hidden="true" className="ny-nav-art" />
+                  ) : null}
                   <span className="truncate">{user.nickname}</span>
                 </Link>
               </div>
@@ -197,9 +238,13 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
               className={cn(
                 'header-write-cta inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-black px-3 py-1.5 text-sm text-white transition-transform hover:scale-[1.03] focus-visible:scale-[1.03] sm:px-5 sm:py-2',
                 isChristmas && 'christmas-cta-pill',
+                isNewYear && 'ny-cta-pill',
               )}
             >
               <ChristmasArt art="santa-sack" size={32} delay={200} className="christmas-art-cta" />
+              {isNewYear ? (
+                <img src={NY_ART.avatarYingchun} alt="" aria-hidden="true" className="ny-cta-art" />
+              ) : null}
               <span className="header-write-label">开始投稿</span>
               <span className="en-label ml-1.5 hidden 2xl:inline">
                 Start writing
@@ -298,7 +343,7 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
                 <div className="mb-2 text-[11px] font-medium uppercase tracking-wider text-[#6F6F6F]">
                   选择主题 · Theme
                 </div>
-                <div className="grid grid-cols-3 gap-1.5">
+                <div className="grid grid-cols-2 gap-1.5">
                   {THEMES.map((item) => (
                     <button
                       key={item}
@@ -313,7 +358,13 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
                           : 'rounded-xl bg-black/[0.04] px-2 py-1.5 text-xs text-[#6F6F6F] hover:bg-black/10'
                       }
                     >
-                      {item === 'default' ? '默认' : item === 'winter' ? '冬季' : '圣诞奇遇'}
+                      {item === 'default'
+                        ? '默认'
+                        : item === 'winter'
+                          ? '冬季'
+                          : item === 'christmas'
+                            ? '圣诞奇遇'
+                            : '元旦新春'}
                     </button>
                   ))}
                 </div>

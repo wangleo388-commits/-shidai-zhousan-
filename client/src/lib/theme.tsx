@@ -16,7 +16,9 @@ import { useAuth } from '@client/src/lib/auth';
 
 const THEME_STORAGE_KEY = 'shidai_zhousan_theme';
 const THEME_MANUAL_KEY = 'shidai_zhousan_theme_manual';
-const DEFAULT_THEME: ThemeName = 'christmas';
+const THEME_RELEASE_KEY = 'shidai_zhousan_theme_release';
+const THEME_RELEASE = 'newyear-2027';
+const DEFAULT_THEME: ThemeName = 'newyear';
 
 interface ThemeContextValue {
   theme: ThemeName;
@@ -29,6 +31,12 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function readStoredTheme(): ThemeName {
   try {
+    const release = window.localStorage.getItem(THEME_RELEASE_KEY);
+    if (release !== THEME_RELEASE) {
+      window.localStorage.setItem(THEME_RELEASE_KEY, THEME_RELEASE);
+      window.localStorage.setItem(THEME_STORAGE_KEY, DEFAULT_THEME);
+      return DEFAULT_THEME;
+    }
     const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
     return stored && isThemeName(stored) ? stored : DEFAULT_THEME;
   } catch {
@@ -95,7 +103,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     if (syncedUserIdRef.current === user.id) return;
     syncedUserIdRef.current = user.id;
     // 用户在本设备手动选过主题时，以本地选择为准；
-    // 否则无论账号里存的是不是旧默认主题，都进入新的默认圣诞主题。
+    // 否则无论账号里存的是不是旧默认主题，都进入新的默认元旦主题。
     if (hasManualThemeChoice()) {
       const localTheme = readStoredTheme();
       setThemeState(localTheme);
@@ -114,7 +122,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   );
 
   const toggleTheme = useCallback((): void => {
-    const order: ThemeName[] = ['default', 'winter', 'christmas'];
+    const order: ThemeName[] = ['default', 'winter', 'christmas', 'newyear'];
     const currentIndex = order.indexOf(theme);
     chooseTheme(order[(currentIndex + 1) % order.length] ?? DEFAULT_THEME);
   }, [theme, chooseTheme]);
