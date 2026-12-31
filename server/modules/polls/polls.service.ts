@@ -54,8 +54,8 @@ function normalizeOptions(raw: string[]): string[] {
   if (labels.length < 2) {
     throw new BadRequestException('至少需要 2 个不同的选项');
   }
-  if (labels.length > 10) {
-    throw new BadRequestException('最多 10 个选项');
+  if (labels.length > 200) {
+    throw new BadRequestException('最多 200 个选项');
   }
   return labels;
 }

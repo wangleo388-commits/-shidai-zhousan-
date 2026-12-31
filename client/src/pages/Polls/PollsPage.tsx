@@ -259,7 +259,7 @@ const RequestForm = () => {
               ) : null}
             </div>
           ))}
-          {options.length < 10 ? (
+          {options.length < 200 ? (
             <Button
               type="button"
               variant="outline"

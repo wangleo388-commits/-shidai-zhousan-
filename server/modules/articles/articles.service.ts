@@ -28,6 +28,18 @@ import {
 import type { AppUserContext } from '@server/modules/auth/auth.types';
 import { AuditService } from '@server/modules/audit/audit.service';
 import { SubjournalsService } from '@server/modules/subjournals/subjournals.service';
+
+// 元旦十天自动过审窗口（北京时间）：2026-12-31 00:00 起，至 2027-01-10 00:00 前（即 12/31～1/9 共 10 天）
+export const NEW_YEAR_AUTO_APPROVE_START = '2026-12-31T00:00:00+08:00';
+export const NEW_YEAR_AUTO_APPROVE_END = '2027-01-10T00:00:00+08:00';
+
+export function isNewYearAutoApproveWindow(now: Date = new Date()): boolean {
+  const t = now.getTime();
+  return (
+    t >= Date.parse(NEW_YEAR_AUTO_APPROVE_START) &&
+    t < Date.parse(NEW_YEAR_AUTO_APPROVE_END)
+  );
+}
 import { JournalService } from '@server/modules/journal/journal.service';
 import type {
   ArticleListQueryDto,
@@ -376,6 +388,8 @@ export class ArticlesService {
     const chosenPenName = await this.getOwnedPenName(user.id, dto.penNameId);
     await this.subjournalsService.assertCanPublish(dto.subjournalId);
 
+    const now = new Date();
+    const autoApprove = isNewYearAutoApproveWindow(now);
     const rows = await this.db
       .insert(article)
       .values({
@@ -388,15 +402,16 @@ export class ArticlesService {
         authorName: chosenPenName.name,
         isSample: false,
         isTakenDown: false,
-        reviewedByName: '',
-        publishedAt: new Date(),
+        reviewedByName: autoApprove ? '系统自动通过（元旦活动）' : '',
+        reviewedAt: autoApprove ? now : null,
+        publishedAt: now,
         penNameId: chosenPenName.id,
         penName: chosenPenName.name,
         category,
         coverUrl,
-        status: 'pending',
+        status: autoApprove ? 'approved' : 'pending',
         rejectReason: '',
-        approvedAt: null,
+        approvedAt: autoApprove ? now : null,
         viewCount: 0,
       })
       .returning({ id: article.id });
@@ -411,11 +426,15 @@ export class ArticlesService {
     dto: UpdateArticleDto,
   ): Promise<ArticleDetail> {
     await this.getOwnedArticle(user.id, id);
+    const now = new Date();
+    const autoApprove = isNewYearAutoApproveWindow(now);
     const patch: Partial<typeof article.$inferInsert> = {
-      updatedAt: new Date(),
-      status: 'pending',
+      updatedAt: now,
+      status: autoApprove ? 'approved' : 'pending',
       rejectReason: '',
-      approvedAt: null,
+      approvedAt: autoApprove ? now : null,
+      reviewedAt: autoApprove ? now : null,
+      reviewedByName: autoApprove ? '系统自动通过（元旦活动）' : '',
     };
     let changed = false;
 
