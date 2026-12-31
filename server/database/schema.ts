@@ -610,6 +610,24 @@ export const notification = pgTable("notification", {
   }).onDelete("set null"),
 ]);
 
+export const siteAccessLog = pgTable("site_access_log", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  ip: varchar("ip", { length: 64 }).notNull(),
+  userId: uuid("user_id"),
+  path: varchar("path", { length: 255 }).notNull().default('/'),
+  userAgent: varchar("user_agent", { length: 300 }).notNull().default(''),
+  // System field: Creation time (auto-filled, do not modify)
+  createdAt: customTimestamptz("_created_at", { precision: 3 }).notNull().default(sql`CURRENT_TIMESTAMP`),
+}, (table) => [
+  index("idx_site_access_log_created").on(table.createdAt),
+  index("idx_site_access_log_user").on(table.userId, table.createdAt),
+  foreignKey({
+    columns: [table.userId],
+    foreignColumns: [appUser.id],
+    name: "site_access_log_user_id_fkey",
+  }).onDelete("set null"),
+]);
+
 // table aliases
 export const activityTable = activity;
 export const activityAwardTable = activityAward;
@@ -627,5 +645,6 @@ export const notificationTable = notification;
 export const penNameTable = penName;
 export const siteBackgroundImageTable = siteBackgroundImage;
 export const siteSettingTable = siteSetting;
+export const siteAccessLogTable = siteAccessLog;
 export const subjournalTable = subjournal;
 export const subjournalEditorTable = subjournalEditor;

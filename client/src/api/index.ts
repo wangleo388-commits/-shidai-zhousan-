@@ -1,4 +1,5 @@
 export * as activitiesApi from './activities';
+export * as accessLogApi from './access-log';
 export * as adminApi from './admin';
 export * as articlesApi from './articles';
 export * as journalApi from './journal';

@@ -1,6 +1,13 @@
-import React, { lazy, Suspense, type ReactNode } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import React, {
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  type ReactNode,
+} from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { Skeleton } from '@client/src/components/ui/skeleton';
+import { accessLogApi } from '@client/src/api';
 import Layout from './components/Layout';
 import NotFound from './pages/NotFound/NotFound';
 import HomePage from '@client/src/pages/Home';
@@ -52,11 +59,26 @@ const page = (node: ReactNode) => (
   <Suspense fallback={<PageFallback />}>{node}</Suspense>
 );
 
+const VisitTracker = () => {
+  const location = useLocation();
+  const lastPathRef = useRef<string>('');
+
+  useEffect(() => {
+    const path = location.pathname;
+    if (path === lastPathRef.current) return;
+    lastPathRef.current = path;
+    accessLogApi.recordVisit(path).catch(() => {});
+  }, [location.pathname]);
+
+  return null;
+};
+
 const RoutesComponent = () => {
   return (
     <AuthProvider>
       <ThemeProvider>
         <SiteSettingsProvider>
+          <VisitTracker />
           <SnowLayer />
           <ChristmasLayer />
           <NewYearLayer />

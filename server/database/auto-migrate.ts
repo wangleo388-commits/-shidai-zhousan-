@@ -181,6 +181,40 @@ export async function runAutoMigrate(
       on notification(user_id, is_read)
     `;
 
+    // 网站访问日志（记录 IP / 账号 / 访问路径，仅超级管理员后台可见）
+    await sql`
+      create table if not exists site_access_log (
+        id uuid primary key default gen_random_uuid(),
+        ip varchar(64) not null,
+        user_id uuid references app_user(id) on delete set null,
+        path varchar(255) not null default '/',
+        user_agent varchar(300) not null default '',
+        _created_at timestamptz(3) not null default current_timestamp
+      )
+    `;
+    await sql`
+      create index if not exists idx_site_access_log_created
+      on site_access_log(_created_at)
+    `;
+    await sql`
+      create index if not exists idx_site_access_log_user
+      on site_access_log(user_id, _created_at)
+    `;
+
+    // 元旦十天窗口内仍处待审的文章，服务重启时兜底自动通过（12/31～1/9 北京时间）
+    await sql`
+      update article
+      set status = 'approved',
+          approved_at = current_timestamp,
+          reviewed_at = current_timestamp,
+          reviewed_by_name = '系统自动通过（元旦活动）',
+          reject_reason = '',
+          _updated_at = current_timestamp
+      where status = 'pending'
+        and _created_at >= '2026-12-31 00:00:00+08'::timestamptz
+        and _created_at < '2027-01-10 00:00:00+08'::timestamptz
+    `;
+
     const [{ count }] = await sql`
       select count(*)::int as count from app_user
     `;

@@ -1089,6 +1089,51 @@ export interface BoostAllArticlesResponse {
   ranAt: string;
 }
 
+/* ===== 网站访问日志（仅超级管理员可见） ===== */
+
+export interface SiteAccessLogItem {
+  id: string;
+  ip: string;
+  userId: string | null;
+  username: string | null;
+  nickname: string | null;
+  path: string;
+  userAgent: string;
+  createdAt: string;
+}
+
+export interface SiteAccessLogQuery {
+  page?: number;
+  pageSize?: number;
+  ip?: string;
+  userId?: string;
+}
+
+export interface SiteAccessLogListResponse {
+  items: SiteAccessLogItem[];
+  total: number;
+}
+
+export interface ArticleLikeLogItem {
+  id: string;
+  userId: string;
+  username: string | null;
+  nickname: string | null;
+  articleId: string;
+  articleTitle: string;
+  createdAt: string;
+}
+
+export interface ArticleLikeLogQuery {
+  page?: number;
+  pageSize?: number;
+}
+
+export interface ArticleLikeLogListResponse {
+  items: ArticleLikeLogItem[];
+  total: number;
+}
+
 export type NotificationType = 'like' | 'comment' | 'official' | 'direct';
 
 export const NOTIFICATION_TYPES: NotificationType[] = [
@@ -1154,4 +1199,3 @@ export interface AdminRecentPushItem {
 export interface AdminRecentPushListResponse {
   items: AdminRecentPushItem[];
 }
-

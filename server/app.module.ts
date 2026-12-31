@@ -4,6 +4,7 @@ import { Module } from '@nestjs/common';
 import { DatabaseModule } from './database/database.module';
 import { GlobalExceptionFilter } from './common/filters/exception.filter';
 import { ActivitiesModule } from './modules/activities/activities.module';
+import { AccessLogModule } from './modules/access-log/access-log.module';
 import { AdminModule } from './modules/admin/admin.module';
 import { ArticlesModule } from './modules/articles/articles.module';
 import { JournalModule } from './modules/journal/journal.module';
@@ -27,6 +28,7 @@ import { NotificationsModule } from './modules/notifications/notifications.modul
     DatabaseModule,
     // ====== 业务模块 ======
     AuditModule,
+    AccessLogModule,
     AuthModule,
     AdminModule,
     PenNamesModule,
