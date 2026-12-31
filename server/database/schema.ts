@@ -586,6 +586,30 @@ export const virtualArticlePlan = pgTable("virtual_article_plan", {
   updatedAt: customTimestamptz("_updated_at", { precision: 3 }).notNull().default(sql`CURRENT_TIMESTAMP`),
 });
 
+export const notification = pgTable("notification", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("user_id").notNull(),
+  type: varchar("type", { length: 20 }).notNull(),
+  title: varchar("title", { length: 200 }).notNull(),
+  content: text("content").notNull().default(''),
+  articleId: uuid("article_id"),
+  isRead: boolean("is_read").notNull().default(false),
+  createdAt: customTimestamptz("_created_at", { precision: 3 }).notNull().default(sql`CURRENT_TIMESTAMP`),
+}, (table) => [
+  index("idx_notification_user_created").on(table.userId, table.createdAt),
+  index("idx_notification_user_unread").on(table.userId, table.isRead),
+  foreignKey({
+    columns: [table.userId],
+    foreignColumns: [appUser.id],
+    name: "notification_user_id_fkey",
+  }).onDelete("cascade"),
+  foreignKey({
+    columns: [table.articleId],
+    foreignColumns: [article.id],
+    name: "notification_article_id_fkey",
+  }).onDelete("set null"),
+]);
+
 // table aliases
 export const activityTable = activity;
 export const activityAwardTable = activityAward;
@@ -599,6 +623,7 @@ export const articleLikeTable = articleLike;
 export const articleViewTable = articleView;
 export const inviteCodeTable = inviteCode;
 export const loginRecordTable = loginRecord;
+export const notificationTable = notification;
 export const penNameTable = penName;
 export const siteBackgroundImageTable = siteBackgroundImage;
 export const siteSettingTable = siteSetting;

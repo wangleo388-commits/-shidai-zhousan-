@@ -19,6 +19,7 @@ import { UploadsModule } from './modules/uploads/uploads.module';
 import { UsersModule } from './modules/users/users.module';
 import { ViewModule } from './modules/view/view.module';
 import { VirtualUsersModule } from './modules/virtual-users/virtual-users.module';
+import { NotificationsModule } from './modules/notifications/notifications.module';
 
 @Module({
   imports: [
@@ -39,6 +40,7 @@ import { VirtualUsersModule } from './modules/virtual-users/virtual-users.module
     PollsModule,
     UploadsModule,
     VirtualUsersModule,
+    NotificationsModule,
     // ⚠️ ViewModule 是兜底路由模块，必须最后注册
     ViewModule,
   ],

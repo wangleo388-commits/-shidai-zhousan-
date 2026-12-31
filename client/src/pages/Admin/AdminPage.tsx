@@ -19,6 +19,7 @@ import { ActivitiesPanel } from './ActivitiesPanel';
 import { PollsPanel } from './PollsPanel';
 import { SettingsPanel } from './SettingsPanel';
 import { VirtualUsersPanel } from './VirtualUsersPanel';
+import { AdminNotificationsPanel } from './AdminNotificationsPanel';
 import { cn } from '@/lib/utils';
 
 type AdminTabKey =
@@ -37,6 +38,7 @@ type AdminTabKey =
   | 'activities'
   | 'polls'
   | 'virtual-users'
+  | 'messages'
   | 'settings';
 
 interface AdminTab {
@@ -84,6 +86,7 @@ const TABS: AdminTab[] = [
   { key: 'activities', label: '活动', en: 'Activities' },
   { key: 'polls', label: '投票', en: 'Polls' },
   { key: 'virtual-users', label: '虚拟读者', en: 'Virtual readers' },
+  { key: 'messages', label: '消息推送', en: 'Messages' },
   { key: 'settings', label: '站点设置', en: 'Site settings' },
 ];
 
@@ -228,6 +231,7 @@ const AdminPage = () => {
         {activeTab === 'activities' ? <ActivitiesPanel /> : null}
         {activeTab === 'polls' ? <PollsPanel /> : null}
         {activeTab === 'virtual-users' ? <VirtualUsersPanel /> : null}
+        {activeTab === 'messages' ? <AdminNotificationsPanel /> : null}
         {activeTab === 'settings' ? <SettingsPanel /> : null}
       </div>
     </div>

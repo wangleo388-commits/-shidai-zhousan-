@@ -36,6 +36,7 @@ const MinePage = lazy(() => import('@client/src/pages/Mine'));
 const PenNamesPage = lazy(() => import('@client/src/pages/PenNames'));
 const AccountPage = lazy(() => import('@client/src/pages/Account'));
 const AdminPage = lazy(() => import('@client/src/pages/Admin'));
+const NotificationsPage = lazy(() => import('@client/src/pages/Notifications'));
 
 const PageFallback = () => (
   <div className="mx-auto max-w-7xl space-y-4 px-6 py-12 sm:px-8">
@@ -85,6 +86,7 @@ const RoutesComponent = () => {
             <Route path="pen-names" element={page(<PenNamesPage />)} />
             <Route path="account" element={page(<AccountPage />)} />
             <Route path="admin" element={page(<AdminPage />)} />
+            <Route path="notifications" element={page(<NotificationsPage />)} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

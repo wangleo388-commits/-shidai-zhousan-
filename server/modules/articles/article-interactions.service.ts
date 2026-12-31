@@ -21,6 +21,7 @@ import {
   subjournal,
 } from '@server/database/schema';
 import type { AppUserContext } from '@server/modules/auth/auth.types';
+import { NotificationsService } from '@server/modules/notifications/notifications.service';
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -29,14 +30,19 @@ const UUID_RE =
 export class ArticleInteractionsService {
   constructor(
     @Inject(PG_DATABASE) private readonly db: PostgresJsDatabase,
+    private readonly notificationsService: NotificationsService,
   ) {}
 
-  private async assertArticlePublic(articleId: string): Promise<void> {
+  private async assertArticlePublic(articleId: string): Promise<{ id: string; title: string; authorId: string }> {
     if (!UUID_RE.test(articleId)) {
       throw new NotFoundException('文章不存在或尚未公开');
     }
     const rows = await this.db
-      .select({ id: article.id })
+      .select({
+        id: article.id,
+        title: article.title,
+        authorId: article.authorId,
+      })
       .from(article)
       .innerJoin(subjournal, eq(article.subjournalId, subjournal.id))
       .innerJoin(appUser, eq(article.authorId, appUser.id))
@@ -50,9 +56,11 @@ export class ArticleInteractionsService {
         ),
       )
       .limit(1);
-    if (!rows[0]) {
+    const found = rows[0];
+    if (!found) {
       throw new NotFoundException('文章不存在或尚未公开');
     }
+    return found;
   }
 
   private async countLikes(articleId: string): Promise<number> {
@@ -64,13 +72,22 @@ export class ArticleInteractionsService {
   }
 
   async like(user: AppUserContext, articleId: string): Promise<LikeResponse> {
-    await this.assertArticlePublic(articleId);
-    await this.db
+    const art = await this.assertArticlePublic(articleId);
+    const inserted = await this.db
       .insert(articleLike)
       .values({ articleId, userId: user.id })
       .onConflictDoNothing({
         target: [articleLike.articleId, articleLike.userId],
+      })
+      .returning({ id: articleLike.id });
+    if (inserted[0]) {
+      await this.notificationsService.notifyArticleLiked({
+        authorId: art.authorId,
+        likerId: user.id,
+        articleId: art.id,
+        articleTitle: art.title,
       });
+    }
     return { liked: true, likeCount: await this.countLikes(articleId) };
   }
 
@@ -131,10 +148,11 @@ export class ArticleInteractionsService {
   ): Promise<ArticleComment> {
     const text = content.trim();
     if (!text) throw new BadRequestException('评论内容不能为空');
-    await this.assertArticlePublic(articleId);
+    const art = await this.assertArticlePublic(articleId);
 
     // 子评论：只保留两级，回复子评论时归到同一个一级评论下
     let rootId: string | null = null;
+    let parentAuthorId: string | null = null;
     const rawParent = parentId?.trim();
     if (rawParent) {
       if (!UUID_RE.test(rawParent)) {
@@ -145,6 +163,7 @@ export class ArticleInteractionsService {
           id: articleComment.id,
           articleId: articleComment.articleId,
           parentId: articleComment.parentId,
+          userId: articleComment.userId,
         })
         .from(articleComment)
         .where(eq(articleComment.id, rawParent))
@@ -154,6 +173,7 @@ export class ArticleInteractionsService {
         throw new BadRequestException('回复的评论不存在或已被删除');
       }
       rootId = parent.parentId ?? parent.id;
+      parentAuthorId = parent.userId;
     }
 
     const rows = await this.db
@@ -176,6 +196,15 @@ export class ArticleInteractionsService {
       });
     const created = rows[0];
     if (!created) throw new BadRequestException('评论失败，请稍后重试');
+    await this.notificationsService.notifyNewComment({
+      articleId: art.id,
+      articleTitle: art.title,
+      articleAuthorId: art.authorId,
+      commenterId: user.id,
+      commenterName: user.nickname,
+      content: text,
+      parentCommentAuthorId: parentAuthorId,
+    });
     return {
       id: created.id,
       articleId: created.articleId,

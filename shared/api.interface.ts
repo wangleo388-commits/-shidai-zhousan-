@@ -1088,3 +1088,70 @@ export interface BoostAllArticlesResponse {
   addedLikes: number;
   ranAt: string;
 }
+
+export type NotificationType = 'like' | 'comment' | 'official' | 'direct';
+
+export const NOTIFICATION_TYPES: NotificationType[] = [
+  'like',
+  'comment',
+  'official',
+  'direct',
+];
+
+export interface UserNotificationItem {
+  id: string;
+  type: NotificationType;
+  title: string;
+  content: string;
+  articleId: string | null;
+  isRead: boolean;
+  createdAt: string;
+}
+
+export interface NotificationListResponse {
+  items: UserNotificationItem[];
+  total: number;
+  page: number;
+  pageSize: number;
+  unreadCount: number;
+}
+
+export interface UnreadNotificationCountResponse {
+  count: number;
+}
+
+export interface MarkNotificationsReadRequest {
+  ids: string[];
+}
+
+export interface AdminSendNotificationRequest {
+  broadcast?: boolean;
+  recipientId?: string;
+  username?: string;
+  title: string;
+  content: string;
+}
+
+export interface AdminSendNotificationResponse {
+  sent: number;
+}
+
+export interface AdminNotificationRecipient {
+  id: string;
+  username: string;
+  nickname: string;
+  accountType: string;
+}
+
+export interface AdminRecentPushItem {
+  type: NotificationType;
+  title: string;
+  content: string;
+  recipientCount: number;
+  sentAt: string;
+}
+
+export interface AdminRecentPushListResponse {
+  items: AdminRecentPushItem[];
+}
+

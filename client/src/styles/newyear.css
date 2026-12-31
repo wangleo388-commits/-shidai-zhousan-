@@ -832,3 +832,9 @@
     transform: none !important;
   }
 }
+
+[data-theme='newyear'] a.ny-bell-link {
+  background: linear-gradient(135deg, #fffaf0 0%, #f6e4c6 100%);
+  border: 1px solid rgba(184, 134, 47, 0.58);
+  color: #8f1722;
+}

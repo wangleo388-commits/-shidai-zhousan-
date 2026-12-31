@@ -4,6 +4,7 @@ export * as articlesApi from './articles';
 export * as journalApi from './journal';
 export * as authApi from './auth';
 export * as leaderboardApi from './leaderboard';
+export * as notificationsApi from './notifications';
 export * as penNamesApi from './pen-names';
 export * as settingsApi from './settings';
 export * as subjournalsApi from './subjournals';

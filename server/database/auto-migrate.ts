@@ -159,6 +159,28 @@ export async function runAutoMigrate(
       )
     `;
 
+    // 站内消息通知（点赞通知不含点赞人、评论通知、官方推送与私信）
+    await sql`
+      create table if not exists notification (
+        id uuid primary key default gen_random_uuid(),
+        user_id uuid not null references app_user(id) on delete cascade,
+        type varchar(20) not null,
+        title varchar(200) not null,
+        content text not null default '',
+        article_id uuid references article(id) on delete set null,
+        is_read boolean not null default false,
+        _created_at timestamptz(3) not null default current_timestamp
+      )
+    `;
+    await sql`
+      create index if not exists idx_notification_user_created
+      on notification(user_id, _created_at)
+    `;
+    await sql`
+      create index if not exists idx_notification_user_unread
+      on notification(user_id, is_read)
+    `;
+
     const [{ count }] = await sql`
       select count(*)::int as count from app_user
     `;

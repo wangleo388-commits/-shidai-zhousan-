@@ -1,8 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Bell } from 'lucide-react';
 import { THEMES, hasAdminAccess } from '@shared/api.interface';
 import { ContactPanel } from '@client/src/components/ContactPanel';
+import {
+  NotificationBell,
+  NotificationUnreadBadge,
+  NotificationUnreadDot,
+} from '@client/src/components/NotificationBell';
 import { ThemeToggle } from '@client/src/components/ThemeToggle';
 import { ChristmasArt } from '@client/src/components/christmas/ChristmasArt';
 import { NY_ART } from '@client/src/components/newyear/assets';
@@ -229,6 +234,7 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
               </div>
             ) : null}
 
+            <NotificationBell className="hidden sm:inline-flex" />
             <ThemeToggle className="hidden sm:inline-flex" />
             <ThemeToggle compact className="sm:hidden" />
 
@@ -257,8 +263,9 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
               aria-label={menuOpen ? '关闭菜单' : '打开菜单'}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              className="inline-flex size-10 shrink-0 items-center justify-center rounded-full text-black transition-colors hover:bg-black/5 min-[1080px]:hidden"
+              className="relative inline-flex size-10 shrink-0 items-center justify-center rounded-full text-black transition-colors hover:bg-black/5 min-[1080px]:hidden"
             >
+              <NotificationUnreadDot />
               {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
           </div>
@@ -371,6 +378,15 @@ export const SiteHeader = ({ variant = 'page' }: SiteHeaderProps) => {
               </div>
               {user ? (
                 <>
+                  <Link
+                    to="/notifications"
+                    className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 font-medium text-[#8f1722] hover:bg-black/5"
+                  >
+                    <Bell className="size-5 shrink-0" />
+                    消息通知
+                    <span className="en-label ml-2">Messages</span>
+                    <NotificationUnreadBadge className="ml-auto" />
+                  </Link>
                   <Link
                     to="/mine"
                     className="inline-flex items-center gap-2 rounded-md px-2 py-1.5 text-[#6F6F6F] hover:bg-black/5 hover:text-black"
