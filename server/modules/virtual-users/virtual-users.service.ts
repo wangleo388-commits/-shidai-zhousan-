@@ -19,6 +19,7 @@ import {
   virtualArticlePlan,
 } from '@server/database/schema';
 import type {
+  BoostAllArticlesResponse,
   GenerateVirtualUsersResponse,
   RunVirtualSimulationResponse,
   UpdateVirtualUserSettingsRequest,
@@ -602,6 +603,97 @@ export class VirtualUsersService implements OnModuleInit, OnModuleDestroy {
       await this.writeSetting(LAST_RUN_KEY, ranAt.toISOString());
       return {
         seededArticles,
+        addedViews,
+        addedLikes,
+        ranAt: ranAt.toISOString(),
+      };
+    } finally {
+      this.running = false;
+    }
+  }
+
+  /** 一次性增量：给全部公开文章各 +5 赞 +10 浏览（仅超管手动触发） */
+  async boostAll(): Promise<BoostAllArticlesResponse> {
+    const ranAt = new Date();
+    const empty: BoostAllArticlesResponse = {
+      boostedArticles: 0,
+      addedViews: 0,
+      addedLikes: 0,
+      ranAt: ranAt.toISOString(),
+    };
+    if (this.running) return empty;
+
+    const userIds = await this.listVirtualUserIds();
+    if (userIds.length === 0) return empty;
+
+    const VIEWS_PER_ARTICLE = 10;
+    const LIKES_PER_ARTICLE = 5;
+
+    this.running = true;
+    let boostedArticles = 0;
+    let addedViews = 0;
+    let addedLikes = 0;
+
+    try {
+      const rows = await this.db
+        .select({ id: article.id })
+        .from(article)
+        .innerJoin(subjournal, eq(article.subjournalId, subjournal.id))
+        .innerJoin(appUser, eq(article.authorId, appUser.id))
+        .where(this.publicArticleConditions())
+        .orderBy(asc(article.publishedAt));
+
+      for (const row of rows) {
+        const viewers = shuffle(userIds).slice(0, VIEWS_PER_ARTICLE);
+        if (viewers.length > 0) {
+          await this.db
+            .insert(articleView)
+            .values(
+              viewers.map((userId) => ({
+                articleId: row.id,
+                viewerKey: `vu:${userId}:${randomUUID().slice(0, 8)}`,
+              })),
+            )
+            .onConflictDoNothing({
+              target: [articleView.articleId, articleView.viewerKey],
+            });
+          addedViews += viewers.length;
+          await this.db.execute(sql`
+            update article
+            set view_count = view_count + ${viewers.length}
+            where id = ${row.id}
+          `);
+        }
+
+        const existingRows = await this.db
+          .select({ userId: articleLike.userId })
+          .from(articleLike)
+          .where(eq(articleLike.articleId, row.id));
+        const liked = new Set(existingRows.map((item) => item.userId));
+        const candidates = shuffle(userIds)
+          .filter((id) => !liked.has(id))
+          .slice(0, LIKES_PER_ARTICLE);
+        if (candidates.length > 0) {
+          const inserted = await this.db
+            .insert(articleLike)
+            .values(
+              candidates.map((userId) => ({
+                articleId: row.id,
+                userId,
+              })),
+            )
+            .onConflictDoNothing({
+              target: [articleLike.articleId, articleLike.userId],
+            })
+            .returning({ id: articleLike.id });
+          addedLikes += inserted.length;
+        }
+
+        boostedArticles += 1;
+      }
+
+      return {
+        boostedArticles,
         addedViews,
         addedLikes,
         ranAt: ranAt.toISOString(),

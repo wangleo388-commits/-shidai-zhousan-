@@ -1,4 +1,5 @@
 import type {
+  BoostAllArticlesResponse,
   GenerateVirtualUsersResponse,
   RunVirtualSimulationResponse,
   UpdateVirtualUserSettingsRequest,
@@ -34,6 +35,13 @@ export function adminUpdateVirtualUsersSettings(
 export function adminRunVirtualSimulation(): Promise<RunVirtualSimulationResponse> {
   return request<RunVirtualSimulationResponse>({
     url: '/api/admin/virtual-users/run',
+    method: 'POST',
+  });
+}
+
+export function adminBoostAllArticles(): Promise<BoostAllArticlesResponse> {
+  return request<BoostAllArticlesResponse>({
+    url: '/api/admin/virtual-users/boost',
     method: 'POST',
   });
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { RefreshCw, Sparkles, Users, Play, Trash2 } from 'lucide-react';
+import { RefreshCw, Sparkles, Users, Play, Trash2, Heart } from 'lucide-react';
 import { toast } from 'sonner';
 import { virtualUsersApi } from '@client/src/api';
 import { Button } from '@client/src/components/ui/button';
@@ -61,6 +61,20 @@ export const VirtualUsersPanel = () => {
     },
     onError: (mutationError: unknown) => {
       toast.error(getApiErrorMessage(mutationError, '模拟执行失败，请稍后重试'));
+    },
+  });
+
+  const boostMutation = useMutation({
+    mutationFn: virtualUsersApi.adminBoostAllArticles,
+    retry: false,
+    onSuccess: (result) => {
+      toast.success(
+        `已为 ${result.boostedArticles} 篇文章各 +${result.addedLikes} 赞、+${result.addedViews} 浏览`,
+      );
+      invalidate();
+    },
+    onError: (mutationError: unknown) => {
+      toast.error(getApiErrorMessage(mutationError, '批量点赞失败，请稍后重试'));
     },
   });
 
@@ -271,6 +285,24 @@ export const VirtualUsersPanel = () => {
             <Trash2 className="size-3.5" />
             {clearMutation.isPending ? '清理中…' : '清空模拟数据'}
           </Button>
+        </div>
+
+        <div className="mt-6 rounded-xl border border-black/10 bg-black/[0.02] px-5 py-4">
+          <p className="text-sm font-medium text-black">一键批量点赞</p>
+          <p className="mt-1 text-xs leading-relaxed text-[#6F6F6F]">
+            点击一次即为全部公开文章各增加 5 个点赞与 10 次浏览，用于手动补充互动数据。
+          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <Button
+              type="button"
+              onClick={() => boostMutation.mutate()}
+              disabled={boostMutation.isPending}
+              className="rounded-full bg-black px-5 py-2 text-sm text-white"
+            >
+              <Heart className="size-3.5" />
+              {boostMutation.isPending ? '点赞中…' : '全文章 +5 赞 +10 浏览'}
+            </Button>
+          </div>
         </div>
       </section>
 

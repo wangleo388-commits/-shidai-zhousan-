@@ -1082,3 +1082,9 @@ export interface RunVirtualSimulationResponse {
   ranAt: string;
 }
 
+export interface BoostAllArticlesResponse {
+  boostedArticles: number;
+  addedViews: number;
+  addedLikes: number;
+  ranAt: string;
+}

@@ -37,6 +37,11 @@ export class VirtualUsersController {
     return this.virtualUsersService.run(true);
   }
 
+  @Post('boost')
+  boostAll() {
+    return this.virtualUsersService.boostAll();
+  }
+
   @Delete('data')
   clearData() {
     return this.virtualUsersService.clearData();
