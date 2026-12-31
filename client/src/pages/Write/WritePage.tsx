@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   Link,
   Navigate,
@@ -12,7 +12,17 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, useWatch, type SubmitHandler } from 'react-hook-form';
 import { z } from 'zod';
 import { toast } from 'sonner';
-import { ArrowLeft, RefreshCw } from 'lucide-react';
+import {
+  ArrowLeft,
+  Bold,
+  Heading2,
+  Italic,
+  Link2,
+  List,
+  ListOrdered,
+  Quote,
+  RefreshCw,
+} from 'lucide-react';
 import type {
   CreateArticleRequest,
   PenNameItem,
@@ -96,6 +106,26 @@ const WriteSkeleton = () => (
   </div>
 );
 
+const EditorToolButton = ({
+  label,
+  onClick,
+  children,
+}: {
+  label: string;
+  onClick: () => void;
+  children: ReactNode;
+}) => (
+  <button
+    type="button"
+    onClick={onClick}
+    aria-label={label}
+    title={label}
+    className="inline-flex size-8 items-center justify-center rounded-md text-[#6F6F6F] transition-colors hover:bg-black/5 hover:text-black"
+  >
+    {children}
+  </button>
+);
+
 const WritePage = () => {
   const { id = '' } = useParams<{ id: string }>();
   const editMode = Boolean(id);
@@ -112,6 +142,72 @@ const WritePage = () => {
     resolver: zodResolver(writeSchema),
     defaultValues: EMPTY_VALUES,
   });
+
+  const contentTextareaRef = useRef<HTMLTextAreaElement | null>(null);
+
+  const [editorFont, setEditorFont] = useState<'small' | 'medium' | 'large'>(
+    () => {
+      if (typeof window === 'undefined') return 'medium';
+      const saved = window.localStorage.getItem('shidai_zhousan_editor_font');
+      return saved === 'small' || saved === 'large' ? saved : 'medium';
+    },
+  );
+
+  const changeEditorFont = (size: 'small' | 'medium' | 'large') => {
+    setEditorFont(size);
+    try {
+      window.localStorage.setItem('shidai_zhousan_editor_font', size);
+    } catch {
+      // 忽略 localStorage 不可用的情况
+    }
+  };
+
+  const getContentText = (): string => form.getValues('content') ?? '';
+
+  const commitContent = (next: string, selStart: number, selEnd: number) => {
+    form.setValue('content', next, {
+      shouldDirty: true,
+      shouldValidate: true,
+      shouldTouch: true,
+    });
+    requestAnimationFrame(() => {
+      const el = contentTextareaRef.current;
+      if (!el) return;
+      el.focus();
+      el.setSelectionRange(selStart, selEnd);
+    });
+  };
+
+  const wrapSelection = (before: string, after: string, placeholder: string) => {
+    const el = contentTextareaRef.current;
+    const current = getContentText();
+    const start = el?.selectionStart ?? current.length;
+    const end = el?.selectionEnd ?? current.length;
+    const selected = current.slice(start, end) || placeholder;
+    const next =
+      current.slice(0, start) + before + selected + after + current.slice(end);
+    const selStart = start + before.length;
+    commitContent(next, selStart, selStart + selected.length);
+  };
+
+  const prefixSelectionLines = (prefix: string) => {
+    const el = contentTextareaRef.current;
+    const current = getContentText();
+    const start = el?.selectionStart ?? 0;
+    const end = el?.selectionEnd ?? start;
+    const lineStart = current.lastIndexOf('\n', start - 1) + 1;
+    const lineEndIdx = current.indexOf('\n', end);
+    const lineEnd = lineEndIdx === -1 ? current.length : lineEndIdx;
+    const block = current.slice(lineStart, lineEnd);
+    const lines = block.split('\n');
+    const allPrefixed = lines.every((line) => line.startsWith(prefix));
+    const nextBlock = allPrefixed
+      ? lines.map((line) => line.slice(prefix.length)).join('\n')
+      : lines.map((line) => prefix + line).join('\n');
+    const next =
+      current.slice(0, lineStart) + nextBlock + current.slice(lineEnd);
+    commitContent(next, lineStart, lineStart + nextBlock.length);
+  };
 
   const isCreator = user?.accountType === 'creator';
 
@@ -732,9 +828,88 @@ const WritePage = () => {
                   </div>
                 </div>
                 <div className={mode === 'edit' ? '' : 'hidden'}>
+                  <div className="mb-2 flex flex-wrap items-center gap-1 rounded-lg border border-black/10 bg-white p-1.5">
+                    <div className="mr-1 inline-flex items-center gap-0.5 rounded-full border border-black/10 bg-black/[0.02] px-1 py-0.5">
+                      <span className="pl-1.5 text-xs text-[#6F6F6F]">字号</span>
+                      {(['small', 'medium', 'large'] as const).map((size) => (
+                        <button
+                          key={size}
+                          type="button"
+                          aria-pressed={editorFont === size}
+                          onClick={() => changeEditorFont(size)}
+                          className={cn(
+                            'rounded-full px-2 py-0.5 text-xs transition-colors',
+                            editorFont === size
+                              ? 'bg-black text-white'
+                              : 'text-[#6F6F6F] hover:text-black',
+                          )}
+                        >
+                          {size === 'small'
+                            ? '小'
+                            : size === 'medium'
+                              ? '中'
+                              : '大'}
+                        </button>
+                      ))}
+                    </div>
+                    <span
+                      className="mx-0.5 hidden h-5 w-px bg-black/10 sm:inline-block"
+                      aria-hidden="true"
+                    />
+                    <EditorToolButton
+                      label="粗体"
+                      onClick={() => wrapSelection('**', '**', '粗体文字')}
+                    >
+                      <Bold className="size-3.5" />
+                    </EditorToolButton>
+                    <EditorToolButton
+                      label="斜体"
+                      onClick={() => wrapSelection('*', '*', '斜体文字')}
+                    >
+                      <Italic className="size-3.5" />
+                    </EditorToolButton>
+                    <EditorToolButton
+                      label="二级标题"
+                      onClick={() => prefixSelectionLines('## ')}
+                    >
+                      <Heading2 className="size-3.5" />
+                    </EditorToolButton>
+                    <EditorToolButton
+                      label="引用"
+                      onClick={() => prefixSelectionLines('> ')}
+                    >
+                      <Quote className="size-3.5" />
+                    </EditorToolButton>
+                    <EditorToolButton
+                      label="无序列表"
+                      onClick={() => prefixSelectionLines('- ')}
+                    >
+                      <List className="size-3.5" />
+                    </EditorToolButton>
+                    <EditorToolButton
+                      label="有序列表"
+                      onClick={() => prefixSelectionLines('1. ')}
+                    >
+                      <ListOrdered className="size-3.5" />
+                    </EditorToolButton>
+                    <EditorToolButton
+                      label="链接"
+                      onClick={() => wrapSelection('[', '](https://)', '链接文字')}
+                    >
+                      <Link2 className="size-3.5" />
+                    </EditorToolButton>
+                  </div>
                   <FormControl>
                     <Textarea
-                      className="min-h-[360px] resize-y rounded-lg border-black/15 bg-white font-sans text-base leading-relaxed"
+                      ref={contentTextareaRef}
+                      className={cn(
+                        'min-h-[360px] resize-y rounded-lg border-black/15 bg-white font-sans leading-relaxed',
+                        editorFont === 'small'
+                          ? 'text-sm'
+                          : editorFont === 'large'
+                            ? 'text-lg'
+                            : 'text-base',
+                      )}
                       placeholder="在这里写下正文，支持 Markdown 语法…"
                       {...field}
                     />
