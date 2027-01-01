@@ -950,7 +950,7 @@ export const ActivitiesPanel = () => {
                             @{signup.username}
                           </span>
                           <span
-                            className={`rounded-full px-2 py-0.5 text-[11px] ${
+                            className={`rounded-full px-2 py-0.5 text-xs ${
                               signup.applyRole === 'admin'
                                 ? 'bg-[#b03a2e]/10 text-[#b03a2e]'
                                 : signup.applyRole === 'creator'
@@ -961,12 +961,12 @@ export const ActivitiesPanel = () => {
                             {ACTIVITY_APPLY_ROLE_LABELS[signup.applyRole]}
                           </span>
                           {signup.userStatus !== 'approved' ? (
-                            <span className="rounded-full bg-amber-500/10 px-2 py-0.5 text-[11px] text-amber-700">
+                            <span className="rounded-full bg-amber-500/10 px-2 py-0.5 text-xs text-amber-700">
                               账号{signup.userStatus === 'pending' ? '待审核' : signup.userStatus}
                             </span>
                           ) : null}
                           {signup.userRole === 'admin' ? (
-                            <span className="rounded-full bg-black/10 px-2 py-0.5 text-[11px] text-black">
+                            <span className="rounded-full bg-black/10 px-2 py-0.5 text-xs text-black">
                               管理员
                             </span>
                           ) : null}
@@ -976,7 +976,7 @@ export const ActivitiesPanel = () => {
                             {signup.note}
                           </p>
                         ) : null}
-                        <p className="tnum mt-1 text-[11px] text-[#9a9084]">
+                        <p className="tnum mt-1 text-xs text-[#9a9084]">
                           {formatDateTime(signup.createdAt)}
                         </p>
                       </div>

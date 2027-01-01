@@ -229,9 +229,6 @@ const RegisterPage = () => {
       <p className="eyebrow">{resubmitMode ? 'Resubmit' : 'Join us'}</p>
       <h1 className="font-display mt-3 text-4xl font-normal tracking-tight sm:text-5xl">
         {resubmitMode ? '重新提交注册' : '注册账号'}
-        <span className="ml-3 inline-block align-baseline text-[11px] font-medium uppercase tracking-[0.12em] text-[#6F6F6F] sm:text-xs">
-          {resubmitMode ? 'Resubmit' : 'Create account'}
-        </span>
       </h1>
       <p className="mt-4 text-sm leading-relaxed text-[#6F6F6F]">
         {resubmitMode

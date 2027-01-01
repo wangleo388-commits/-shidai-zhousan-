@@ -169,13 +169,7 @@ const AdminPage = () => {
         <p className="eyebrow">{isSuperAdmin ? 'Admin · Console' : 'Review Desk'}</p>
         <h1 className="font-display mt-3 text-4xl font-normal tracking-tight sm:text-5xl">
           {isSuperAdmin ? '管理员控制台' : '审核工作台'}
-          <span className="ml-3 inline-block align-baseline text-[11px] font-medium uppercase tracking-[0.12em] text-[#6F6F6F] sm:text-xs">
-            {isSuperAdmin ? 'Admin Console' : 'Review Desk'}
-          </span>
         </h1>
-        <p className="font-display mt-3 text-base italic text-[#6F6F6F]">
-          Editorial & moderation workspace
-        </p>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#6F6F6F]">
           {isSuperAdmin
             ? '审核注册与投稿、管理子刊、评论、用户、权限、审计记录、邀请码、公告、活动与站点设置。'

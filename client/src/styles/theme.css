@@ -55,7 +55,7 @@
 
 .eyebrow {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.2;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -65,7 +65,7 @@
 
 .en-label {
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.1;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -75,7 +75,7 @@
 
 .en-label-inline {
   font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.1;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -1298,7 +1298,7 @@ button:hover > .christmas-art {
 .reprint-stamp-kicker {
   position: relative;
   z-index: 1;
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   white-space: nowrap;
@@ -1324,7 +1324,7 @@ button:hover > .christmas-art {
 }
 
 .reprint-stamp-lg .reprint-stamp-kicker {
-  font-size: 0.66rem;
+  font-size: 0.75rem;
 }
 
 .reprint-stamp-lg strong {
@@ -1349,7 +1349,7 @@ button:hover > .christmas-art {
 
 .journal-number-seal span {
   font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
 }
@@ -1387,4 +1387,3 @@ button:hover > .christmas-art {
     font-size: 1.4rem;
   }
 }
-

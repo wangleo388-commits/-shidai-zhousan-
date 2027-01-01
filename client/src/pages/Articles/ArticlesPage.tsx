@@ -116,7 +116,6 @@ const ArticlesPage = () => {
       <PageHeader
         kicker="Articles"
         title="文章"
-        titleEn="All stories"
         description={
           isLoading || isError ? (
             '按发布时间排序'

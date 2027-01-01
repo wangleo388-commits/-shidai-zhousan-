@@ -146,9 +146,9 @@ export const ThemeToggle = ({
                 : 'border border-black/10 bg-white/95 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.25)]',
           )}
         >
-          <div className="flex items-center justify-between px-3 pb-1.5 pt-1.5 text-[11px] font-medium tracking-wide text-black/45">
+          <div className="flex items-center justify-between px-3 pb-1.5 pt-1.5 text-xs font-medium tracking-wide text-black/45">
             <span>选择主题</span>
-            <span className="en-label text-[10px] uppercase tracking-widest">Theme</span>
+            <span className="en-label text-xs uppercase tracking-widest">Theme</span>
           </div>
 
           <div className="space-y-1">
@@ -215,12 +215,12 @@ export const ThemeToggle = ({
                     <span className="flex items-center gap-1.5 text-[13px] font-semibold leading-tight text-black/90">
                       <span>{THEME_LABELS[item]}</span>
                       {meta.badge ? (
-                        <span className="rounded-full bg-gradient-to-r from-[#b3121b] to-[#0f5132] px-1.5 py-0.5 text-[10px] font-medium leading-none text-white">
+                        <span className="rounded-full bg-gradient-to-r from-[#b3121b] to-[#0f5132] px-1.5 py-0.5 text-xs font-medium leading-none text-white">
                           {meta.badge}
                         </span>
                       ) : null}
                     </span>
-                    <span className="mt-1 block text-[11px] leading-snug text-black/50">
+                    <span className="mt-1 block text-xs leading-snug text-black/50">
                       {meta.subtitle}
                     </span>
                   </span>

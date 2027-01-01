@@ -373,7 +373,6 @@ const PollsPage = () => {
       <PageHeader
         kicker="Polls"
         title="投票"
-        titleEn="Vote"
         description="编辑部发起的投票都在这里；登录后可以投票，也可以申请发起自己的投票。"
       />
 

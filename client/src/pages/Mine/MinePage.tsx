@@ -112,7 +112,6 @@ const MinePage = () => {
       <PageHeader
         kicker="My stories"
         title="我的文章"
-        titleEn="My stories"
         description={`${user.nickname} 发布的文章，含待审核与已驳回稿件。`}
         actions={
           <>

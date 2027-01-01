@@ -3,7 +3,7 @@
 全栈应用：独立注册登录（需邀请码、管理员审核）；浏览账户 / 创作账户（创作账户需联系邮箱）；每个创作账户最多 3 个笔名；用户可申请创建子刊（管理员审核）、投稿文章（选子刊 + 笔名 + 栏目 + Markdown 正文 + 可选封面链接，管理员审核）；公开文章可点赞、评论、计浏览量（会话/IP 去重）；积分制创作榜（总榜/周榜）；活动与活动积分；站点设置（站名、介绍、关于、公告、积分权重）；超级管理员控制台 `/admin`；超级管理员可为普通用户分配有限管理员审核权限（注册审核 / 文章审核 / 子刊申请审核 / 评论审核与删除，可分别勾选与收回），并提供权限总览与审计记录。当前无任何示例内容，数据从空白起步，空列表给体面空状态。业务账号用独立 JWT（`X-App-Auth-Token`），不依赖平台登录。
 
 ## 角色与状态
-- 角色 `role`：`user`（普通用户）/ `admin`（超级管理员，种子账号 `admin` / `Shidai2026@`）。
+- 角色 `role`：`user`（普通用户）/ `admin`（超级管理员，种子账号 `admin`，初始密码请向站点管理员线下获取，不在仓库中明文记录）。
 - 有限管理员：普通用户可被超管授予 `admin_permission` 中的一项或多项权限（`registration_review` / `article_review` / `subjournal_review` / `comment_moderation`）；`user.role` 仍为 `user`，不改超级管理员角色。权限变更即时生效：`AppAuthGuard` 每次请求从数据库读取 `admin_permissions`，收回后旧 token 立即 403；前端 `useAuth().user.adminPermissions` 控制导航后台入口与后台标签页；有限管理员不能访问用户封禁/重置密码/登录记录/邀请码/公告/活动/站点设置/权限分配/审计接口，也不能再授权他人。
 - 账户类型 `accountType`：`browse`（浏览账户，不能投稿、无笔名）/ `creator`（创作账户，需联系邮箱）。
 - 用户状态 `status`：`pending`（待审核，不能登录）/ `approved` / `rejected`（可凭原密码重新提交注册）/ `banned`（封禁，不能登录，文章不再公开）。
@@ -31,7 +31,7 @@
 - `client/src/components/ThemeToggle.tsx`（导航栏主题切换按钮）、`SnowLayer.tsx`（冬季飘雪 canvas，`pointer-events-none`、`z-30`，首页/内页/阅读页/后台按路径降密度，`prefers-reduced-motion` 时只画静态一帧）。
 - `client/src/lib/api-error.ts`：`getApiErrorMessage(error, fallback)` 统一读取后端 `{error:{message}}`。
 - `client/src/lib/format.ts`：`formatArticleDate / formatShortDate / formatDateTime`。
-- `client/src/components/`：`SiteHeader`（导航 首页/子刊/榜单/关于/联系 + 开始投稿 CTA + 已登录个人入口 + 移动端菜单）、`ContactPanel`（示例性质联系面板）、`SiteFooter`（中文站名 + 学生文学刊物 + 英文小字 + Template by motionsites.co）、`PageHeader`（kicker/title/description/actions 统一页头）、`articles/ArticleRow`（支持 `showStatus`）、`articles/ArticleListSkeleton`（含 `ArticleDetailSkeleton`）、`home/HomeStageVideo`。
+- `client/src/components/`：`SiteHeader`（导航 首页/子刊/榜单/关于/联系 + 开始投稿 CTA + 已登录个人入口 + 移动端菜单）、`ContactPanel`（示例性质联系面板）、`SiteFooter`（中文站名 + 学生文学刊物 + 致谢）、`PageHeader`（kicker/title/description/actions 统一页头，不渲染英文副标题）、`articles/ArticleRow`（支持 `showStatus`）、`articles/ArticleListSkeleton`（含 `ArticleDetailSkeleton`）、`home/HomeStageVideo`。
 - 路由（`client/src/app.tsx`）：`/`、`/articles`、`/articles/:id`、`/subjournals`、`/subjournals/:id`、`/leaderboard`、`/activities`、`/about`、`/users/:id`、`/login`、`/register`、`/write`、`/write/:id`、`/mine`、`/pen-names`、`/account`、`/admin`、`*`。除首页外全部懒加载，每个页面目录 `index.ts` 转发 default export。
 - 数据用 `@tanstack/react-query`；写操作 `useMutation` 必须 `retry: false`；异步区块 loading 用同构 `Skeleton`；错误用 `getApiErrorMessage` + 重试按钮；空列表给体面空状态。
 
@@ -44,8 +44,8 @@
 - 主题持久化：未登录写 `localStorage`；登录后使用账号 `app_user.theme`（登录/刷新时同步，切换时 `PATCH /api/auth/theme`）。`prefers-reduced-motion: reduce` 下不跑飘雪动画，只绘制静态雪花帧（或主题仍生效），焦点样式保持清晰。
 
 ### 视觉方向：黑白编辑排版（中英双语）
-- 字体：英文标题、刊名、引言用 Instrument Serif（regular + italic，自托管 WOFF2）；英文正文、导航、按钮、表单、数字用 Inter（400/500）。全站中文主字体为马善政毛笔楷书（Ma Shan Zheng，SIL OFL 1.1），自托管 92 个 unicode-range WOFF2 分片于 `client/src/assets/fonts/ma-shan-zheng/`，由 `client/src/styles/xingkai-font.css` 按需加载，`font-display: swap` 不阻塞首屏；回退链 `'STXingkai', 'Xingkai SC', 'Xingkai', '行楷', 'KaiTi', 'Kaiti SC', 'STKaiti', 'KaiTi_GB2312'` 保证手机端不落回默认黑体。仅 400 单字重，全局 `font-synthesis: none` 禁止字重/斜体合成；层级靠字号、字距、颜色与留白。文章正文 `.article-prose` 18px、行高 2、段间距 1.4em；后台 `.admin-shell` 的 `text-xs` 最小 13px。
-- 双语排版：全站统一中文主标签 + 小号大写英文辅助标签（导航首页 Home / 子刊 Journals / 榜单 Rankings / 关于 About / 联系 Contact；窄屏隐藏英文）。首页封面除主标语外均为中英双语：刊头「时代周三」+ `STUDENT JOURNAL`，导航、主题切换、移动菜单、主按钮「开始投稿 / Start writing」、页脚致谢均为中文为主 + 英文小字辅助；只有主标语保持纯英文。各区块统一「英文大写小标签 `.eyebrow`（11px、字距 0.12em、灰色）+ 中文标题」；按钮、空态、页脚、表单标签、后台标题与文章/榜单/个人主页元信息用 `.en-label` / `.en-label-inline` 适度补充英文，窄屏隐藏辅助英文，中文主信息保持完整。
+- 字体：英文标题、刊名、引言用 Instrument Serif（regular + italic，自托管 WOFF2）；英文正文、导航、按钮、表单、数字用 Inter（400/500）。中文标题、刊头使用马善政毛笔楷书（Ma Shan Zheng，SIL OFL 1.1），保留书法体；92 个 unicode-range WOFF2 分片自托管于 `client/src/assets/fonts/ma-shan-zheng/`，由 `client/src/styles/xingkai-font.css` 按需加载，`font-display: swap` 不阻塞首屏；回退链 `'STXingkai', 'Xingkai SC', 'Xingkai', '行楷', 'KaiTi', 'Kaiti SC', 'STKaiti', 'KaiTi_GB2312'`。界面/导航/表单/元信息中的中文使用系统无衬线（`--font-sans`：Noto Sans SC / Source Han Sans SC / PingFang SC / Microsoft YaHei / sans-serif），不再使用书法体；文章正文 `.article-prose` 使用 `--font-body`（'Inter', 'Noto Serif SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'Source Han Serif CN', '思源宋体', 'Songti SC', 'STSong', 'SimSun', serif 回退链），18px、行高 1.95、移动端行高 1.9、段间距 1.4em。全站最小字号 12px（后台 `.admin-shell` 的 `text-xs` 13px）。所有 `h1–h4` 与 `.font-display` 加 `text-wrap: balance`；移动端 `h1.font-display` 字号 `clamp(1.75rem, 8vw, 2rem)`、`h2.font-display.text-3xl` 26px，`.editorial-page` 两侧留白收紧到 0.75rem，避免标题孤字。
+- 双语排版：英文辅助标签只保留在栏目标题上方的 `.eyebrow` 装饰（如 `ARTICLES`，12px、字距 0.12em、灰色）+ 中文标题；导航、按钮、表单、空态、页脚、后台标题与文章/榜单/个人主页元信息全部纯中文，`.en-label` / `.en-label-inline` 全局 `display: none`，不再输出英文小字。仅保留英文主标语与 `ny-hero-quote` 作为主视觉文案；封面顶部标签、刊头英文小字与 About 英文副标题均改为中文。
 - 配色：背景 `#FFFFFF`；标题/刊头/按钮/正文 `#000000`（`text-foreground` / `text-black`）；描述与菜单项 `#6F6F6F`（`text-[#6F6F6F]` / `text-muted-foreground`）；按钮文字 `#FFFFFF`；分割线 `border-black/10`。禁止彩色底块、卡片堆砌、重阴影、圆角胶囊彩底标签；子刊主题色只用于 8px 小圆点或细线。
 - 页面容器 `mx-auto max-w-5xl px-6 py-12 sm:px-8 sm:py-16`（详情阅读 `max-w-3xl` 内文 `max-w-[720px]`）；列表行 `border-b border-black/10 py-6/7 hover:bg-black/[0.02]` + `font-display text-2xl sm:text-3xl` 标题 + 灰色元信息。
 - 主按钮：`rounded-full bg-black px-6 py-2.5 text-sm text-white transition-transform hover:scale-[1.03]`；Hero 主 CTA `px-14 py-5 text-base`。次按钮：文字链接或细边框 `rounded-full border border-black/15`。输入框/弹窗 `rounded-lg`，无阴影。
@@ -58,10 +58,10 @@
 - 首屏背景：`CampusHeroBackdrop` 读取 `settings.backgroundImages`（后台启用的上传图，按 sortOrder），没有启用图时回退三张本地校园图（`client/src/assets/campus/campus-1/2/3.webp`）；每张 8s 切换、1.8s 交叉淡入淡出、首尾循环，Ken Burns 26-28s 位移缩放，默认主题 `saturate(0.48) contrast(0.84) brightness(1.07)`，冬季主题叠加冷调滤镜 `hue-rotate(8deg)`；渐变兜底与失败占位不阻塞首屏。上覆顶部 / 底部渐变遮罩与居中径向柔光。
 - 后台「站点设置 → 首屏背景图」`BackgroundImagesPanel`：`dataloom.storage.uploadFile` 真上传 JPG/PNG/WebP（单张 ≤5MB，多选、串行队列 200ms 间隔），逐张写记录；支持缩略图、拖拽/上下按钮排序、启用停用、单张删除与恢复默认（同时清理存储文件），上传中显示进度，格式/大小/存储错误明确提示。
 - Hero 容器 `relative flex min-h-screen w-full flex-col overflow-x-clip bg-background`；主内容 `relative z-40` 居中，`min-h-[calc(100svh-84px)]`，矮屏自然撑开不裁切；图片层 `absolute inset-x-0 top-0 h-[100svh] z-0`。
-- 导航 `SiteHeader` 吸顶 `sticky top-0 z-[45]`：页首透明（内页为 `--background`），滚动超过 16px 后切半透明毛玻璃并显示细底边；左刊头 `font-display text-3xl tracking-tight`（中文站名来自设置）+ 小号大写英文辅助标签（首页 `STUDENT JOURNAL`，内页 `WEEKLY`）；首页与内页导航均为中文主标签 + 英文小字辅助，主题切换、移动菜单、开始投稿按钮均为中文为主 + 英文小字；联系弹层中文主文案 + 英文小字；页脚中文为主 + 英文小字。
-- Hero 居中：仅保留唯一主文案 `Let every voice be heard, for free expression is the heart of freedom.`（Instrument Serif italic、normal、行高 1.04、字距 -0.018em；桌面三行 `Let every voice / be heard, for free expression / is the heart of freedom.`，窄屏三行 `Let every voice be heard, / for free expression / is the heart of freedom.`；桌面 `clamp(72px,6.4vw,96px)`，移动 `clamp(32px,8.6vw,44px)`；整句 #000，#6F6F6F 强调 `free expression` 与 `freedom.`）。词级错峰 0.8s ease-out 上浮、行间隔 120ms；无中文标题/眉题/描述/副标题。句子下方仅保留主按钮「开始投稿 / Start writing」（`mt-14 sm:mt-16 md:mt-20`），无额外说明段落。
+- 导航 `SiteHeader` 吸顶 `sticky top-0 z-[45]`：页首透明（内页为 `--background`），滚动超过 16px 后切半透明毛玻璃并显示细底边；左刊头 `font-display text-3xl tracking-tight`（中文站名来自设置），不再显示 `STUDENT JOURNAL` / `WEEKLY` 英文小字；首页与内页导航、主题切换、移动菜单、开始投稿按钮、联系弹层与页脚均纯中文。
+- Hero 居中：主标语上方保留中文眉题「厦门第一中学 · 学生文学刊物」（12px）；主文案 `Let every voice be heard, for free expression is the heart of freedom.`（Instrument Serif italic、normal、行高 1.04、字距 -0.018em；桌面三行 `Let every voice / be heard, for free expression / is the heart of freedom.`，窄屏三行 `Let every voice be heard, / for free expression / is the heart of freedom.`；桌面 `clamp(72px,6.4vw,96px)`，移动 `clamp(32px,8.6vw,44px)`；整句 #000，#6F6F6F 强调 `free expression` 与 `freedom.`）。词级错峰 0.8s ease-out 上浮、行间隔 120ms。句子下方仅保留主按钮「开始投稿」（`mt-14 sm:mt-16 md:mt-20`），不显示 `Start writing` 英文小字。
 - Hero 下方白底区块（`max-w-5xl`）：公告（active，置顶优先，无则不显示）、最新文章（5 篇，空态引导投稿）、子刊入口、榜单入口（前 5，积分滚动计数）、活动入口（进行中，链到 `/activities`）；文章 / 子刊 / 榜单 / 活动条目均用 `Reveal` 滚动错峰进场。
-- 页脚 `SiteFooter`：`{siteName} · 学生文学刊物 STUDENT JOURNAL · 模板致谢 Template by motionsites.co`，`py-5 text-xs text-black/60`，链接新窗口打开，不被固定层遮挡。
+- 页脚 `SiteFooter`：`{siteName} · 学生文学刊物 · 致谢 2027 届全体三班同学`，纯中文，`py-5 text-xs text-black/60`，不被固定层遮挡。
 
 ### 其余页面视觉
 - 列表/表单/详情均沿用黑白灰 + 大号衬线标题 + 宽松留白；阅读页正文 `.article-prose`；个人主页 `/users/:id` 展示昵称、邮箱、全部笔名及各自已通过文章、担任主编的子刊。

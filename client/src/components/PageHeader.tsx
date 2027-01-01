@@ -4,7 +4,6 @@ import { cn } from '@/lib/utils';
 interface PageHeaderProps {
   kicker?: string;
   title: string;
-  titleEn?: string;
   description?: ReactNode;
   actions?: ReactNode;
   className?: string;
@@ -13,7 +12,6 @@ interface PageHeaderProps {
 export const PageHeader = ({
   kicker,
   title,
-  titleEn,
   description,
   actions,
   className,
@@ -29,11 +27,6 @@ export const PageHeader = ({
         {kicker ? <p className="eyebrow">{kicker}</p> : null}
         <h1 className="font-display mt-3 text-4xl font-normal tracking-tight text-black sm:text-5xl">
           {title}
-          {titleEn ? (
-            <span className="ml-3 inline-block align-baseline text-[11px] font-medium uppercase tracking-[0.12em] text-[#6F6F6F] sm:text-xs">
-              {titleEn}
-            </span>
-          ) : null}
         </h1>
         {description ? (
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#6F6F6F]">

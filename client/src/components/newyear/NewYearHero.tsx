@@ -105,9 +105,9 @@ export const NewYearHero = ({
         </div>
 
         <div className="ny-cover-right relative z-20 order-1 flex flex-col items-center text-center lg:order-2 lg:items-start lg:text-left">
-          <p className="ny-cover-eyebrow animate-fade-rise inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[11px] font-medium tracking-[0.2em] sm:text-xs">
+          <p className="ny-cover-eyebrow animate-fade-rise inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium tracking-[0.2em] sm:text-xs">
             <img src={NY_ART.lanternRed} alt="" className="h-4 w-auto" aria-hidden="true" />
-            HAPPY NEW YEAR · 2027 元旦特辑
+            2027 元旦特辑
             <img src={NY_ART.lanternRed} alt="" className="h-4 w-auto" aria-hidden="true" />
           </p>
 
@@ -126,7 +126,7 @@ export const NewYearHero = ({
           <div className="mt-5 w-full sm:mt-7">
             <div className="mb-3 flex items-center justify-center gap-2 text-xs font-medium tracking-[0.2em] text-[#7b1b22] lg:justify-start">
               <span aria-hidden="true" className="h-px w-7 bg-[#b8862f]/60" />
-              新春快速导航 · Quick Access
+              新春快速导航
               <span aria-hidden="true" className="h-px w-7 bg-[#b8862f]/60" />
             </div>
 
@@ -154,9 +154,6 @@ export const NewYearHero = ({
                     <span className="flex flex-wrap items-baseline gap-x-2">
                       <span className="ny-quick-title font-display text-xl leading-tight sm:text-2xl">
                         {item.title}
-                      </span>
-                      <span className="hidden text-[9px] uppercase tracking-[0.12em] opacity-65 xl:inline">
-                        {item.en}
                       </span>
                     </span>
                     <span className="mt-1 hidden text-xs leading-snug text-[#75443e] sm:block">

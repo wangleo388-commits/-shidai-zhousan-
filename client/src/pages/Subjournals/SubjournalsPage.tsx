@@ -93,7 +93,6 @@ const SubjournalsPage = () => {
       <PageHeader
         kicker="Journals"
         title="子刊"
-        titleEn="Journals"
         description="同学们自己主理的小刊，每个子刊有自己的栏目与主编。"
         actions={applyAction}
       />

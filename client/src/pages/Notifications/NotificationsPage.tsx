@@ -124,9 +124,6 @@ const NotificationsPage = () => {
           <p className="eyebrow">Messages · Inbox</p>
           <h1 className="font-display mt-3 text-4xl font-normal tracking-tight sm:text-5xl">
             消息通知
-            <span className="ml-3 inline-block align-baseline text-[11px] font-medium uppercase tracking-[0.12em] text-[#6F6F6F] sm:text-xs">
-              Notifications
-            </span>
           </h1>
           <p className="mt-3 text-sm text-[#6F6F6F]">
             文章获赞（不公开点赞人）、收到的评论、官方消息推送都会汇总在这里。

@@ -195,7 +195,7 @@ export const ActivitySignupCard = ({ activity }: ActivitySignupCardProps) => {
         className="rounded-xl border-white/60 bg-white/55 text-sm backdrop-blur-sm"
       />
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[11px] text-[#9a9084]">{note.length}/500</span>
+        <span className="text-xs text-[#9a9084]">{note.length}/500</span>
         <div className="flex gap-2">
           <Button
             type="button"

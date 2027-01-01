@@ -70,7 +70,7 @@ const avatarVariants = cva('', {
 const avatarFallbackVariants = cva('leading-none text-foreground', {
   variants: {
     size: {
-      small: 'text-[10px]',
+      small: 'text-xs',
       medium: 'text-[12px]',
       large: 'text-[14px]',
     },

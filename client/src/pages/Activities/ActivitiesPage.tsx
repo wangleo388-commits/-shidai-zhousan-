@@ -19,7 +19,7 @@ const ActivityCard = ({ activity }: { activity: ActivityItem }) => {
     <article className="activity-card group flex flex-col rounded-3xl border border-white/55 bg-white/55 p-6 shadow-[0_18px_50px_-30px_rgba(60,40,20,0.45)] backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1 sm:p-8">
       <div className="flex flex-wrap items-center gap-3">
         <span
-          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium tracking-wide ${
+          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium tracking-wide ${
             activity.status === 'ongoing'
               ? 'bg-[#b03a2e]/10 text-[#b03a2e]'
               : 'bg-black/5 text-[#8a8175]'
@@ -33,7 +33,7 @@ const ActivityCard = ({ activity }: { activity: ActivityItem }) => {
           {ACTIVITY_STATUS_LABELS[activity.status]}
         </span>
         {recruit ? (
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#1f6b43]/10 px-3 py-1 text-[11px] font-medium text-[#1f6b43]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#1f6b43]/10 px-3 py-1 text-xs font-medium text-[#1f6b43]">
             <Sparkles className="size-3" />
             招募申请
           </span>
@@ -66,7 +66,7 @@ const ActivityCard = ({ activity }: { activity: ActivityItem }) => {
       ) : null}
 
       {(activity.participationPoints > 0 || activity.excellencePoints > 0) && (
-        <div className="mt-5 flex flex-wrap gap-2 text-[11px]">
+        <div className="mt-5 flex flex-wrap gap-2 text-xs">
           {activity.participationPoints > 0 ? (
             <span className="rounded-full bg-[#c99a3b]/12 px-3 py-1 text-[#8a6420]">
               参与可得 {activity.participationPoints} 积分

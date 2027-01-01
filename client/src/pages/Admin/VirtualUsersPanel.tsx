@@ -241,7 +241,7 @@ export const VirtualUsersPanel = () => {
         <div className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-black/10 bg-black/10 sm:grid-cols-5">
           {stats.map((stat) => (
             <div key={stat.label} className="bg-white px-4 py-4">
-              <p className="text-[11px] uppercase tracking-[0.12em] text-[#6F6F6F]">
+              <p className="text-xs uppercase tracking-[0.12em] text-[#6F6F6F]">
                 {stat.label}
               </p>
               <p className="tnum mt-2 text-2xl font-medium text-black">

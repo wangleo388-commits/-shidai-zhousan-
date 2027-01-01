@@ -391,7 +391,7 @@ const WritePage = () => {
   if (user.accountType !== 'creator') {
     return (
       <div className="mx-auto max-w-3xl px-6 py-12 sm:px-8 sm:py-16">
-        <PageHeader kicker="Write" title="写文章" titleEn="Write a story" />
+        <PageHeader kicker="Write" title="写文章" />
         <div className="mt-10 border-y border-black/10 py-10">
           <h2 className="font-display text-2xl font-normal tracking-tight">
             浏览账户不能投稿
@@ -413,7 +413,7 @@ const WritePage = () => {
   if (editMode && articleQuery.isError) {
     return (
       <div className="mx-auto max-w-3xl px-6 py-12 sm:px-8 sm:py-16">
-        <PageHeader kicker="Edit" title="修改文章" titleEn="Edit story" />
+        <PageHeader kicker="Edit" title="修改文章" />
         <div className="mt-10 border-y border-black/10 py-10">
           <p className="text-sm text-[#6F6F6F]">
             {getApiErrorMessage(articleQuery.error, '这篇文章暂时打不开，请稍后重试。')}
@@ -445,7 +445,6 @@ const WritePage = () => {
         <PageHeader
           kicker={editMode ? 'Edit' : 'Write'}
           title={editMode ? '修改文章' : '写文章'}
-          titleEn={editMode ? 'Edit story' : 'Write a story'}
         />
         <div className="mt-10 border-y border-black/10 py-10">
           <p className="text-sm text-[#6F6F6F]">
@@ -485,7 +484,7 @@ const WritePage = () => {
   ) {
     return (
       <div className="mx-auto max-w-3xl px-6 py-12 sm:px-8 sm:py-16">
-        <PageHeader kicker="Edit" title="修改文章" titleEn="Edit story" />
+        <PageHeader kicker="Edit" title="修改文章" />
         <div className="mt-10 border-y border-black/10 py-10">
           <h2 className="font-display text-2xl font-normal tracking-tight">
             只能编辑自己发布的文章
@@ -510,7 +509,6 @@ const WritePage = () => {
         <PageHeader
           kicker={editMode ? 'Edit' : 'Write'}
           title={editMode ? '修改文章' : '写文章'}
-          titleEn={editMode ? 'Edit story' : 'Write a story'}
         />
         <div className="mt-10 border-y border-black/10 py-10">
           <h2 className="font-display text-2xl font-normal tracking-tight">
@@ -536,7 +534,6 @@ const WritePage = () => {
         <PageHeader
           kicker={editMode ? 'Edit' : 'Write'}
           title={editMode ? '修改文章' : '写文章'}
-          titleEn={editMode ? 'Edit story' : 'Write a story'}
         />
         <div className="mt-10 border-y border-black/10 py-10">
           <h2 className="font-display text-2xl font-normal tracking-tight">
@@ -583,7 +580,6 @@ const WritePage = () => {
         className="mt-6"
         kicker={editMode ? 'Edit' : 'Write'}
         title={editMode ? '修改文章' : '写文章'}
-        titleEn={editMode ? 'Edit story' : 'Write a story'}
         description="选择子刊、署名笔名与栏目，写下标题与正文。正文支持 Markdown，提交后需管理员审核通过才会公开。"
       />
 
@@ -922,7 +918,7 @@ const WritePage = () => {
                       label="块级公式（$$...$$，居中独立一行，支持 KaTeX/LaTeX）"
                       onClick={insertDisplayMath}
                     >
-                      <span className="text-[11px] font-semibold leading-none">
+                      <span className="text-xs font-semibold leading-none">
                         fx
                       </span>
                     </EditorToolButton>

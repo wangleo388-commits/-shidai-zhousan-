@@ -41,6 +41,15 @@ i {
   font-family: var(--font-serif);
 }
 
+/* 所有标题保留书法体；长标题自动均衡断行，避免末行只剩一个字 */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  text-wrap: balance;
+}
+
 ::selection {
   background: var(--foreground);
   color: var(--background);
@@ -55,6 +64,7 @@ i {
   font-weight: 400;
   letter-spacing: -0.02em;
   color: var(--primary);
+  text-wrap: balance;
 }
 
 .lucide {
@@ -62,15 +72,16 @@ i {
 }
 
 .article-prose {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 18px;
-  line-height: 2;
+  line-height: 1.95;
   letter-spacing: 0.01em;
   color: var(--foreground);
 }
 
 .article-prose p {
   margin: 1.4em 0;
+  line-height: inherit;
 }
 
 .article-prose h1,
@@ -100,7 +111,7 @@ i {
   padding-left: 1.1em;
   margin: 1.3em 0;
   color: var(--muted-foreground);
-  font-family: var(--font-serif);
+  font-family: var(--font-body);
   font-size: 1.08em;
   font-style: normal;
   line-height: 1.95;
@@ -125,6 +136,7 @@ i {
 
 .article-prose em,
 .article-prose i {
+  font-family: inherit;
   font-style: italic;
   font-synthesis: style;
 }
@@ -210,11 +222,54 @@ i {
 }
 
 .admin-shell .text-\[10px\] {
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.4;
 }
 
 .en-label,
 .en-label-inline {
   vertical-align: baseline;
+}
+
+/*
+ * 英文辅助标签只保留在栏目标题上方的 .eyebrow 装饰里（如 ARTICLES）。
+ * 导航、按钮、表单、元信息里的 .en-label / .en-label-inline 一律不再显示。
+ */
+.en-label,
+.en-label-inline {
+  display: none !important;
+}
+
+/* 移动端：适当减小大标题字号并收紧两侧留白，配合 text-wrap: balance 避免孤字 */
+@media (max-width: 640px) {
+  h1.font-display {
+    font-size: clamp(1.75rem, 8vw, 2rem);
+    line-height: 1.2;
+  }
+
+  h2.font-display.text-3xl {
+    font-size: 1.625rem;
+    line-height: 1.25;
+  }
+
+  .article-prose {
+    line-height: 1.9;
+  }
+
+  .article-prose h1 {
+    font-size: 1.6em;
+  }
+
+  .article-prose h2 {
+    font-size: 1.35em;
+  }
+
+  .article-prose h3 {
+    font-size: 1.15em;
+  }
+
+  .editorial-page {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
 }

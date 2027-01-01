@@ -77,7 +77,6 @@ const LeaderboardPage = () => {
       <PageHeader
         kicker="Rankings"
         title="创作榜"
-        titleEn="Leaderboard"
         description={buildRulesDescription(rules)}
       />
 

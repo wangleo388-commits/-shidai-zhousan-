@@ -28,7 +28,7 @@ const AboutPage = () => {
           关于「{siteName}」
         </h1>
         <p className="font-display mt-4 text-lg italic leading-snug text-[#6F6F6F]">
-          Xiamen No.1 Middle School · Student Journal
+          厦门第一中学 · 学生文学刊物
         </p>
         <p className="mt-4 text-sm leading-relaxed text-[#6F6F6F]">
           {data?.siteIntro ?? settings.siteIntro}

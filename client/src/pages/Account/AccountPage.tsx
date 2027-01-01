@@ -231,7 +231,6 @@ const AccountPage = () => {
       <PageHeader
         kicker="Account · Settings"
         title="账号设置"
-        titleEn="Settings"
         description={description}
         actions={
           <>

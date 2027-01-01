@@ -56,16 +56,21 @@
   --destructive-border: hsl(from #ab121a h s calc(l + var(--opaque-button-border-intensity)));
   --accent-border: hsl(from #e1c2b7 h s calc(l + var(--opaque-button-border-intensity)));
   --muted-border: hsl(from #e5d3c8 h s calc(l + var(--opaque-button-border-intensity)));
+  /* 界面 / 导航 / 元信息：英文 Inter，中文使用系统无衬线字体（不再使用书法体） */
   --font-sans:
-    'Inter', 'Ma Shan Zheng', 'STXingkai', 'Xingkai SC', 'Xingkai', '行楷',
-    'KaiTi', 'Kaiti SC', 'STKaiti', 'KaiTi_GB2312', 'Noto Sans SC',
-    'Source Han Sans SC', 'PingFang SC', 'Hiragino Sans GB',
-    'Microsoft YaHei', sans-serif;
+    'Inter', 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  /* 文章正文：优先思源宋体 / Noto Serif SC，回退到系统衬线或无衬线 */
+  --font-body:
+    'Inter', 'Noto Serif SC', 'Noto Serif CJK SC', 'Source Han Serif SC',
+    'Source Han Serif CN', '思源宋体', 'Songti SC', 'STSong', 'SimSun',
+    'PingFang SC', 'Microsoft YaHei', serif;
+  /* 标题 / 刊头：中文保留马善政毛笔楷书书法体，英文使用 Instrument Serif */
   --font-serif:
     'Instrument Serif', 'Ma Shan Zheng', 'STXingkai', 'Xingkai SC', 'Xingkai',
     '行楷', 'KaiTi', 'Kaiti SC', 'STKaiti', 'KaiTi_GB2312', 'Noto Serif SC',
     'Source Han Serif SC', 'Songti SC', 'STSong', serif;
-  --font-mono: 'Inter', 'Ma Shan Zheng', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-mono: 'Inter', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --radius: 0.5rem;
   --shadow-x: 0px;
   --shadow-y: 2px;

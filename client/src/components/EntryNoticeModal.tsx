@@ -84,11 +84,11 @@ export const EntryNoticeDialogView = ({
           </p>
           <div className="flex items-center gap-2">
             {preview ? (
-              <span className="rounded-full border border-black/15 px-2.5 py-0.5 text-[10px] tracking-[0.1em] text-[#6F6F6F]">
+              <span className="rounded-full border border-black/15 px-2.5 py-0.5 text-xs tracking-[0.1em] text-[#6F6F6F]">
                 预览模式
               </span>
             ) : null}
-            <span className="tnum rounded-full border border-black/10 bg-black/[0.03] px-2.5 py-0.5 text-[10px] tracking-[0.08em] text-[#6F6F6F]">
+            <span className="tnum rounded-full border border-black/10 bg-black/[0.03] px-2.5 py-0.5 text-xs tracking-[0.08em] text-[#6F6F6F]">
               v{Math.max(notice.version, 1)}
             </span>
           </div>

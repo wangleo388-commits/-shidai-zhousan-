@@ -24,7 +24,7 @@ export function NotificationUnreadBadge({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        'inline-flex min-w-5 items-center justify-center rounded-full bg-[#c92d33] px-1.5 py-0.5 text-[11px] font-semibold leading-none text-white',
+        'inline-flex min-w-5 items-center justify-center rounded-full bg-[#c92d33] px-1.5 py-0.5 text-xs font-semibold leading-none text-white',
         className,
       )}
     >
@@ -56,7 +56,7 @@ export const NotificationBell = ({ className }: { className?: string }) => {
     >
       <Bell className="size-[18px]" />
       {count > 0 ? (
-        <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#c92d33] px-1 text-[10px] font-semibold leading-none text-white ring-2 ring-white">
+        <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#c92d33] px-1 text-xs font-semibold leading-none text-white ring-2 ring-white">
           {count > 99 ? '99+' : count}
         </span>
       ) : null}

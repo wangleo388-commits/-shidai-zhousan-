@@ -155,9 +155,9 @@ const HomePage = () => {
       ) : (
         <section className="hero-stage-scrim relative z-40 flex min-h-[calc(100svh-84px)] flex-col items-center justify-center px-4 pb-24 pt-8 text-center sm:px-6 sm:pb-32 sm:pt-10">
           <div className="mx-auto flex w-full max-w-7xl flex-col items-center">
-            <p className="animate-fade-rise mb-7 inline-flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.26em] text-black/60 sm:mb-9 sm:text-[11px]">
+            <p className="animate-fade-rise mb-7 inline-flex items-center gap-3 text-xs font-medium tracking-[0.18em] text-black/60 sm:mb-9">
               <span aria-hidden="true" className="h-px w-6 bg-black/25 sm:w-8" />
-              Xiamen No.1 Middle School · Student Journal
+              厦门第一中学 · 学生文学刊物
               <span aria-hidden="true" className="h-px w-6 bg-black/25 sm:w-8" />
             </p>
             <h1
@@ -211,7 +211,7 @@ const HomePage = () => {
                         {item.title}
                       </h3>
                       {item.pinned ? (
-                        <span className="text-[11px] uppercase tracking-[0.16em] text-[#6F6F6F]">
+                        <span className="text-xs uppercase tracking-[0.16em] text-[#6F6F6F]">
                           置顶
                         </span>
                       ) : null}

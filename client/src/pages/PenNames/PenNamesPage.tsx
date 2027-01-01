@@ -292,7 +292,7 @@ const PenNamesPage = () => {
   if (user.accountType !== 'creator') {
     return (
       <div className="mx-auto max-w-5xl px-6 py-12 sm:px-8 sm:py-16">
-        <PageHeader kicker="Pen names" title="我的笔名" titleEn="Pen names" />
+        <PageHeader kicker="Pen names" title="我的笔名" />
         <div className="mt-10 border-y border-black/10 py-10">
           <h2 className="font-display text-2xl font-normal tracking-tight">
             浏览账户没有笔名
@@ -340,7 +340,6 @@ const PenNamesPage = () => {
       <PageHeader
         kicker="Pen names"
         title="我的笔名"
-        titleEn="Pen names"
         description="每个创作账户最多 3 个笔名；发表文章时必须选择一个笔名作为署名。笔名全站唯一。"
       />
 

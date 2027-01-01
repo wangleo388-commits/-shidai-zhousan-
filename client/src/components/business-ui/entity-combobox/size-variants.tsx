@@ -232,7 +232,7 @@ export const listItemSubTextVariants = cva(
       size: {
         medium: 'text-xs',
         small: 'text-xs',
-        xs: 'text-[10px]',
+        xs: 'text-xs',
       },
     },
     defaultVariants: {
