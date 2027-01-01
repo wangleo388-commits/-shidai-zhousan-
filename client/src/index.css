@@ -1,5 +1,6 @@
 @import '@lark-apaas/client-toolkit/lib/index.css';
 @import "tw-animate-css";
+@import "katex/dist/katex.min.css";
 @import "./tailwind-theme.css";
 @import "./typography.css";
 @import "./styles/xingkai-font.css";

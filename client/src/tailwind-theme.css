@@ -67,8 +67,9 @@
     'PingFang SC', 'Microsoft YaHei', serif;
   /* 标题 / 刊头：中文保留马善政毛笔楷书书法体，英文使用 Instrument Serif */
   --font-serif:
-    'Instrument Serif', 'Ma Shan Zheng', 'STXingkai', 'Xingkai SC', 'Xingkai',
-    '行楷', 'KaiTi', 'Kaiti SC', 'STKaiti', 'KaiTi_GB2312', 'Noto Serif SC',
+    'Instrument Serif', 'Ma Shan Zheng', 'Segoe UI', 'Arial', 'Helvetica',
+    'Noto Sans', 'DejaVu Sans', 'STXingkai', 'Xingkai SC', 'Xingkai', '行楷',
+    'KaiTi', 'Kaiti SC', 'STKaiti', 'KaiTi_GB2312', 'Noto Serif SC',
     'Source Han Serif SC', 'Songti SC', 'STSong', serif;
   --font-mono: 'Inter', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --radius: 0.5rem;

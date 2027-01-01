@@ -7,7 +7,6 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import { visit } from 'unist-util-visit';
 import type { Root, RootContent } from 'mdast';
-import 'katex/dist/katex.min.css';
 
 import { cn } from '@/lib/utils';
 
