@@ -22,6 +22,7 @@ import {
   ListOrdered,
   Quote,
   RefreshCw,
+  Sigma,
 } from 'lucide-react';
 import type {
   CreateArticleRequest,
@@ -117,6 +118,7 @@ const EditorToolButton = ({
 }) => (
   <button
     type="button"
+    onMouseDown={(e) => e.preventDefault()}
     onClick={onClick}
     aria-label={label}
     title={label}
@@ -144,23 +146,6 @@ const WritePage = () => {
   });
 
   const contentTextareaRef = useRef<HTMLTextAreaElement | null>(null);
-
-  const [editorFont, setEditorFont] = useState<'small' | 'medium' | 'large'>(
-    () => {
-      if (typeof window === 'undefined') return 'medium';
-      const saved = window.localStorage.getItem('shidai_zhousan_editor_font');
-      return saved === 'small' || saved === 'large' ? saved : 'medium';
-    },
-  );
-
-  const changeEditorFont = (size: 'small' | 'medium' | 'large') => {
-    setEditorFont(size);
-    try {
-      window.localStorage.setItem('shidai_zhousan_editor_font', size);
-    } catch {
-      // 忽略 localStorage 不可用的情况
-    }
-  };
 
   const getContentText = (): string => form.getValues('content') ?? '';
 
@@ -207,6 +192,37 @@ const WritePage = () => {
     const next =
       current.slice(0, lineStart) + nextBlock + current.slice(lineEnd);
     commitContent(next, lineStart, lineStart + nextBlock.length);
+  };
+
+  const applyFontSize = (size: 'small' | 'medium' | 'large') => {
+    const el = contentTextareaRef.current;
+    const current = getContentText();
+    const start = el?.selectionStart ?? current.length;
+    const end = el?.selectionEnd ?? current.length;
+    const rawSelected = current.slice(start, end);
+    // 若选中的已经是字号标记，替换其字号而不是重复嵌套
+    const existing = rawSelected.match(/^\[([\s\S]+)\]\{\.(small|medium|large)\}$/);
+    const inner = existing ? existing[1] : rawSelected || '文字';
+    const before = '[';
+    const after = `]{.${size}}`;
+    const next = current.slice(0, start) + before + inner + after + current.slice(end);
+    commitContent(next, start + before.length, start + before.length + inner.length);
+  };
+
+  const insertDisplayMath = () => {
+    const el = contentTextareaRef.current;
+    const current = getContentText();
+    const start = el?.selectionStart ?? current.length;
+    const end = el?.selectionEnd ?? current.length;
+    const selected = current.slice(start, end) || '\\frac{a+b}{c}';
+    const prefix =
+      start > 0 ? (current[start - 1] === '\n' ? '\n' : '\n\n') : '';
+    const suffix =
+      end < current.length ? (current[end] === '\n' ? '\n' : '\n\n') : '\n';
+    const block = `${prefix}$$\n${selected}\n$$${suffix}`;
+    const next = current.slice(0, start) + block + current.slice(end);
+    const selStart = start + prefix.length + 3;
+    commitContent(next, selStart, selStart + selected.length);
   };
 
   const isCreator = user?.accountType === 'creator';
@@ -835,14 +851,12 @@ const WritePage = () => {
                         <button
                           key={size}
                           type="button"
-                          aria-pressed={editorFont === size}
-                          onClick={() => changeEditorFont(size)}
-                          className={cn(
-                            'rounded-full px-2 py-0.5 text-xs transition-colors',
-                            editorFont === size
-                              ? 'bg-black text-white'
-                              : 'text-[#6F6F6F] hover:text-black',
-                          )}
+                          title={`将选中文字设为${
+                            size === 'small' ? '小' : size === 'large' ? '大' : '中'
+                          }字号（预览与正文同步生效）`}
+                          onMouseDown={(e) => e.preventDefault()}
+                          onClick={() => applyFontSize(size)}
+                          className="rounded-full px-2 py-0.5 text-xs text-[#6F6F6F] transition-colors hover:bg-black hover:text-white"
                         >
                           {size === 'small'
                             ? '小'
@@ -898,20 +912,30 @@ const WritePage = () => {
                     >
                       <Link2 className="size-3.5" />
                     </EditorToolButton>
+                    <EditorToolButton
+                      label="行内公式（$...$，支持 KaTeX/LaTeX）"
+                      onClick={() => wrapSelection('$', '$', 'E = mc^2')}
+                    >
+                      <Sigma className="size-3.5" />
+                    </EditorToolButton>
+                    <EditorToolButton
+                      label="块级公式（$$...$$，居中独立一行，支持 KaTeX/LaTeX）"
+                      onClick={insertDisplayMath}
+                    >
+                      <span className="text-[11px] font-semibold leading-none">
+                        fx
+                      </span>
+                    </EditorToolButton>
                   </div>
                   <FormControl>
                     <Textarea
-                      ref={contentTextareaRef}
-                      className={cn(
-                        'min-h-[360px] resize-y rounded-lg border-black/15 bg-white font-sans leading-relaxed',
-                        editorFont === 'small'
-                          ? 'text-sm'
-                          : editorFont === 'large'
-                            ? 'text-lg'
-                            : 'text-base',
-                      )}
-                      placeholder="在这里写下正文，支持 Markdown 语法…"
                       {...field}
+                      ref={(node) => {
+                        field.ref(node);
+                        contentTextareaRef.current = node;
+                      }}
+                      className="min-h-[360px] resize-y rounded-lg border-black/15 bg-white font-sans text-base leading-relaxed"
+                      placeholder="在这里写下正文，支持 Markdown 语法、$KaTeX公式$、字号标记 [文字]{.large}…"
                     />
                   </FormControl>
                 </div>

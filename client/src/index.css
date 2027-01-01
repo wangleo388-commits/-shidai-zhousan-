@@ -96,14 +96,66 @@ i {
 }
 
 .article-prose blockquote {
-  border-left: 1px solid var(--border);
+  border-left: 2px solid var(--border);
   padding-left: 1.1em;
   margin: 1.3em 0;
   color: var(--muted-foreground);
   font-family: var(--font-serif);
-  font-size: 1.12em;
-  font-style: italic;
+  font-size: 1.08em;
+  font-style: normal;
   line-height: 1.95;
+  quotes: none;
+}
+
+/* 关闭 prose 工具类给引用首尾自动加的引号 */
+.article-prose blockquote p::before,
+.article-prose blockquote p::after,
+.article-prose blockquote p:first-of-type::before,
+.article-prose blockquote p:last-of-type::after {
+  content: none !important;
+}
+
+/* 正文字体只有 400 字重且 html 禁用了字体合成，正文内显式允许粗体/斜体合成 */
+.article-prose strong,
+.article-prose b {
+  font-weight: 700 !important;
+  font-synthesis: weight;
+  -webkit-text-stroke: 0.2px currentColor;
+}
+
+.article-prose em,
+.article-prose i {
+  font-style: italic;
+  font-synthesis: style;
+}
+
+/* 字号标记：小 / 中 / 大 在正文中真实生效 */
+.article-inline-size {
+  line-height: inherit;
+}
+
+.article-size-small {
+  font-size: 0.85em;
+}
+
+.article-size-medium {
+  font-size: 1.1em;
+}
+
+.article-size-large {
+  font-size: 1.4em;
+}
+
+/* KaTeX 公式排版与横向防溢出 */
+.article-prose .katex {
+  font-size: 1.06em;
+}
+
+.article-prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35em 0;
+  margin: 1em 0;
 }
 
 .article-prose a {
